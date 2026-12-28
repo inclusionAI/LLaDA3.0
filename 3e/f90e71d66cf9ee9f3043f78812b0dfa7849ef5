@@ -1,0 +1,25 @@
+index.html
+  s_b900516e69d21a::t_6ab7321cffe097 58-62
+static/js/translations.js
+  s_b900516e69d21a::t_6ab7321cffe097 2-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "3ef90e71d66cf9ee9f3043f78812b0dfa7849ef5",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_26d183ddfb4964": 150,
+    "t_6ab7321cffe097": 153
+  }
+}

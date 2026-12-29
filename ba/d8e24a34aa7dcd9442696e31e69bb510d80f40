@@ -1,0 +1,63 @@
+static/js/creations.js
+  s_5a66378d43da14::t_64dc006432d503 108-141,145-201,203-222
+  s_5a66378d43da14::t_6d992012a3b9a7 1-107
+  s_5a66378d43da14::t_3fb943a59ffec8 142-144,202,247
+  s_5a66378d43da14::t_5377470cc749bc 223-246,248-357
+static/js/motion.js
+  s_5a66378d43da14::t_8b7ebbea6b9a54 122-125,296-297
+  s_5a66378d43da14::t_e422bea7eb405a 91-94
+  s_5a66378d43da14::t_8a14847234a223 1-90,95-121,126-226
+  s_5a66378d43da14::t_bc8f9c5da526bb 227-295,298-301,303-393
+  s_5a66378d43da14::t_604273d5ac752f 302
+static/js/translations.js
+  s_5a66378d43da14::t_c46811b66835f2 2-9
+  s_5a66378d43da14::t_302f38409499ed 10
+index.html
+  s_5a66378d43da14::t_c5f08d15f91a35 10,72,151-172,174-201,893-894
+  s_5a66378d43da14::t_416195e3aed17f 35,173
+static/css/motion.css
+  s_5a66378d43da14::t_2707f5b31c9985 60-70,160-162
+  s_5a66378d43da14::t_71b11ec650ae95 1-59,71-159,163-181
+static/js/main.js
+  s_5a66378d43da14::t_99a405e958dce9 319
+static/css/workflows.css
+  s_5a66378d43da14::t_d942939c852e3f 10,195,207-208
+prompts/README.md
+  s_5a66378d43da14::t_6b3ea8ab377113 23-30,33,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "bad8e24a34aa7dcd9442696e31e69bb510d80f40",
+  "prompts": {},
+  "sessions": {
+    "s_5a66378d43da14": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbe7-c247-75f1-a658-02c824652cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhangyingtao <zhangyingtao@U-X9FXHX6V-0136.local>"
+    }
+  },
+  "trace_turns": {
+    "t_2707f5b31c9985": 39,
+    "t_302f38409499ed": 39,
+    "t_3fb943a59ffec8": 39,
+    "t_416195e3aed17f": 39,
+    "t_5377470cc749bc": 39,
+    "t_604273d5ac752f": 39,
+    "t_64dc006432d503": 39,
+    "t_6b3ea8ab377113": 39,
+    "t_6d992012a3b9a7": 39,
+    "t_71b11ec650ae95": 39,
+    "t_8a14847234a223": 39,
+    "t_8b7ebbea6b9a54": 39,
+    "t_99a405e958dce9": 39,
+    "t_bc8f9c5da526bb": 39,
+    "t_c46811b66835f2": 39,
+    "t_c5f08d15f91a35": 39,
+    "t_d942939c852e3f": 39,
+    "t_e422bea7eb405a": 39
+  }
+}

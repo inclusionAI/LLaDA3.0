@@ -1,0 +1,32 @@
+static/js/air-videos.js
+  s_401d5adeacd6ea::t_3608e7772a4f5c 1,24-32,34
+  s_401d5adeacd6ea::t_d2c5be37a824de 76-84
+index.html
+  s_401d5adeacd6ea::t_3608e7772a4f5c 100-118
+static/css/air-videos.css
+  s_401d5adeacd6ea::t_3608e7772a4f5c 35-49,75,85
+static/js/translations.js
+  s_401d5adeacd6ea::t_3608e7772a4f5c 237-241
+AIR_DEMOS.md
+  s_401d5adeacd6ea::t_0fb70e7b12d871 3,14,18-20,30-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "f76f03266fe83d127eb75064f9885ed3731e2515",
+  "prompts": {},
+  "sessions": {
+    "s_401d5adeacd6ea": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bcd0-1e41-7951-b77b-e86cf22bd84e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhangyingtao <zhangyingtao@U-X9FXHX6V-0136.local>"
+    }
+  },
+  "trace_turns": {
+    "t_3608e7772a4f5c": 25,
+    "t_d2c5be37a824de": 25
+  }
+}

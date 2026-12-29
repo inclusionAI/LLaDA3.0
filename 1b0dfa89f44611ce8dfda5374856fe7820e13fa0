@@ -1,0 +1,57 @@
+build.py
+  s_401d5adeacd6ea::t_6a1c7d20bd83b1 27
+index.html
+  s_401d5adeacd6ea::t_33d16d2b3ab67a 8,33,68-69,478-479
+static/js/translations.js
+  s_401d5adeacd6ea::t_33d16d2b3ab67a 233
+AIR_DEMOS.md
+  s_401d5adeacd6ea::t_1ff0fed9b4b8c1 1-30
+static/css/air-replay.css
+  s_401d5adeacd6ea::t_8ad7b6aa59736b 1-103
+  s_401d5adeacd6ea::t_caccb955bc7547 104-110
+preview_with_demos.py
+  s_401d5adeacd6ea::t_934b0e3398d562 1-2,4-34,36-49,54-59
+  s_401d5adeacd6ea::t_6a1c7d20bd83b1 3,50-53
+  s_401d5adeacd6ea::t_5ca6088c1e7ab3 35
+static/js/air-replay.js
+  s_401d5adeacd6ea::t_3f184c6acd015f 306-319,329,345,349-350,352-356,363-377,379-381,383-388,391-394,398-402,406-412,414,419-425,430-441,444-449,451,453,455-463,465-467,469-473,482-487
+  s_401d5adeacd6ea::t_5ca6088c1e7ab3 320-328,339-344,346-348,403-405,442-443,468
+  s_401d5adeacd6ea::t_2a6479ca3aee15 32,357-362,426-429
+  s_401d5adeacd6ea::t_9dc6b027e046df 1-4,6-14,16,18-19,21-31,34-58,139-183,185-208,210-214,219-225,227-230,232-257,263-281,296-297,300-305
+  s_401d5adeacd6ea::t_caccb955bc7547 5,15,20,33,59-138,184,209,215-218,226,231,258-262,282-295,298-299,378,382,389-390,395-396,413,415,417-418,452,454,464
+  s_401d5adeacd6ea::t_e6022868af1917 17,330-338,351,397,416,450,474-481
+static/js/air-runs.js
+  s_401d5adeacd6ea::t_33d16d2b3ab67a 1-10,78-720,722-733,735-748,750-758,760-770,772-780,782-792,794-802,804-814,816-824,826-836,838,841-846,848,853-860,862-869,871-880,882-889,891-900,902-1056,1058-1214,1216-1223,1225-1234,1236-1243,1245-1654
+  s_401d5adeacd6ea::t_d83836a7fda9aa 11-77,721,734,749,759,771,781,793,803,815,825,837,839-840,847,849-852,861,870,881,890,901,1057,1215,1224,1235,1244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "1b0dfa89f44611ce8dfda5374856fe7820e13fa0",
+  "prompts": {},
+  "sessions": {
+    "s_401d5adeacd6ea": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bcd0-1e41-7951-b77b-e86cf22bd84e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhangyingtao <zhangyingtao@U-X9FXHX6V-0136.local>"
+    }
+  },
+  "trace_turns": {
+    "t_1ff0fed9b4b8c1": 8,
+    "t_2a6479ca3aee15": 8,
+    "t_33d16d2b3ab67a": 8,
+    "t_3f184c6acd015f": 8,
+    "t_5ca6088c1e7ab3": 8,
+    "t_6a1c7d20bd83b1": 8,
+    "t_8ad7b6aa59736b": 8,
+    "t_934b0e3398d562": 8,
+    "t_9ac66b634f0c4f": 8,
+    "t_9dc6b027e046df": 8,
+    "t_caccb955bc7547": 8,
+    "t_d83836a7fda9aa": 8,
+    "t_e6022868af1917": 8
+  }
+}

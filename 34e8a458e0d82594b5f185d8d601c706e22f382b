@@ -1,0 +1,39 @@
+index.html
+  s_b900516e69d21a::t_78903e8bbcabc1 149
+  s_b900516e69d21a::t_5c2b9ce3d480ed 15,134,263
+  s_b900516e69d21a::t_53d810097d99cc 70,148
+  s_b900516e69d21a::t_ae80899294f6a6 716
+static/css/films.css
+  s_b900516e69d21a::t_78903e8bbcabc1 23,33,127-129
+static/js/translations.js
+  s_b900516e69d21a::t_5c2b9ce3d480ed 4,7,9-10,31,33-34,37,63,65,75,77,81,83,139,153,155-156,255,258,280,282-284,289,310-312,317,320,329-330,337-338
+  s_b900516e69d21a::t_97379d9f715b87 80
+static/js/main.js
+  s_b900516e69d21a::t_ae80899294f6a6 70,77-78,83,88
+  s_b900516e69d21a::t_7a48fd97e6bc45 251
+static/css/hybrid.css
+  s_b900516e69d21a::t_ae80899294f6a6 69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "34e8a458e0d82594b5f185d8d601c706e22f382b",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2fa847789d0855": 219,
+    "t_53d810097d99cc": 218,
+    "t_5c2b9ce3d480ed": 220,
+    "t_78903e8bbcabc1": 221,
+    "t_f597c6f1a6dec5": 218
+  }
+}

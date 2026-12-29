@@ -1,0 +1,60 @@
+index.html
+  s_b900516e69d21a::t_19c318e8e038aa 530,649-653,655-656,661-663
+  s_b900516e69d21a::t_059f6e076cfb25 15,698-699,702,705
+  s_b900516e69d21a::t_737bc99069c0bb 700
+  s_b900516e69d21a::t_d9d011903d333c 701
+  s_b900516e69d21a::t_5460223b783fb1 549
+  s_b900516e69d21a::t_f3b4b947b0fc38 668
+  s_b900516e69d21a::t_2da891bb5bc5ff 616,619-625,629,648,664
+  s_b900516e69d21a::t_be58156370255f 560-563
+  s_b900516e69d21a::t_c8276978a52700 613,617-618,654,657-660
+  s_b900516e69d21a::t_ac6af203b25dd8 635,638-644
+  s_b900516e69d21a::t_9823eb0cd0c6d9 534-536
+  s_b900516e69d21a::t_59c311a903ddd7 697
+static/js/translations.js
+  s_b900516e69d21a::t_737bc99069c0bb 30
+  s_b900516e69d21a::t_c8276978a52700 2
+  s_b900516e69d21a::t_9823eb0cd0c6d9 145-146,325
+  s_b900516e69d21a::t_19c318e8e038aa 324,326
+  s_b900516e69d21a::t_2da891bb5bc5ff 3,327
+  s_b900516e69d21a::t_d9d011903d333c 31
+  s_b900516e69d21a::t_059f6e076cfb25 28-29,32,335
+  s_b900516e69d21a::t_a984dcebfe2fe8 109
+static/css/hybrid.css
+  s_b900516e69d21a::t_be58156370255f 105,112-114
+  s_b900516e69d21a::t_19c318e8e038aa 100,177-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "0f162189101029f4338f47c3b6128577d520729a",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_059f6e076cfb25": 240,
+    "t_19c318e8e038aa": 230,
+    "t_2da891bb5bc5ff": 236,
+    "t_3c77bf71d35dfb": 237,
+    "t_5460223b783fb1": 225,
+    "t_737bc99069c0bb": 242,
+    "t_7c7828d0ca684b": 229,
+    "t_9823eb0cd0c6d9": 233,
+    "t_a984dcebfe2fe8": 228,
+    "t_ac6af203b25dd8": 239,
+    "t_be58156370255f": 227,
+    "t_c7d4129b1c5499": 226,
+    "t_c8276978a52700": 234,
+    "t_d6e0ac4af8becc": 228,
+    "t_d9d011903d333c": 241,
+    "t_f3b4b947b0fc38": 228
+  }
+}

@@ -1,0 +1,21 @@
+index.html
+  s_b900516e69d21a::t_ebcbdb2cd7b11b 444
+static/js/translations.js
+  s_b900516e69d21a::t_4facdd20cb535e 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "11ab9d8519fa574807bd688c6fc245a957ba29a6",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+static/js/motion.js
+  s_5a66378d43da14::t_ff73cbbad659d4 191
+  s_5a66378d43da14::t_0bfaa5de6f3690 183-187,189-190,327-328
+  s_5a66378d43da14::t_0b4c2287ca803a 176-182
+  s_5a66378d43da14::t_30957fbf433d8c 188,192
+static/css/motion.css
+  s_5a66378d43da14::t_4154e9fde0141c 69-70,72,155-157,187,189
+static/js/air-replays.js
+  s_5a66378d43da14::t_9bb657b647073c 4
+static/js/creations.js
+  s_5a66378d43da14::t_0fa778d3b24eb4 4-7
+  s_5a66378d43da14::t_3fdbb830da1c3a 3,8
+index.html
+  s_5a66378d43da14::t_141dd170fb3dcd 215-217,219
+  s_5a66378d43da14::t_f19899410390b5 218,853
+  s_5a66378d43da14::t_70bb529d7d33b5 864-870
+static/js/translations.js
+  s_5a66378d43da14::t_1a20d446b5bd29 4-5
+  s_5a66378d43da14::t_621a183847babe 6,170
+prompts/README.md
+  s_5a66378d43da14::t_2055c819ed5321 27-33,35,37,39-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "8a48833f36ca915b8607f4ddac3b77f654f327b3",
+  "prompts": {},
+  "sessions": {
+    "s_5a66378d43da14": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbe7-c247-75f1-a658-02c824652cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhangyingtao <zhangyingtao@U-X9FXHX6V-0136.local>"
+    }
+  },
+  "trace_turns": {
+    "t_0b4c2287ca803a": 44,
+    "t_0bfaa5de6f3690": 44,
+    "t_0fa778d3b24eb4": 44,
+    "t_141dd170fb3dcd": 44,
+    "t_1a20d446b5bd29": 44,
+    "t_2055c819ed5321": 44,
+    "t_30957fbf433d8c": 44,
+    "t_3fdbb830da1c3a": 44,
+    "t_4154e9fde0141c": 44,
+    "t_621a183847babe": 44,
+    "t_70bb529d7d33b5": 44,
+    "t_9bb657b647073c": 44,
+    "t_f19899410390b5": 44,
+    "t_ff73cbbad659d4": 44
+  }
+}

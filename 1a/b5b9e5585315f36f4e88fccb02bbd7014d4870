@@ -1,0 +1,78 @@
+build.py
+  s_b900516e69d21a::t_0f26b1468e3f94 30-35
+static/css/hybrid.css
+  s_b900516e69d21a::t_3af028da430cf6 264
+  s_b900516e69d21a::t_113f42558948dd 242-258
+  s_b900516e69d21a::t_1375ca6389475d 226-227,285-287
+  s_b900516e69d21a::t_3c49d5fc19e6ac 265-271
+  s_b900516e69d21a::t_0f26b1468e3f94 225,228-233,235-239
+  s_b900516e69d21a::t_15fbaeac97a9f0 234
+  s_b900516e69d21a::t_4faf1bdef060e1 26,42,47-48,65-66,69-72,74-75,162,240-241,272-284,288
+  s_b900516e69d21a::t_8d3a529c6097d8 289-292
+  s_b900516e69d21a::t_ab8f7bfd9f9b78 259-263
+static/js/translations.js
+  s_b900516e69d21a::t_3c49d5fc19e6ac 10-19
+  s_b900516e69d21a::t_4faf1bdef060e1 5-9
+  s_b900516e69d21a::t_8d3a529c6097d8 2
+  s_b900516e69d21a::t_f2dce196453345 3,20
+  s_b900516e69d21a::t_113f42558948dd 21-26
+  s_b900516e69d21a::t_0f26b1468e3f94 27-34
+  s_b900516e69d21a::t_c9c97f81bc692e 4
+index.html
+  s_b900516e69d21a::t_113f42558948dd 127,129,131-145,605
+  s_b900516e69d21a::t_8d3a529c6097d8 107-117
+  s_b900516e69d21a::t_ab8f7bfd9f9b78 130
+  s_b900516e69d21a::t_3c49d5fc19e6ac 154-221
+  s_b900516e69d21a::t_0f26b1468e3f94 32,67-70,72,74-79,81-82,84-87,119-126
+  s_b900516e69d21a::t_c9c97f81bc692e 71
+  s_b900516e69d21a::t_f2dce196453345 73,128,146
+  s_b900516e69d21a::t_3939aa1f1fc876 53
+  s_b900516e69d21a::t_15fbaeac97a9f0 83
+  s_b900516e69d21a::t_4faf1bdef060e1 88-106,118,148
+static/js/main.js
+  s_b900516e69d21a::t_8863d5b58856e0 253-291,296-303
+  s_b900516e69d21a::t_4faf1bdef060e1 292-295,304-309
+  s_b900516e69d21a::t_3c49d5fc19e6ac 210-220
+  s_b900516e69d21a::t_01de26bab20136 14-15
+  s_b900516e69d21a::t_0f26b1468e3f94 241-252
+static/js/desktops.js
+  s_b900516e69d21a::t_195371bf3e7c39 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "1ab5b9e5585315f36f4e88fccb02bbd7014d4870",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_004a9be0b012d0": 164,
+    "t_01de26bab20136": 161,
+    "t_0f26b1468e3f94": 159,
+    "t_113f42558948dd": 163,
+    "t_1375ca6389475d": 173,
+    "t_15fbaeac97a9f0": 162,
+    "t_3939aa1f1fc876": 169,
+    "t_3af028da430cf6": 163,
+    "t_3c49d5fc19e6ac": 165,
+    "t_4faf1bdef060e1": 167,
+    "t_842cc8b4125754": 168,
+    "t_8863d5b58856e0": 163,
+    "t_8d3a529c6097d8": 169,
+    "t_ab8f7bfd9f9b78": 163,
+    "t_c9c97f81bc692e": 171,
+    "t_cd07ce40006f8b": 172,
+    "t_d6b41e7933d5c7": 161,
+    "t_d793592d5120d0": 169,
+    "t_f2dce196453345": 170,
+    "t_f701075833ebdf": 159
+  }
+}

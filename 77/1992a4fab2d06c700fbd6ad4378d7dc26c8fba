@@ -1,0 +1,58 @@
+prompts/creation/ledger.txt
+  s_b900516e69d21a::t_2344d6b224647a 1-38
+prompts/creation/manifest.json
+  s_b900516e69d21a::t_2344d6b224647a 1-105
+static/css/workflows.css
+  s_b900516e69d21a::t_2344d6b224647a 1-242
+index.html
+  s_b900516e69d21a::t_2344d6b224647a 9-10,35,72,150-216,218-338,340-345,347-356,441,864-870,913-916
+  s_b900516e69d21a::t_d58868ca160f7d 217,339,346,853
+static/js/workflows.js
+  s_b900516e69d21a::t_2344d6b224647a 1-509
+prompts/creation/harbor.txt
+  s_b900516e69d21a::t_2344d6b224647a 1-2
+static/css/motion.css
+  s_b900516e69d21a::t_2344d6b224647a 1-206
+static/js/translations.js
+  s_b900516e69d21a::t_d58868ca160f7d 5,170
+  s_b900516e69d21a::t_2344d6b224647a 2-4,6-62
+static/js/main.js
+  s_b900516e69d21a::t_2344d6b224647a 276-298,339-343,345-352,358
+build.py
+  s_b900516e69d21a::t_2344d6b224647a 44-45
+static/js/motion.js
+  s_b900516e69d21a::t_2344d6b224647a 1-191,193-197,199-315,317-402
+  s_b900516e69d21a::t_d58868ca160f7d 316
+  s_b900516e69d21a::t_546f7d899b29fa 192,198
+static/js/air-replays.js
+  s_b900516e69d21a::t_2344d6b224647a 1-1280
+prompts/README.md
+  s_b900516e69d21a::t_2344d6b224647a 23-50
+prompts/creation/cafe.txt
+  s_b900516e69d21a::t_2344d6b224647a 1-3
+prompts/creation/guide.txt
+  s_b900516e69d21a::t_2344d6b224647a 1-20
+static/js/creations.js
+  s_b900516e69d21a::t_2344d6b224647a 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "771992a4fab2d06c700fbd6ad4378d7dc26c8fba",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2344d6b224647a": 256,
+    "t_546f7d899b29fa": 256,
+    "t_d58868ca160f7d": 256
+  }
+}

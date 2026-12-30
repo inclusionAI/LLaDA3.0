@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>LLaDA3.0-Air-Preview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-5%20-5%20314%20348%22%20fill%3D%22%231263eb%22%3E%3Crect%20x%3D%229.48%22%20y%3D%22197.42%22%20width%3D%2257.15%22%20height%3D%2257.15%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%28110.28%208.5%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%2293.77%22%20y%3D%2245.39%22%20width%3D%2230.1%22%20height%3D%2230.1%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2840.98%20-43.93%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22143.91%22%20y%3D%2290.02%22%20width%3D%2229.69%22%20height%3D%2229.69%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2867.6%20-62.14%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%2282.88%22%20y%3D%22157.54%22%20width%3D%2229.69%22%20height%3D%2229.69%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2892.12%20-25.69%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22132.42%22%20y%3D%22183.81%22%20width%3D%2229.69%22%20height%3D%2229.69%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%28110.19%20-45.84%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22159.81%22%20y%3D%22231.62%22%20width%3D%2229.69%22%20height%3D%2229.69%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%28135.77%20-53.1%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22217.15%22%20y%3D%22227.41%22%20width%3D%2227.09%22%20height%3D%2227.09%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%28139.72%20-79.98%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22252.55%22%20y%3D%22279.91%22%20width%3D%2223.42%22%20height%3D%2223.42%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%28167.36%20-89.81%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%2273.52%22%20y%3D%22116.64%22%20width%3D%2221.49%22%20height%3D%2221.49%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2869.47%20-24.63%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22133.78%22%20y%3D%22135.54%22%20width%3D%2221.49%22%20height%3D%2221.49%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2885.34%20-50.65%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22112.01%22%20y%3D%22103.36%22%20width%3D%2215.62%22%20height%3D%2215.62%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2866.02%20-43.17%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%2244.59%22%20y%3D%22164.34%22%20width%3D%2220.26%22%20height%3D%2220.26%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2888.09%20-5.31%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22132.61%22%20y%3D%222.75%22%20width%3D%2218.89%22%20height%3D%2218.89%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2822.26%20-65.11%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22146.44%22%20y%3D%2239.77%22%20width%3D%2221.05%22%20height%3D%2221.05%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%2841.84%20-67.66%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22127.36%22%20y%3D%22277.12%22%20width%3D%2233.87%22%20height%3D%2233.87%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%28154.53%20-33.34%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%2283.57%22%20y%3D%22212.48%22%20width%3D%2248.71%22%20height%3D%2248.71%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%28123.5%20-22.97%29%20rotate%2827.93%29%22/%3E%3Crect%20x%3D%22182.41%22%20y%3D%22282.25%22%20width%3D%2246.21%22%20height%3D%2246.21%22%20rx%3D%221.63%22%20ry%3D%221.63%22%20transform%3D%22translate%28166.95%20-60.69%29%20rotate%2827.93%29%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/css/style.css">
+<link rel="stylesheet" href="static/css/hybrid.css">
+<link rel="stylesheet" href="static/css/films.css">
+<link rel="stylesheet" href="static/css/workflows.css">
+<link rel="stylesheet" href="static/css/motion.css">
+<link rel="stylesheet" href="static/css/air.css">
+<link rel="stylesheet" href="static/css/tickets.css">
+</head>
+<body id="top">
+<header class="topbar">
+<div class="wrap bar"><div class="brand-lockup"><a class="brand" href="#top" aria-label="LLaDA3.0-Air-Preview"><svg class="llada-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1047.75 336.02" fill="currentColor" aria-hidden="true">
+    <g>
+      <g>
+        <rect x="9.48" y="197.42" width="57.15" height="57.15" rx="1.63" ry="1.63" transform="translate(110.28 8.5) rotate(27.93)"/>
+        <rect x="93.77" y="45.39" width="30.1" height="30.1" rx="1.63" ry="1.63" transform="translate(40.98 -43.93) rotate(27.93)"/>
+        <rect x="143.91" y="90.02" width="29.69" height="29.69" rx="1.63" ry="1.63" transform="translate(67.6 -62.14) rotate(27.93)"/>
+        <rect x="82.88" y="157.54" width="29.69" height="29.69" rx="1.63" ry="1.63" transform="translate(92.12 -25.69) rotate(27.93)"/>
+        <rect x="132.42" y="183.81" width="29.69" height="29.69" rx="1.63" ry="1.63" transform="translate(110.19 -45.84) rotate(27.93)"/>
+        <rect x="159.81" y="231.62" width="29.69" height="29.69" rx="1.63" ry="1.63" transform="translate(135.77 -53.1) rotate(27.93)"/>
+        <rect x="217.15" y="227.41" width="27.09" height="27.09" rx="1.63" ry="1.63" transform="translate(139.72 -79.98) rotate(27.93)"/>
+        <rect x="252.55" y="279.91" width="23.42" height="23.42" rx="1.63" ry="1.63" transform="translate(167.36 -89.81) rotate(27.93)"/>
+        <rect x="73.52" y="116.64" width="21.49" height="21.49" rx="1.63" ry="1.63" transform="translate(69.47 -24.63) rotate(27.93)"/>
+        <rect x="133.78" y="135.54" width="21.49" height="21.49" rx="1.63" ry="1.63" transform="translate(85.34 -50.65) rotate(27.93)"/>
+        <rect x="112.01" y="103.36" width="15.62" height="15.62" rx="1.63" ry="1.63" transform="translate(66.02 -43.17) rotate(27.93)"/>
+        <rect x="44.59" y="164.34" width="20.26" height="20.26" rx="1.63" ry="1.63" transform="translate(88.09 -5.31) rotate(27.93)"/>
+        <rect x="132.61" y="2.75" width="18.89" height="18.89" rx="1.63" ry="1.63" transform="translate(22.26 -65.11) rotate(27.93)"/>
+        <rect x="146.44" y="39.77" width="21.05" height="21.05" rx="1.63" ry="1.63" transform="translate(41.84 -67.66) rotate(27.93)"/>
+        <rect x="127.36" y="277.12" width="33.87" height="33.87" rx="1.63" ry="1.63" transform="translate(154.53 -33.34) rotate(27.93)"/>
+        <rect x="83.57" y="212.48" width="48.71" height="48.71" rx="1.63" ry="1.63" transform="translate(123.5 -22.97) rotate(27.93)"/>
+        <rect x="182.41" y="282.25" width="46.21" height="46.21" rx="1.63" ry="1.63" transform="translate(166.95 -60.69) rotate(27.93)"/>
+      </g>
+      <g>
+        <path d="m311.98,108.71h53.41l-15.87,111.67c-1.07,7.55,4.79,14.31,12.42,14.31h61.26l-6.6,49.32h-75.05c-27.98,0-49.57-24.64-45.89-52.38l16.32-122.91Z"/>
+        <path d="m451.96,108.71h53.41l-15.87,111.67c-1.07,7.55,4.79,14.31,12.42,14.31h61.26l-6.6,49.32h-75.05c-27.98,0-49.57-24.64-45.89-52.38l16.32-122.91Z"/>
+        <path d="m670.36,144.56l-.85,8.34h-19.54c-38.37,0-70.77,28.5-75.67,66.56l-.29,2.29c-4.25,33.02,21.47,62.26,54.76,62.26h14.34l6.04-47.92.29-.59c-6.42,4.05-14.2,4.44-19.91.29-7.87-5.72-8.79-17.85-2.06-27.11,6.73-9.25,18.55-12.12,26.42-6.41,3.69,2.68,5.83,6.79,6.39,11.33l.06-.13-.04.3c.37,3.29-.59,10.2-.59,10.2l-8.2,60.01h46.71l19.28-139.44h-47.12Z"/>
+        <path d="m818.65,108.71h-76.36l-24.8,175.29h52.63l16.42-125.24h30.65c17.92,0,31.58,16.05,28.71,33.75l-.85,5.26c-3.31,20.37-20.87,35.37-41.51,35.44l-18.1.07-6.86,50.72h19.2c43.23,0,81.71-27.41,95.85-68.26l3.06-8.84c14.66-53.39-19.68-98.19-78.04-98.19Z"/>
+        <path d="m983.56,284h64.19l-23.19-173.35h-77.47s-24.36,56.6-45.23,105.12c-5.22,12.13-10.22,23.75-14.92,33.85-6.21,11.01-12.07,22.74-14.42,33.3,0,2.35,9.38,0,13.71,1.08h39.23l17.31-48.88h39.25l1.54,48.88Zm-28.54-83.48l17.29-48.83h7.08l1.53,48.83h-25.91Z"/>
+      </g>
+    </g>
+</svg></a>
+<a class="brand-partner" href="https://www.inclusion-ai.org/" target="_blank" rel="noopener noreferrer"><img src="static/img/inclusion-ai-logo-black.png" alt="Inclusion AI" width="528" height="58"></a>
+</div>
+<nav class="nav" aria-label="文章目录">
+  <a href="#demo">模型演示</a>
+  <a href="#method">技术方法</a>
+  <a href="#results">评测结果</a>
+  <a href="#quickstart">快速开始</a>
+  <a href="#future-work">未来工作</a>
+  <a href="#citation">引用</a>
+</nav>
+<div aria-label="语言 / Language" class="language" role="group">
+<button aria-label="中文" aria-pressed="true" data-lang="zh-CN" lang="zh-CN" type="button">中</button>
+<button aria-label="English" aria-pressed="false" data-lang="en" lang="en" type="button">EN</button>
+</div>
+<button class="icon-btn" id="theme" aria-label="Toggle theme / 切换主题"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 13a9 9 0 1 1-10-10A7 7 0 0 0 21 13Z"/></svg></button>
+</div>
+</header>
+<main class="wrap">
+<div class="cover" id="tldr">
+  <div class="cover-copy">
+    <h1>LLaDA3.0-<span>Air-Preview</span></h1>
+    <p>千亿参数级视觉语言模型<span>块扩散并行起草，自回归整段验证</span></p>
+    <div class="cover-links">
+      <a href="#demo" class="primary"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5L14 9 5 14.5Z" fill="white" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg><span>观看演示</span></a>
+      <a href="#method"><span>了解技术原理</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a>
+    </div>
+  </div>
+</div>
+<section class="block" id="demo">
+  <div class="demo-tabs" aria-label="模型演示">
+    <button type="button" aria-controls="science" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3m6 4h-2m2 6h-2M9 19v3m6-3v3M2 9h3m-3 6h3"/></svg>
+      <span>科学计算</span>
+    </button>
+    <button type="button" aria-controls="inference" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="3"/><path d="M2 8h20m-14 4-3 2.5L8 17m8-5 3 2.5-3 2.5M13 11l-2 7"/></svg>
+      <span>视觉与代码生成</span>
+    </button>
+    <button type="button" aria-controls="agent-lab" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="7" height="6" rx="1.6"/><rect x="14.5" y="14.5" width="7" height="6" rx="1.6"/><path d="M6 10v5a3 3 0 0 0 3 3h5m-4-12h5a3 3 0 0 1 3 3v5m-3-3 3 3 3-3"/></svg>
+      <span>智能体工作流</span>
+    </button>
+    <button type="button" aria-controls="arena" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 1.5 5 6l1 5c.6 3-2.5 4-4 2l-2.6-3H8.6L6 19c-1.5 2-4.6 1-4-2l1-5c1-4.5 2-6 5-6Z"/><path d="M8 9v4m-2-2h4m5 1h.3m2-2h.3"/></svg>
+      <span>对战回放</span>
+    </button>
+  </div>
+  <div id="science" class="demo-scene">
+    <div class="experiment" id="heat-experiment">
+      <div class="heat-story">
+        <div class="lab-label">LLaDA3.0-Air-Preview <i></i> Python</div>
+        <h2>芯片哪里在发热？</h2>
+        <p>7 个传感器在 3 个时刻记录了芯片的温度变化。Air Preview 写出一段 Python 程序，逐一模拟 1,330 种组合，找出与这 21 条记录最吻合的 3 处热源。</p>
+        <dl class="heat-result">
+          <div><dt>热源坐标</dt><dd id="heat-sources"></dd></div>
+          <div><dt>第 53 步最高温升</dt><dd id="heat-final"></dd></div>
+        </dl>
+        <div class="heat-actions"><a id="heat-replay" href="#play-thermal" aria-controls="play-thermal"><span aria-hidden="true">▷</span> <span>查看解题过程</span></a><button id="heat-code" aria-label="查看 Air Preview 生成的 Python 代码">查看代码</button></div>
+      </div>
+      <div class="heat-lab">
+        <div class="lab-label">
+          <div id="heat-views">
+            <button aria-pressed="true">温度变化</button><button aria-pressed="false">测量数据</button>
+          </div>
+          <output id="heat-peak"></output><span id="heat-input-label" hidden>7 × 3</span>
+        </div>
+        <div id="heat-data" hidden></div>
+        <div id="heat-map">
+        <canvas id="heat-sim" role="img" aria-label="热源位置与热量扩散过程"></canvas>
+        <div class="heat-key"><span>传感器</span><span>热源</span><span>升温幅度</span><i></i></div>
+        <div class="heat-run"><button type="button" id="heat-play"></button><input id="heat-time" type="range" min="0" max="53" value="13" aria-label="模拟步数"><output id="heat-clock">13 / 53</output></div>
+        <p class="heat-explain">左上角为 (0, 0)，横坐标向右递增，纵坐标向下递增。</p>
+        </div>
+      </div>
+    </div>
+    <div id="play-thermal" role="region" aria-labelledby="heat-film-title" hidden>
+      <div class="heat-film-head">
+        <a id="heat-back" href="#science"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>返回模拟</span></a>
+        <span id="heat-film-title">用 Python 定位芯片热源</span>
+      </div>
+      <div class="film-stage">
+        <video id="video-thermal" controls playsinline preload="none" aria-label="芯片哪里在发热？" poster="static/demos/thermal.jpg" data-en-poster="static/demos/thermal-en.jpg" lang="zh-CN" src="static/demos/thermal.mp4" data-en-src="static/demos/thermal-en.mp4"></video>
+        <button type="button" class="film-cover" hidden>
+          <span class="film-action"><span>解题回放</span><span class="film-time">00:18</span></span>
+        </button>
+      </div>
+      <div class="film-jumps" role="group" aria-label="跳转到回放片段">
+          <button type="button" data-frame="0" aria-controls="video-thermal"><time>00:00</time><span>生成代码</span></button>
+          <button type="button" data-frame="120" aria-controls="video-thermal"><time>00:04</time><span>23 × 14</span></button>
+          <button type="button" data-frame="255" aria-controls="video-thermal"><time>00:08</time><span>22 × 13</span></button>
+          <button type="button" data-frame="390" aria-controls="video-thermal"><time>00:13</time><span>21 × 12</span></button>
+      </div>
+      <div class="film-meta">
+        <p>Air Preview 生成代码后，热图依次展示三种尺寸芯片上的热扩散过程。圆圈标出程序找到的热源。</p>
+        <div><a class="film-prompt" href="prompts/zh-CN/thermal.txt" data-en-href="prompts/en/thermal.txt" target="_blank" rel="noopener">查看提示词</a><a class="film-file" download>下载视频</a></div>
+      </div>
+    </div>
+    <dialog id="program-view"><form method="dialog"><strong>Air Preview · Python 3</strong><button aria-label="关闭">×</button></form><pre tabindex="0"></pre></dialog>
+  </div>
+  <div id="inference" class="demo-scene" hidden>
+<div class="motion" id="creation">
+  <div class="film-tabs take-tabs" role="group" aria-label="生成演示">
+    <button type="button" data-take="harbor" aria-pressed="true">活动海报</button>
+    <button type="button" data-take="cafe" aria-pressed="false">点单网页</button>
+    <button type="button" data-take="guide" aria-pressed="false">出游手册</button>
+    <button type="button" data-take="ledger" aria-pressed="false">票务日报</button>
+    <button type="button" data-take="desk" aria-pressed="false">交互桌面</button>
+    <button type="button" data-take="pelican" aria-pressed="false">鹈鹕骑车</button>
+  </div>
+  <template id="source-harbor"><img src="prompts/creation/harbor.png" alt=""><pre>将下列活动信息做成参考图风格的复古旅行海报。请按第一张的布局、字体大小、配色和比例精细绘制。标题为 HARBOR LIGHT（两行）和「港湾灯光节」，日期 SAT · 16 JAN 2027，底部保留 09:30 折纸工坊、11:00 弦乐四重奏、13:15 灯塔巡游。左上是放射星花和编号，超粗深海蓝英文字靠左，占据左半画面。右上橙红渐变的大落日带细密网点，远处有剪影飞鸟、云、青色叠山和小灯塔。中央偏右用曲线精细勾勒帆船的满帆、阴影、桅杆、红旗和船舱，水面有金色倒影，前景为多层流动的深浅蓝绿色波浪和细曲线。复刻第一张参考图，画面大胆，整体接近矢量版画。左侧 HARBOR 排版宽度 422，飞鸟仅在 x=565 至 875 的范围，与字严格避开。右侧帆船是海报主角，三角帆尽量大，最高到 y=137，白帆、金色背光处和橙色阴影分层设计，底部船身从 x=458 到 747，在 y=430 的水面上。波光细节丰富。海面波浪用深浅不同的实色填充，底栏清晰，时间及活动字号至少 22。
+严格只输出一个可编辑 SVG 文件，使用 xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;960&quot; height=&quot;660&quot; viewBox=&quot;0 0 960 660&quot;。字体 Arial, PingFang SC, sans-serif。用独立的分组绘制图层，不使用外部图片、脚本、动画、foreignObject 或网络资源。以 &lt;svg 开始，&lt;/svg&gt; 结束，不附带说明、代码围栏。</pre></template>
+  <template id="source-cafe"><img src="prompts/creation/cafe.png" alt=""><pre>按图做一个 Cloud Nine 云上咖啡的春季点单网页。左侧复刻奶油色菜单，左上有橙色放射纹，Cloud Latte. 分两行排成大号深绿衬线体，第二行斜体。右侧重点画出高级感的俯视拿铁插画，浅绿细格桌布上摆放带瓷碟和杯耳的白瓷杯，使用渐变、投影、分层高光、咖啡豆、金棕色咖啡油脂、微小气泡、奶白心形叶片拉花。杯子要足够大，叶片拉花用精致的对称弧形花瓣沿一根茎排列。标题横线在杯子上方。
+左侧拿铁按钮 id=&quot;latte&quot; 每杯 ¥30，抹茶按钮 id=&quot;tea&quot; 每杯 ¥32，点击切换时饮品名、描述、杯中颜色、总价同步更新。减号按钮 id=&quot;minus&quot;，加号按钮 id=&quot;plus&quot;，默认 1 杯，至少 1 杯，切换饮品保留数量。合计为单价乘数量，格式 ¥30，切换抹茶时第二行要从 Latte. 变为 Matcha. 并缩小字号，杯中颜色变成鲜亮抹茶绿。左侧按钮保持并排。咖啡里的拉花请用多层有厚度的白色填充月牙形，像郁金香或蕨叶。
+严格按第一张视觉稿的画幅、颜色和比例，用原生 HTML、内联 CSS、SVG 和 JavaScript 写出可用网页。画板 960×660，body margin:0，box-sizing:border-box，完整铺满、无滚动条。底色铺到所有边，禁止额外页眉、卡片外框。文字清晰、对比充足，按钮有选中态且可以反复操作。不要外链、图片、网络、存储或第三方库，不要用 emoji 代替矢量图形。所有素材都自己画。只输出一个可直接保存的 HTML 文件，以 &lt;!DOCTYPE html&gt; 开始，以 &lt;/html&gt; 结束。不要 Markdown、解释或额外文字。</pre></template>
+  <template id="source-guide"><img src="prompts/creation/guide.png" alt=""><pre>根据视觉稿、指定方案和名单为六位朋友制作一页周六出游手册。左半边用 SVG 细致复刻浅绿色海岸、错落的红屋顶小房子、松树、米色道路、简洁海浪、帆船、栈桥，A B C 三个圆形标记和橘红色路线，标注“路线示意 / 不按比例”。地图采用 480×660 viewBox，先铺满浅蓝色海水，接着以多边形 (0,0) (480,0) (480,130) (371,173) (340,288) (242,360) (70,425) (90,510) (0,563) 填充浅草绿陆地。不要批量重复房子。只能手绘 5 座小房子，中心分别为 (126,123) (220,72) (233,202) (54,242) (166,316)。不超过十棵松树，树和道路均必须在陆地上，栈桥和码头 C 在 (186,460)，A 在 (90,168)，B 在 (332,251)，C 在 (186,460)。三处地标用深青色填充白描边圆和白色字母标记，放在 SVG 最后，不得被遮挡。选中按钮为深绿底白字，未选中浅灰底深色字；用 aria-pressed 实现，不能使用 :hover 影响颜色。白帆小船停泊在 (350,440)，海面上有几条波纹，无房子，保留空旷感。右边是米白底清晰的行程，含出发时间切换、三行活动与地点字母、六人票价和游船结束时间。注意标题和活动名称别溢出。
+只算参加者。点击切换全员到齐时间，即时更换右侧所有对应内容、选中态、左图橘红色路径。两套已选方案如下。
+09:20 按钮 id=&quot;early&quot; 默认选中，路线 A → C，09:30 A Paper Folding、11:00 C String Quartet、13:15 C Beacon Cruise，六人票价为 (6+7+12)×6=$150（视觉稿中该值有误，必须显示 $150），14:15 结束。
+09:21 按钮 id=&quot;late&quot;，路线 A → B → C，10:00 A Tide Prints、11:30 B Harbor Jazz、13:45 C Island Loop，$168，15:00 结束。
+严格按第一张视觉稿的画幅、颜色和比例，用原生 HTML、内联 CSS、SVG 和 JavaScript 写出可用网页。画板 960×660，body margin:0，box-sizing:border-box，完整铺满、无滚动条。底色铺到所有边，禁止额外页眉、卡片外框。文字清晰、对比充足，按钮有选中态且可以反复操作。不要外链、图片、网络、存储或第三方库，不要用 emoji 代替矢量图形。所有素材都自己画。只输出一个可直接保存的 HTML 文件，以 &lt;!DOCTYPE html&gt; 开始，以 &lt;/html&gt; 结束。不要 Markdown、解释或额外文字。
+
+arrivals.csv
+person_id,name,attendance,arrival_at_glasshouse
+P01,清禾,参加,09:03
+P02,星野,参加,09:09
+P03,陆遥,参加,09:14
+P04,季青,参加,09:20
+P05,南乔,缺席,09:58
+P06,许川,参加,09:12
+P07,若溪,参加,09:19
+
+
+change.csv
+person_id,new_arrival_at_glasshouse
+P04,09:21
+</pre></template>
+  <template id="source-ledger"><img src="prompts/creation/ledger.png" alt=""><pre>把灯光节活动单和 15 条票务流水做成可交互的中文对账日报，按第一张图复刻清爽的编辑部风格。精确还原顶栏、左上星芒、深青色标题、三段按钮、图表、右侧深青色汇总卡、下方提示条。点击不同步骤时，左侧工作坊/演出/游船三行金额、横向彩条长度、右侧应收票款/张数/距结算净额以及底部解释必须一起更新，数字不要重叠。这是对账结果的可视化，不要重新推断单价。请直接使用下面三个已确认的状态对象，根据选中按钮读取该对象的三个分类金额、应收张数、总计、差额、备注。所有数值只由一个状态决定，不能预先去重。原日报按钮 id=&quot;raw&quot; 默认选中，去重后 id=&quot;dedup&quot;，扣除退款 id=&quot;refund&quot;。三颗按钮平均分配给左边栏，右边卡片占总宽约四分之一。金额和差额字号至少 46px。参考画面有旧金额，请严格采用以下修订值。
+raw: {amounts:[192,203,269], tickets:73, total:664, delta:&quot;+$54&quot;, note:&quot;原日报含重复销售，且漏扣了退款。&quot;}
+dedup: {amounts:[156,203,269], tickets:69, total:628, delta:&quot;+$18&quot;, note:&quot;X03 和 X12 是同一笔销售，去重减去 4 张票，共 36 美元。&quot;}
+refund: {amounts:[156,185,269], tickets:67, total:610, delta:&quot;$0&quot;, note:&quot;X14 退了两张票，共 18 美元。与结算单一致。&quot;}
+注意视觉稿中的旧金额已更新，以以下输入数据为准。必须逐步核对三个状态。原日报请直接用 daily.csv 中的三个分类值，不能加上退款！原日报为 192 + 203 + 269 = $664，73 张，+$54。去重后为 156 + 203 + 269 = $628，69 张，+$18。扣款后为 156 + 185 + 269 = $610，67 张，$0。
+严格按第一张视觉稿的画幅、颜色和比例，用原生 HTML、内联 CSS、SVG 和 JavaScript 写出可用网页。画板 960×660，body margin:0，box-sizing:border-box，完整铺满、无滚动条。底色铺到所有边，禁止额外页眉、卡片外框。文字清晰、对比充足，按钮有选中态且可以反复操作。不要外链、图片、网络、存储或第三方库，不要用 emoji 代替矢量图形。所有素材都自己画。只输出一个可直接保存的 HTML 文件，以 &lt;!DOCTYPE html&gt; 开始，以 &lt;/html&gt; 结束。不要 Markdown、解释或额外文字。
+
+daily.csv
+category,reported_tickets,reported_usd
+Morning workshops,25,192
+Live performances,23,203
+Guided boat tours,25,269
+
+
+events.csv
+export_row,event_id,order_id,event_type,status,activity,qty
+X01,E301,ORD01,sale,settled,Paper Folding,8
+X02,E302,ORD02,sale,settled,Tide Prints,4
+X03,E303,ORD03,sale,settled,Clay Tiles,4
+X04,E304,ORD04,sale,settled,String Quartet,5
+X05,E305,ORD05,sale,settled,Harbor Jazz,12
+X06,E306,ORD06,sale,settled,Sea Songs,6
+X07,E307,ORD07,sale,settled,Beacon Cruise,8
+X08,E308,ORD08,sale,settled,Island Loop,10
+X09,E309,ORD09,sale,settled,Estuary Ride,7
+X10,E310,ORD10,sale,settled,Tide Prints,4
+X11,E311,ORD11,sale,settled,Tide Prints,1
+X12,E303,ORD03,sale,settled,Clay Tiles,4
+X13,E313,ORD13,sale,pending,Island Loop,3
+X14,E314,ORD05,refund,settled,Harbor Jazz,2
+X15,E315,ORD07,refund,failed,Beacon Cruise,1
+
+
+settlement.csv
+category,net_tickets,net_usd
+Morning workshops,21,156
+Live performances,21,185
+Guided boat tours,25,269
+</pre></template>
+  <div id="pelican-versions" hidden>
+    <strong>
+      <svg aria-hidden="true" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="6.5" cy="15" r="5.5"/><circle cx="25.5" cy="15" r="5.5"/>
+        <path d="M6.5 15 11 6h10l-6 9H6.5M15 15 10 3M7 3h6m12.5 12-6-14h4"/>
+      </svg>
+      <span>SVG 动画</span>
+    </strong>
+    <div class="switch" role="group" aria-label="选择提示词">
+      <button type="button" data-pelican="coast" aria-pressed="true">海滨版</button>
+      <button type="button" data-pelican="classic" id="pelican-short" aria-pressed="false">一句话版</button>
+    </div>
+  </div>
+  <div class="take-player">
+    <div class="take-frame" data-phase="prompt">
+      <div class="take-intro" aria-hidden="true">
+        <div>
+          <div class="take-kicker"><span id="take-writer"></span><span id="take-intro-file"></span></div>
+          <img id="take-input" alt="" hidden><div id="take-typing"></div>
+          <div class="take-submit"><span id="take-request"></span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+        </div>
+      </div>
+      <div class="take-side">
+        <div class="take-brief">
+          <div class="take-kicker"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6l6 6-6 6m9-1h7" stroke="currentColor" stroke-width="2" fill="none"/></svg> PROMPT <span id="take-count"></span></div>
+          <div id="take-prompt"></div>
+          <div id="take-files"></div>
+        </div>
+        <div class="take-source">
+          <div id="take-model"></div>
+          <div id="take-stats"></div>
+          <div id="take-facts"></div>
+          <div id="take-note"></div>
+        </div>
+      </div>
+      <div class="take-editor" aria-hidden="true">
+        <div class="take-file">
+          <span aria-hidden="true">&lt;/&gt;</span><b id="take-name"></b>
+          <span id="take-encoding"></span>
+        </div>
+        <pre id="take-code"></pre>
+        <div class="take-readout"><span id="take-code-count"></span><span id="take-code-kind"></span></div>
+      </div>
+      <div class="take-studio">
+        <div id="take-art"></div>
+        <div id="take-compare" hidden>
+          <img id="reference" alt="输入参考图">
+          <span>参考图</span><span>成品</span>
+          <input type="range" id="compare-split" min="0" max="100" value="50" aria-label="拖动对比">
+        </div>
+        <div class="take-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <svg id="take-pointer" aria-hidden="true" viewBox="0 0 34 40"><path d="M3 2v31l8-8 7 13 7-4-7-12h13Z" stroke="#fff" fill="#0a1f47" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="take-bottom">
+      <div class="take-controls">
+        <button type="button" id="take-toggle"></button>
+        <button type="button" id="take-replay" hidden></button>
+        <span id="take-step" role="status"></span>
+        <input type="range" id="take-progress" min="0" max="1000" step="1" value="0" aria-label="动画进度">
+        <span id="take-time"></span>
+        <button type="button" id="take-skip"></button>
+        <button type="button" id="take-expand"></button>
+      </div>
+    </div>
+  </div>
+  <div class="take-meta">
+    <button id="compare-toggle" hidden></button>
+    <button type="button" id="take-download"></button>
+  </div>
+  <details class="take-method" id="source-prompt">
+    <summary></summary><pre tabindex="0"></pre>
+  </details>
+  <details class="take-method">
+    <summary>加速比如何测得？</summary>
+    <p>我们在 4 张 GPU 上对比了标准 AR 和启用修正头的 Self-Spec。两种方式使用相同的 Air Preview 权重和输入，均采用 BF16、四卡张量并行和贪心解码，每次生成 3,072 个 token。</p>
+    <p>预热后，每种方式各测 3 次，每次请求前都清空前缀缓存。我们从发出请求开始计时，包含等待首个 token 的时间。用 AR 耗时的中位数除以 Self-Spec 耗时的中位数，就得到加速比。两种方式生成的 token 数相同，代码内容可能不同。完整作品的回放单独录制，渲染和交互时间不计入测速。</p>
+  </details>
+</div>
+</div>
+<div id="agent-lab" class="demo-scene" hidden>
+  <div class="agent-workspace">
+    <div class="night-stage">
+      <canvas id="festival-sky" aria-hidden="true"></canvas>
+      <div class="night-story">
+        <div class="night-byline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 314 348" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="9.48" y="197.42" width="57.15" height="57.15" rx="1.63" ry="1.63" transform="translate(110.28 8.5) rotate(27.93)"/><rect x="93.77" y="45.39" width="30.1" height="30.1" rx="1.63" ry="1.63" transform="translate(40.98 -43.93) rotate(27.93)"/><rect x="143.91" y="90.02" width="29.69" height="29.69" rx="1.63" ry="1.63" transform="translate(67.6 -62.14) rotate(27.93)"/><rect x="82.88" y="157.54" width="29.69" height="29.69" rx="1.63" ry="1.63" transform="translate(92.12 -25.69) rotate(27.93)"/><rect x="132.42" y="183.81" width="29.69" height="29.69" rx="1.63" ry="1.63" transform="translate(110.19 -45.84) rotate(27.93)"/><rect x="159.81" y="231.62" width="29.69" height="29.69" rx="1.63" ry="1.63" transform="translate(135.77 -53.1) rotate(27.93)"/><rect x="217.15" y="227.41" width="27.09" height="27.09" rx="1.63" ry="1.63" transform="translate(139.72 -79.98) rotate(27.93)"/><rect x="252.55" y="279.91" width="23.42" height="23.42" rx="1.63" ry="1.63" transform="translate(167.36 -89.81) rotate(27.93)"/><rect x="73.52" y="116.64" width="21.49" height="21.49" rx="1.63" ry="1.63" transform="translate(69.47 -24.63) rotate(27.93)"/><rect x="133.78" y="135.54" width="21.49" height="21.49" rx="1.63" ry="1.63" transform="translate(85.34 -50.65) rotate(27.93)"/><rect x="112.01" y="103.36" width="15.62" height="15.62" rx="1.63" ry="1.63" transform="translate(66.02 -43.17) rotate(27.93)"/><rect x="44.59" y="164.34" width="20.26" height="20.26" rx="1.63" ry="1.63" transform="translate(88.09 -5.31) rotate(27.93)"/><rect x="132.61" y="2.75" width="18.89" height="18.89" rx="1.63" ry="1.63" transform="translate(22.26 -65.11) rotate(27.93)"/><rect x="146.44" y="39.77" width="21.05" height="21.05" rx="1.63" ry="1.63" transform="translate(41.84 -67.66) rotate(27.93)"/><rect x="127.36" y="277.12" width="33.87" height="33.87" rx="1.63" ry="1.63" transform="translate(154.53 -33.34) rotate(27.93)"/><rect x="83.57" y="212.48" width="48.71" height="48.71" rx="1.63" ry="1.63" transform="translate(123.5 -22.97) rotate(27.93)"/><rect x="182.41" y="282.25" width="46.21" height="46.21" rx="1.63" ry="1.63" transform="translate(166.95 -60.69) rotate(27.93)"/></svg><b>Air Preview</b><i></i><span id="night-kind"></span></div>
+        <div id="night-caption" aria-live="polite" aria-atomic="true">
+          <h2 id="night-head"></h2>
+          <p id="night-copy"></p>
+        </div>
+        <div class="night-actions">
+          <button type="button" id="night-play"></button>
+          <button type="button" id="night-detail" aria-haspopup="dialog"></button>
+        </div>
+      </div>
+      <div class="ticket-shell">
+        <div id="agent-call"></div>
+      </div>
+    </div>
+    <div class="night-track">
+      <div id="agent-nav" role="group" aria-label="回放章节"></div>
+      <div class="night-arrows">
+        <button id="night-prev" aria-label="上一步"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button id="night-next" aria-label="下一步"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <details class="paper-fold" id="agent-logs">
+    <summary>9 轮工具调用与测试结果（模拟票务数据）</summary>
+    <p>模型调用工具查询流水、修改 SQL 并运行测试。「再试一组数据」展示的是预先用 SQLite 验证的结果。</p>
+    <p class="trace-check">原查询漏扣了 18 美元退款。模型在提交说明中把它误写成了销售收入，修复后的 SQL 已正确扣除退款。</p>
+    <div class="trace-actions"><button id="agent-save">下载修复后的 SQL</button><button id="save-trace">下载完整记录</button><button id="save-repro">下载 SQLite 复测脚本</button></div>
+    <pre id="agent-raw" tabindex="0"></pre>
+  </details>
+  <dialog id="trace-view" aria-labelledby="trace-title">
+    <form method="dialog"><b id="trace-title"></b><button aria-label="关闭详情">×</button></form>
+    <div id="trace-text"></div>
+  </dialog>
+</div>
+<div id="arena" class="demo-scene" hidden>
+  <div class="films">
+    <div class="film-tabs" role="tablist" aria-label="演示与对战回放">
+      <button type="button" id="tab-reel" role="tab" aria-controls="play-reel" aria-selected="true">60 秒演示</button>
+      <button type="button" id="tab-four" role="tab" aria-controls="play-four" aria-selected="false" tabindex="-1">坦克四方战</button>
+      <button type="button" id="tab-orbit" role="tab" aria-controls="play-orbit" aria-selected="false" tabindex="-1">轨道防线</button>
+      <button type="button" id="tab-road" role="tab" aria-controls="play-road" aria-selected="false" tabindex="-1">极速避障</button>
+    </div>
+    <div id="play-reel" class="film-panel" role="tabpanel" aria-labelledby="tab-reel">
+      <div class="film-stage">
+        <video id="video-reel" controls playsinline preload="none" aria-label="60 秒演示" poster="static/demos/reel.jpg" data-en-poster="static/demos/reel-en.jpg" lang="zh-CN" src="static/demos/reel.mp4" data-en-src="static/demos/reel-en.mp4"></video>
+        <button type="button" class="film-cover" hidden>
+          <span class="reel-grid" aria-hidden="true"><img src="static/demos/four.jpg" data-en-poster="static/demos/four-en.jpg" alt="" loading="lazy"><img src="static/demos/orbit.jpg" data-en-poster="static/demos/orbit-en.jpg" alt="" loading="lazy"><img src="static/demos/road.jpg" data-en-poster="static/demos/road-en.jpg" alt="" loading="lazy"><img src="static/demos/thermal.jpg" data-en-poster="static/demos/thermal-en.jpg" alt="" loading="lazy"></span>
+          <span class="reel-text"><span>模型对战</span><span>与科学计算</span></span>
+          <span class="film-action"><span>播放演示</span><span class="film-time">01:00</span></span>
+        </button>
+      </div>
+      <div class="film-jumps" role="group" aria-label="跳转到回放片段">
+          <button type="button" data-frame="0" aria-controls="video-reel"><time>00:00</time><span>坦克四方战</span></button>
+          <button type="button" data-frame="369" aria-controls="video-reel"><time>00:12</time><span>轨道防线</span></button>
+          <button type="button" data-frame="735" aria-controls="video-reel"><time>00:24</time><span>极速避障</span></button>
+          <button type="button" data-frame="1077" aria-controls="video-reel"><time>00:35</time><span>芯片热源定位</span></button>
+          <button type="button" data-frame="1602" aria-controls="video-reel"><time>00:53</time><span>对战统计</span></button>
+      </div>
+      <div class="film-meta">
+        <p>对战片段按原速播放。片尾汇总了坦克四方战 32 局、轨道防线 8 局和极速避障 8 局的结果。</p>
+        <div><a href="#play-thermal">查看芯片解题过程</a><a class="film-file" download>下载视频</a></div>
+      </div>
+    </div>
+    <div id="play-four" class="film-panel" role="tabpanel" aria-labelledby="tab-four" hidden>
+      <div class="film-stage">
+        <video id="video-four" controls playsinline preload="none" aria-label="坦克四方战" poster="static/demos/four.jpg" data-en-poster="static/demos/four-en.jpg" lang="zh-CN" src="static/demos/four.mp4" data-en-src="static/demos/four-en.mp4"></video>
+        <button type="button" class="film-cover" hidden>
+          <span class="film-action"><span>观看对战</span><span class="film-time">00:36</span></span>
+        </button>
+      </div>
+      <div class="film-meta">
+        <p>四辆坦克同场对战。箭头标出计划路线，顶部数字显示模型发出指令所用的时间。</p>
+        <div><a class="film-prompt" href="prompts/zh-CN/four.txt" data-en-href="prompts/en/four.txt" target="_blank" rel="noopener">查看提示词</a><a class="film-file" download>下载视频</a></div>
+      </div>
+    </div>
+    <div id="play-orbit" class="film-panel" role="tabpanel" aria-labelledby="tab-orbit" hidden>
+      <div class="film-stage">
+        <video id="video-orbit" controls playsinline preload="none" aria-label="轨道防线" poster="static/demos/orbit.jpg" data-en-poster="static/demos/orbit-en.jpg" lang="zh-CN" src="static/demos/orbit.mp4" data-en-src="static/demos/orbit-en.mp4"></video>
+        <button type="button" class="film-cover" hidden>
+          <span class="film-action"><span>观看对战</span><span class="film-time">00:37</span></span>
+        </button>
+      </div>
+      <div class="film-meta">
+        <p>四个模型各指挥 5 座炮台，拦截同一波陨石。炮台需要时间装填，陨石还会分裂，每局最多有 30 个目标。</p>
+        <div><a class="film-prompt" href="prompts/zh-CN/orbit.txt" data-en-href="prompts/en/orbit.txt" target="_blank" rel="noopener">查看提示词</a><a class="film-file" download>下载视频</a></div>
+      </div>
+    </div>
+    <div id="play-road" class="film-panel" role="tabpanel" aria-labelledby="tab-road" hidden>
+      <div class="film-stage">
+        <video id="video-road" controls playsinline preload="none" aria-label="极速避障" poster="static/demos/road.jpg" data-en-poster="static/demos/road-en.jpg" lang="zh-CN" src="static/demos/road.mp4" data-en-src="static/demos/road-en.mp4"></video>
+        <button type="button" class="film-cover" hidden>
+          <span class="film-action"><span>观看对战</span><span class="film-time">00:34</span></span>
+        </button>
+      </div>
+      <div class="film-meta">
+        <p>四辆车遇到相同的路况。模型要在前车急刹时及时避让，每安全通过一关得 1 分，满分 8 分。</p>
+        <div><a class="film-prompt" href="prompts/zh-CN/road.txt" data-en-href="prompts/en/road.txt" target="_blank" rel="noopener">查看提示词</a><a class="film-file" download>下载视频</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="result-note" id="match-note">
+    <strong>实时对战规则</strong>
+    <span>模型根据当前局面发出指令。等待回复时，游戏仍在继续。</span>
+  </div>
+</div>
+<details id="archive" class="paper-fold">
+<summary id="workflows">日常生活与业务工作流案例</summary>
+<div class="film-tabs demo-select" role="group" aria-label="工作流案例">
+  <button type="button" aria-controls="demo-brief" aria-pressed="true">评估咖啡店促销</button>
+  <button type="button" aria-controls="demo-trip" aria-pressed="false">调整出游行程</button>
+  <button type="button" aria-controls="demo-audit" aria-pressed="false">核对售票收入</button>
+  <button type="button" aria-controls="demo-sql" aria-pressed="false">让日报自动去重</button>
+  <button type="button" aria-controls="demo-genui" aria-pressed="false">对比网页桌面</button>
+</div>
+<div class="demo-panel workflow" id="demo-brief">
+  <h3 id="brief">咖啡店多接了 400 单，新增收入去哪了？<a class="hash" href="#brief">#</a></h3>
+  <p class="work-lead">扣除原料、包装、外卖佣金和商家补贴后，4 月的贡献毛利比 3 月少了 3,450 元。把每单补贴从 8 元调到 5 元，能弥补这笔差额吗？</p>
+  <div class="work-sheet brief-sheet">
+    <div class="work-body">
+      <div class="work-bar">
+        <b>4 月外卖每单补贴</b>
+        <div class="seg" id="brief-cost" role="group" aria-label="外卖每单商家补贴">
+          <button type="button" aria-pressed="true">实际 ¥8</button>
+          <button type="button" aria-pressed="false">假设 ¥5</button>
+          <button type="button" aria-pressed="false">假设 ¥2</button>
+        </div>
+      </div>
+      <div class="brief-chart" id="brief-chart"></div>
+    </div>
+    <div class="brief-result" aria-live="polite" id="brief-result"></div>
+  </div>
+  <div class="work-footer">
+    <button type="button" data-save="brief-table">下载测算表 .csv</button>
+    <button type="button" data-save="deck">下载三页简报</button>
+  </div>
+</div>
+<div class="demo-panel workflow" id="demo-trip" hidden>
+  <h3 id="trip">晚到一分钟，哪些活动要改时间？<a class="hash" href="#trip">#</a></h3>
+  <p class="work-lead">6 人出游，门票预算共 170 美元。调整大家到齐的时间，根据检票截止时间重新安排工作坊、演出和游船。</p>
+  <div class="work-sheet trip-sheet">
+    <button type="button" id="trip-poster" aria-haspopup="dialog">
+      <img src="static/demos/festival.png" loading="lazy" width="821" height="1188" alt="港湾灯光节场次、票价、步行时间及检票规则">
+      <span>放大海报</span>
+    </button>
+    <div class="work-body">
+      <div class="work-bar">
+        <b>全员到齐</b>
+        <div class="seg" id="trip-time" role="group" aria-label="全员到齐">
+          <button type="button" aria-pressed="true">09:20</button>
+          <button type="button" aria-pressed="false">09:21 <span>晚 1 分钟</span></button>
+        </div>
+      </div>
+      <div id="trip-summary" aria-live="polite"></div>
+      <ol id="trip-list"></ol>
+      <p class="work-note" id="trip-reason"></p>
+    </div>
+  </div>
+  <div class="work-footer">
+    <button type="button" data-save="trip-html">下载行程卡</button>
+    <button type="button" data-save="calendar">下载日历 .ics</button>
+  </div>
+</div>
+<div class="demo-panel workflow" id="demo-audit" hidden>
+  <h3 id="audit">售票日报为什么多算了 54 美元？<a class="hash" href="#audit">#</a></h3>
+  <p class="work-lead">按海报上的票价核对 15 条流水，查出哪一笔订单重复入账，哪一笔退款被漏掉了。</p>
+  <div class="work-sheet audit-sheet">
+    <div class="work-body">
+      <div id="audit-totals"></div>
+      <div id="audit-picks" role="group" aria-label="核对流水">
+        <button type="button" aria-pressed="true"><span>重复入账</span><b>−$36</b></button>
+        <button type="button" aria-pressed="false"><span>部分退款</span><b>−$18</b></button>
+        <button type="button" aria-pressed="false"><span>同价不同单</span><b>$0</b></button>
+      </div>
+      <div id="audit-proof" aria-live="polite"></div>
+    </div>
+    <div class="receipt" id="audit-receipt"></div>
+  </div>
+  <div class="work-footer">
+    <button type="button" data-save="ledger">下载明细 .csv</button>
+    <button type="button" data-save="report">下载对账报告</button>
+  </div>
+</div>
+<div class="demo-panel workflow" id="demo-sql" hidden>
+  <h3 id="sql">怎样让日报自动去重并扣除退款？<a class="hash" href="#sql">#</a></h3>
+  <p class="work-lead">比较售票日报修复前后的 SQL。分别试试重复导入一笔订单和新增一笔退款，看看两种情况下的金额能否对上。</p>
+  <div class="work-sheet sql-sheet">
+    <div class="query">
+      <div id="sql-version" role="group" aria-label="查询版本">
+        <button type="button" aria-pressed="false">原查询</button>
+        <button type="button" aria-pressed="true">修复后</button>
+      </div>
+      <pre tabindex="0" id="sql-code" aria-label="查询语句"></pre>
+    </div>
+    <div class="work-body">
+      <b>回归测试</b>
+      <div id="sql-tests" role="group" aria-label="回归测试">
+        <button type="button" aria-pressed="true">原始流水</button>
+        <button type="button" aria-pressed="false">重复导入</button>
+        <button type="button" aria-pressed="false">新增退款</button>
+      </div>
+      <div id="sql-result" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="work-footer">
+    <button type="button" data-save="query">下载当前查询</button>
+    <button type="button" data-save="tests">下载复测脚本 .sql</button>
+  </div>
+</div>
+<div class="demo-panel" id="demo-genui" hidden>
+  <h3 id="genui">用一个 HTML 文件生成可操作的桌面<a href="#genui" class="hash" aria-label="代码生成">#</a></h3>
+  <p class="desk-lead">切换模型，试试在两个桌面上打开计算器、拖动窗口、用记事本记录结果。天气应用使用示例数据。</p>
+  <div class="demo-input"><div><b>原始输入</b><div lang="en">Build a polished interactive desktop in a single self-contained HTML file. Give it a mountain sunset wallpaper drawn with inline SVG, a menu bar and a dock with five labeled icons. Let me open multiple windows, drag them by their title bars, bring them forward and close them. Include an editable Notepad, a working Calculator, a live Clock, Weather with sample data and Settings that change the wallpaper. Open Notepad with a short welcome note and Clock side by side on startup. Fit an 1100 × 600 screen, support touch, and use only inline CSS and vanilla JavaScript. No network, storage or external assets. Return only the complete HTML. Keep the solution concise (under 4000 tokens). Use a simple two-operand calculator without eval or Function. Use English labels.</div></div></div>
+  <div class="desk-shell">
+    <div class="desk-tools">
+      <div class="seg" role="group" aria-label="选择桌面">
+        <button type="button" data-desktop="hybrid" aria-pressed="true">LLaDA3.0-Air-Preview</button>
+        <button type="button" data-desktop="ar" aria-pressed="false">Ling-3.2-Air</button>
+      </div>
+      <button type="button" id="desk-reset">重置桌面</button>
+      <button type="button" id="desk-expand" aria-pressed="false">放大</button>
+    </div>
+    <div class="desk-view">
+      <iframe title="LLaDA3.0-Air-Preview" data-app="hybrid" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+      <iframe title="Ling-3.2-Air" data-app="ar" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+    </div>
+  </div>
+  <h4>代码生成回放</h4>
+  <div class="video-slot"><video controls playsinline preload="metadata" aria-label="代码生成" poster="static/demos/genui.jpg" src="static/demos/genui.mp4"></video></div>
+</div>
+
+<details class="basic-replays" id="basics">
+<summary>看图与工具调用</summary>
+<div class="film-tabs demo-select" role="group" aria-label="图表阅读、行程规划与工具调用">
+  <button type="button" aria-controls="demo-vision" aria-pressed="true">图表理解</button>
+  <button type="button" aria-controls="demo-longvl" aria-pressed="false">图文理解</button>
+  <button type="button" aria-controls="demo-agent" aria-pressed="false">工具调用</button>
+</div>
+<div class="demo-panel" id="demo-vision">
+  <h3 id="orbit">多 1 Wh 电量，月球探测器能多传回多少数据？<a class="hash" href="#orbit">#</a></h3>
+  <p class="mission-intro">探测器只能连续传输 30 分钟。图中每格是 10 分钟，红色代表信号中断。先挑出用 12 Wh 能传回最多数据的三个连续时段，再把电量调到 13 Wh，看看应该从什么时候开始传输。</p>
+  <div class="mission-board">
+    <button type="button" id="orbit-zoom" aria-haspopup="dialog"><img src="static/demos/input.png" width="1200" height="750" alt="模拟月球轨道站的速率与能耗图，D 时段中断"><span>放大图表</span></button>
+    <div class="orbit-controls">
+      <div class="en">可用电量</div>
+      <div class="seg" id="orbit-budget"><button aria-pressed="true">12 Wh</button><button aria-pressed="false">13 Wh</button></div>
+      <div class="en">选择连续三格</div>
+      <div id="orbit-windows"><button aria-pressed="true">A–C</button><button aria-pressed="false">B–D</button><button aria-pressed="false">C–E</button><button aria-pressed="false">D–F</button><button aria-pressed="false">E–G</button><button aria-pressed="false">F–H</button></div>
+      <output id="orbit-report" aria-live="polite"></output>
+      <details><summary>核对最优方案</summary><p>每格持续 600 秒。12 Wh 时选 F–H，用 11 Wh，回传 (8 + 10 + 7) × 600 ÷ 1,000 = 15 GB。13 Wh 时选 E–G，回传 18 GB，多出 3 GB。</p></details>
+    </div>
+  </div>
+  <div class="demo-input"><div><b>原始输入</b><div lang="en">Our lunar orbiter has one chance to downlink science data. Pick exactly three consecutive 10-minute slots. A blackout invalidates the entire window, and the transmitter can spend at most 12 Wh. Rates stay constant within each slot. Which window returns the most data? Would one extra Wh change your choice? Use 1 GB = 1,000 MB. Give each winning window, UTC start and end, energy used and GB returned, then the extra GB gained. Keep the answer under 65 words.</div></div></div>
+  <div class="video-slot"><video controls playsinline preload="metadata" aria-label="图表理解" poster="static/demos/vision.jpg" src="static/demos/vision.mp4"></video></div>
+  <details class="demo-answers"><summary>查看两份原始回答</summary><div><div><strong>LLaDA3.0-Air-Preview</strong><p lang="en">12 Wh budget: Winner = slots F,G,H — 18:50–19:20 UTC, 11 Wh, 15.0 GB (8+10+7 = 25 MB/s × 600 s). Blackout kills D-windows; E,F,G needs 13 Wh so it&#x27;s excluded.
+
+With one extra Wh (13 Wh): Yes, choice changes → slots E,F,G — 18:40–19:10 UTC, 13 Wh, 18.0 GB (30 MB/s × 600 s).
+
+Extra GB gained: 18.0 − 15.0 = 3.0 GB.</p></div><div><strong>自回归解码（AR）</strong><p lang="en">At 12 Wh: F,G,H wins — 19:00–19:30 UTC, 11 Wh, 25 MB/s = 15.0 GB (D blackout blocks B-C-D windows; E,F,G needs 13 Wh). Yes, +1 Wh changes choice: E,F,G — 18:40–19:10 UTC, 13 Wh, 30 MB/s = 18.0 GB. Extra gained: 3.0 GB.</p></div></div><p>图中 F–H 对应 18:50–19:20 UTC。右栏选对了时段，但把起止时间都写晚了 10 分钟。</p></details>
+</div>
+<div class="demo-panel" id="demo-longvl" hidden>
+  <h3 id="longvl">读活动海报，安排一日行程<a class="hash" href="#longvl">#</a></h3>
+  <p class="desk-lead">两个人要在一天内参加三场活动。根据海报上的时间、票价和检票规则，结合预算、午餐和返程安排，算一算能否赶上第一班游船。</p>
+  <div class="demo-input schedule-input">
+    <button type="button" id="poster-open" aria-haspopup="dialog"><img src="static/demos/festival.png" alt="港湾灯光节周六活动表，包含工作坊、演出、游船与入场须知"><span>放大海报</span></button>
+    <div><b>原始输入</b><div class="schedule-prompt" lang="en" tabindex="0">I’m taking my niece to the Harbor Light Festival on Saturday. We’ll arrive at the Glasshouse entrance at 09:40 and need to be at the Pier gate by 15:30 for our ferry. I’ve attached the day program. Can you turn it into a plan we can actually follow? Please read the event cards, the small admission notes and the walking times on the poster. This is our only copy of the schedule.
+
+Here’s what we agreed on over breakfast. She wants to make a print herself in the morning, see a live performance around lunchtime and finish with a guided visit on the water. Pick exactly one event from each of those three parts of the program, in that order. We want the full experience at each stop, so we won’t leave a session early or join one after it starts. We’re both happy to walk, but we don’t want to sprint between venues.
+
+A few practical details matter. Use the walking time shown for each pair of venues in either direction. If two activities are at the same venue, allow zero minutes for the walk. We can check in as soon as we arrive, provided we meet the check-in deadline printed on the poster. Arriving exactly at the deadline is fine. After the performance we’ll eat our packed lunch at that venue for 25 uninterrupted minutes before setting off. Don’t count walking or waiting at the next venue as lunch. Our ferry leaves later, but the 15:30 deadline at the Pier gate is firm. The gate is at the Pier venue, so there’s no extra walk if the last activity ends there.
+
+We have a total of $60 for admission for the two of us. We both need a ticket for every activity, and we pay the same posted price. Don’t add transport or food costs. If several plans work, choose the one that gives us the most time at the Pier before 15:30. If there’s still a tie, choose the cheaper one.
+
+My niece circled the earliest boat tour. Please check whether we can make it after lunch, even if you end up recommending another one. I’d like to see the earliest time we can reach the Pier and the check-in cutoff for that first tour so I can explain the choice to her.
+
+Keep your reply under 90 words. Give me three lines with the exact event names, times and venues, then a short note on the first tour, the total price for both of us and how many minutes we have to spare at the gate. If nothing works, tell me which constraint gets in the way.</div></div>
+  </div>
+  <div class="video-slot"><video controls playsinline preload="metadata" aria-label="读活动海报，安排一日行程" poster="static/demos/longvl.jpg" src="static/demos/longvl.mp4"></video></div>
+  <details class="demo-answers"><summary>查看两份原始回答</summary><div><div><strong>LLaDA3.0-Air-Preview</strong><p lang="en">Tide Prints, 10:00–11:00, Glasshouse
+Harbor Jazz, 11:30–12:30, Boathouse
+Island Loop, 13:45–15:00, Pier
+
+First tour: unfortunately no. Lunch ends 12:55 at Boathouse; the earliest we can reach the Pier is 13:15 (20-min walk), but Beacon Cruise check-in closes 13:05, so we&#x27;d be 10 minutes late. Total for both of us: $56. Spare at the gate before 15:30: 30 minutes.</p></div><div><strong>Ling-3.2-Air</strong><p lang="en">Tide Prints — 10:00–11:00, Glasshouse
+Harbor Jazz — 11:30–12:30, Boathouse
+Island Loop — 13:45–15:00, Pier
+
+First tour: no. After lunch (12:30–12:55) plus the 20‑min walk, we reach the Pier at 13:15 earliest, but Beacon Cruise check‑in closes at 13:05, so we can&#x27;t make it; Island Loop is our earliest.
+Total: $56 for two.
+Spare at gate: 30 minutes.</p></div></div></details>
+</div>
+<div class="demo-panel" id="demo-agent" hidden>
+  <h3 id="rover">月球车去哪里采冰，才能安全返回？<a class="hash" href="#rover">#</a></h3>
+  <p class="mission-intro">月球车要在返程后至少还剩 15 Wh 电量，同时带回纯度不低于 80% 的冰样。满足这两个条件后，纯度越高越好。点击下方的工具调用，看看模型如何逐个核算往返用电量，以及它为什么放弃了纯度最高的采样点。</p>
+  <div class="rover-console">
+    <svg viewBox="0 0 540 308" role="img" aria-label="月面采样点示意图">
+      <defs><pattern id="moonmesh" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#284763"/></pattern></defs>
+      <rect width="540" height="308" fill="url(#moonmesh)"/>
+      <g fill="none" stroke="#365571" opacity=".7"><ellipse cx="120" cy="28" rx="13" ry="8.84" transform="rotate(-25 120 28)"/><ellipse cx="120" cy="28" rx="26" ry="17.68" transform="rotate(-25 120 28)"/><ellipse cx="120" cy="28" rx="39" ry="26.52" transform="rotate(-25 120 28)"/><ellipse cx="120" cy="28" rx="52" ry="35.36" transform="rotate(-25 120 28)"/><ellipse cx="120" cy="28" rx="65" ry="44.2" transform="rotate(-25 120 28)"/><ellipse cx="120" cy="28" rx="78" ry="53.04" transform="rotate(-25 120 28)"/><ellipse cx="504" cy="290" rx="23" ry="15.64" transform="rotate(-25 504 290)"/><ellipse cx="504" cy="290" rx="46" ry="31.28" transform="rotate(-25 504 290)"/><ellipse cx="504" cy="290" rx="69" ry="46.92" transform="rotate(-25 504 290)"/><ellipse cx="504" cy="290" rx="92" ry="62.56" transform="rotate(-25 504 290)"/><ellipse cx="504" cy="290" rx="115" ry="78.2" transform="rotate(-25 504 290)"/><ellipse cx="504" cy="290" rx="138" ry="93.84" transform="rotate(-25 504 290)"/><ellipse cx="260" cy="210" rx="9" ry="6.12" transform="rotate(-25 260 210)"/><ellipse cx="260" cy="210" rx="18" ry="12.24" transform="rotate(-25 260 210)"/><ellipse cx="260" cy="210" rx="27" ry="18.36" transform="rotate(-25 260 210)"/><ellipse cx="260" cy="210" rx="36" ry="24.48" transform="rotate(-25 260 210)"/><ellipse cx="260" cy="210" rx="45" ry="30.6" transform="rotate(-25 260 210)"/><ellipse cx="260" cy="210" rx="54" ry="36.72" transform="rotate(-25 260 210)"/><ellipse cx="22" cy="280" rx="15" ry="10.200000000000001" transform="rotate(-25 22 280)"/><ellipse cx="22" cy="280" rx="30" ry="20.400000000000002" transform="rotate(-25 22 280)"/><ellipse cx="22" cy="280" rx="45" ry="30.6" transform="rotate(-25 22 280)"/><ellipse cx="22" cy="280" rx="60" ry="40.800000000000004" transform="rotate(-25 22 280)"/><ellipse cx="22" cy="280" rx="75" ry="51.00000000000001" transform="rotate(-25 22 280)"/><ellipse cx="22" cy="280" rx="90" ry="61.2" transform="rotate(-25 22 280)"/></g>
+      <g stroke="#76d9e3" stroke-dasharray="5 6" fill="none"><path d="M95 168L184 105L245 66M95 168L165 180L300 126L418 93M95 168L162 235L340 246"/></g>
+      <g fill="#fff" font-size="19" font-weight="600"><path d="M95 152L111 178H79Z" fill="#ffcd78"/><text x="66" y="205">BASE</text>
+      <g data-site="Iris"><circle cx="245" cy="66" r="15" fill="#11364a" stroke="#5ae8dd"/><circle cx="245" cy="66" r="6" fill="#5ae8dd"/><text x="269" y="72">Iris</text></g><g data-site="Nova"><circle cx="418" cy="93" r="15" fill="#11364a" stroke="#5ae8dd"/><circle cx="418" cy="93" r="6" fill="#5ae8dd"/><text x="442" y="99">Nova</text></g><g data-site="Echo"><circle cx="340" cy="246" r="15" fill="#11364a" stroke="#5ae8dd"/><circle cx="340" cy="246" r="6" fill="#5ae8dd"/><text x="364" y="252">Echo</text></g></g>
+      <text x="20" y="28" fill="#94c2db" font-size="14" font-family="monospace">SELENE / ROVER 01</text>
+    </svg>
+    <div class="rover-log"><div class="en">工具调用回放</div>
+    <div id="rover-steps" data-calls="[[{&quot;tool&quot;: &quot;scan&quot;}, {&quot;battery_Wh&quot;: 60, &quot;drill_Wh&quot;: 8, &quot;purity_pct&quot;: {&quot;Iris&quot;: 76, &quot;Nova&quot;: 94, &quot;Echo&quot;: 88}}], [{&quot;tool&quot;: &quot;route&quot;, &quot;site&quot;: &quot;Nova&quot;}, {&quot;site&quot;: &quot;Nova&quot;, &quot;outbound_Wh&quot;: 22, &quot;return_Wh&quot;: 19}], [{&quot;tool&quot;: &quot;route&quot;, &quot;site&quot;: &quot;Echo&quot;}, {&quot;site&quot;: &quot;Echo&quot;, &quot;outbound_Wh&quot;: 14, &quot;return_Wh&quot;: 16}], [{&quot;tool&quot;: &quot;reserve&quot;, &quot;site&quot;: &quot;Echo&quot;}, {&quot;site&quot;: &quot;Echo&quot;, &quot;reservation&quot;: &quot;L-483&quot;}]]"></div><output id="rover-event" aria-live="polite"></output></div>
+  </div>
+  <div class="demo-input"><div><b>原始输入</b><div lang="en">Plan a lunar rover sample run. Start with a scan. For every site with ice purity of at least 80%, check the route. Pick the highest-purity reachable site, keeping at least 15 Wh after the round trip and drilling. Reserve only that site. Report its name, purity, battery left, reservation ID and why you skipped the other sites in under 45 words.</div></div></div>
+  <details class="rover-rules"><summary>查看工具指令与原始返回值</summary><div lang="en">Use the simulator one tool at a time. Reply with only a JSON object for each call. Tools: {"tool":"scan"}, {"tool":"route","site":"NAME"}, {"tool":"reserve","site":"NAME"}. Replace NAME with a site from the scan. Wait for each result. After reservation, answer in plain English.</div><div id="rover-raw"></div></details>
+  <div class="video-slot"><video controls playsinline preload="metadata" aria-label="工具调用" poster="static/demos/agent.jpg" src="static/demos/agent.mp4"></video></div>
+  <details class="demo-answers"><summary>查看两份原始回答</summary><div><div><strong>LLaDA3.0-Air-Preview</strong><p lang="en">Chose Echo, purity 88%, battery left 22 Wh, reservation L-483. Skipped Iris (76% purity, below 80%). Nova had 94% purity but its 41 Wh round trip plus 8 Wh drilling leaves only 11 Wh, below the 15 Wh minimum.</p></div><div><strong>自回归解码（AR）</strong><p lang="en">Reserved Echo: purity 88%, battery left 22 Wh, reservation L-483. Skipped Iris (purity 76%, below 80%) and Nova (route plus drill leaves 11 Wh, under the 15 Wh floor).</p></div></div></details>
+</div>
+</details>
+</details>
+</section>
+<section id="method" class="block research">
+  <div id="why" class="section-head">
+    <div class="kicker">技术方法</div>
+    <h2>一轮解码，如何生成多个 token？</h2>
+    <p>标准自回归（AR）解码每次前向计算只能生成一个新 token。如果先给出一段草稿，每个位置左侧的内容就已知了。AR 模型可以在一次前向计算中并行评估所有候选 token 的条件概率。</p>
+    <p>LLaDA3.0-Air-Preview 延续了 LLaDA 系列的块扩散（BD）方法。我们在 Ling-3.2-Air 的基础上继续训练，联合优化 AR 和 BD 两个目标。推理时，模型先用 BD 并行起草，再用自身的 AR 路径验证整段草稿。两条路径共享主干和词表输出头，无需额外部署草稿模型。我们把这种方法称为自投机解码（Self-Speculative Decoding）。</p>
+  </div>
+  <div id="round" class="tech-figure wide-figure">
+    <div class="fig-head">
+      <h3 id="round-title">一轮自投机解码</h3>
+      <div class="controls" id="round-mode">
+        <button aria-pressed="true">机制示意</button>
+        <button aria-pressed="false">定长实测</button>
+      </div>
+    </div>
+    <div id="decode-view" class="graphic"></div>
+    <div class="round-tools">
+      <div class="fig-tools" id="round-steps" role="group" aria-label="切换解码步骤或实测任务"></div>
+      <button type="button" id="round-play"></button>
+    </div>
+    <p id="round-note" aria-live="polite" aria-atomic="true"></p>
+    <p id="round-caption">本例采用拒绝采样，每格代表一个示意 token。动画不反映实际耗时。</p>
+  </div>
+  <details id="sampling" class="paper-fold">
+    <summary>首次拒绝时如何补采？</summary>
+    <p>设选中某个 token 时，草稿给它的概率是 q，AR 给它的目标概率是 p。它被接受的概率为 min(1, p/q)。遇到第一个被拒绝的候选时，对词表中的每个 token 计算 max(p − q, 0)，将结果归一化，再从中采样一个 token。由于前缀已经改变，后面的部分需要重新起草。如果整段草稿都通过，就从块末的 AR 分布中再采样一个 token。<a class="method-ref" href="https://proceedings.mlr.press/v202/leviathan23a.html" target="_blank" rel="noopener noreferrer"><cite>Fast Inference from Transformers via Speculative Decoding</cite> ↗</a></p>
+    <div class="residual"><table>
+<thead><tr><th scope="col">Token</th><th>电影</th><th>烟花</th><th>夜景</th><th>其他</th></tr></thead>
+<tbody><tr><th scope="row">起草概率 q</th><td>40%</td><td>10%</td><td>10%</td><td>40%</td></tr>
+<tr><th scope="row">目标概率 p</th><td>10%</td><td>30%</td><td>20%</td><td>40%</td></tr>
+<tr><th scope="row">max(p − q, 0)</th><td>0%</td><td>20%</td><td>10%</td><td>0%</td></tr>
+<tr><th scope="row">补采概率</th><td>0</td><td>⅔</td><td>⅓</td><td>0</td></tr>
+</tbody></table></div>
+
+    <p>第 4 个位置选中了「电影」，接受概率为 10% / 40% = 25%。这一次它被拒绝了。表中「其他」这一列里的每个 token 在两个分布中的概率都相同，因此只可能补采到「烟花」或「夜景」，概率分别为 2/3 和 1/3。动画展示了抽到「烟花」的情形。</p>
+  </details>
+  <div class="lineage" id="family">
+    <h3>LLaDA 的技术演进</h3>
+    <div>
+      <span><strong>LLaDA 2.0</strong>块扩散并行生成</span>
+      <span><strong>LLaDA2.1</strong>替换已生成的 token</span>
+      <span><strong>LLaDA2.2</strong>插入、删除与块级路由</span>
+      <span><strong>LLaDA3.0</strong>共享主干的自投机解码</span>
+    </div>
+  </div>
+  <article class="study" id="selector">
+    <div class="study-copy">
+      <div class="kicker">架构</div>
+      <h3>BiKDA</h3>
+      <h4>块内双向递推，跨块只看历史</h4>
+      <p>我们在基座模型采用的 Kimi Delta Attention（KDA）基础上，加入块内反向递推，得到 BiKDA。并行起草时，正向分支从块前的历史状态出发，反向分支从块尾的零状态出发。配合块内双向短卷积，每个位置都能利用左右两侧的线索。</p>
+      <p>在位置 i，正向分支先更新再读出，覆盖历史前缀和块内前 i 个位置。反向分支先读出再更新，只覆盖 i 右侧的位置。因此，合并两路状态时，当前位置的更新只计入一次。</p>
+      <div class="equation" aria-label="BiKDA readout">
+        <math display="block">
+          <msub><mi>o</mi><mi>i</mi></msub><mo>=</mo>
+          <msup>
+            <mrow><mo>(</mo>
+              <msubsup class="state-fwd"><mi>S</mi><mi>i</mi><mo>→</mo></msubsup>
+              <mo>+</mo>
+              <msubsup class="state-bwd"><mi>S</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mo>←</mo></msubsup>
+            <mo>)</mo></mrow><mo>⊤</mo>
+          </msup>
+          <mspace width=".15em"></mspace>
+          <msub><mover accent="true"><mi>q</mi><mo>~</mo></mover><mi>i</mi></msub>
+        </math>
+        <div class="initial-states">
+          <math><msubsup class="state-fwd"><mi>S</mi><mn>0</mn><mo>→</mo></msubsup><mo>=</mo><msub><mi>S</mi><mtext>hist</mtext></msub></math>
+          <math><msubsup class="state-bwd"><mi>S</mi><mrow><mi>B</mi><mo>+</mo><mn>1</mn></mrow><mo>←</mo></msubsup><mo>=</mo><mn>0</mn></math>
+        </div>
+      </div>
+      <p class="small-copy">块长为 B，状态矩阵 S 的形状为 <math><msub><mi>d</mi><mi>k</mi></msub><mo>×</mo><msub><mi>d</mi><mi>v</mi></msub></math>。查询向量 <math><msub><mover accent="true"><mi>q</mi><mo>~</mo></mover><mi>i</mi></msub></math> 为归一化并缩放后的列向量。只有因果路径更新跨块缓存。</p>
+    </div>
+    <div id="bikda" class="tech-figure">
+      <div class="fig-head"><b>双向状态读出</b><output id="bi-pos"></output></div>
+      <div id="bi-chart" class="graphic"></div>
+      <div class="bi-legend"><span id="bi-forward"></span><span id="bi-reverse"></span></div>
+      <label class="control-line"><span>选择位置</span><input type="range" min="1" max="8" value="4" id="bi-cursor"></label>
+      <p id="bi-note" aria-live="polite"></p>
+    </div>
+  </article>
+  <article class="study right-copy" id="training">
+    <div class="study-copy" id="soldiff">
+      <div class="kicker">块扩散训练</div>
+      <h3><a class="paper-link" href="https://openreview.net/forum?id=eJzqNAI5SN" target="_blank" rel="noopener noreferrer">SOLDIFF<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></h3>
+      <h4>同一句话，先给模型哪些线索？</h4>
+      <p>「出门记得带」后面能接很多词。如果还知道「外面下雨了」，空缺处的答案就更容易猜了。</p>
+      <p>训练时，遮住的词数相同，留下的线索却可能大不相同。SOLDIFF 根据文本内容学习揭示各个位置的顺序，让有助于还原原文的线索组合在训练中更常出现。</p>
+      <p class="small-copy">改变的是训练时提供线索的顺序。词在原句中的位置保持不变，模型同时预测所有空缺。</p>
+      <details class="technical-detail" id="order-learning">
+        <summary>如何学习揭示顺序并分配训练权重？</summary>
+        <p>后验网络根据历史和完整目标块为各个位置打分。训练时按分数依次抽取位置，不重复抽取，从而得到一个揭示顺序。先验头只看历史和已经遮挡的块，学习预测剩余位置的顺序。计算重建损失时，较早揭示的位置权重更高。</p>
+      </details>
+      <details class="technical-detail" id="mirror-training">
+        <summary>动态块长与掩码比例</summary>
+        <p>动态块长（Dynamic Block Size）让模型在训练时接触不同长度的块。对于长度为 n 的块，Mirror Masking 沿同一揭示顺序分别遮挡 m 和 n + 1 − m 个位置。这样，模型就能根据两组线索分别还原同一段文本。</p>
+      </details>
+    </div>
+    <div class="tech-figure" id="mask-figure">
+      <div class="fig-head">
+        <b>出门要带什么？</b>
+        <button id="mask-answer" aria-pressed="false" aria-controls="mask-grid"></button>
+      </div>
+      <div id="mask-grid">
+        <div class="mask-row">
+          <div class="row-caption">从左到右</div>
+          <div id="mask-left" class="pieces"></div>
+        </div>
+        <div class="mask-row">
+          <div class="row-caption">随机</div>
+          <div id="mask-random" class="pieces"></div>
+        </div>
+        <div class="mask-row">
+          <div class="row-caption"><b>SOLDIFF</b><span>按内容选择线索</span></div>
+          <div id="mask-input" class="pieces"></div>
+        </div>
+      </div>
+      <div class="mask-tools">
+        <label class="control-line"><span>保留片段数</span><input type="range" min="0" max="5" value="3" id="mask-step"><output for="mask-step" id="mask-amount"></output></label>
+        <button id="mask-ranks" aria-controls="mask-grid" aria-pressed="false"></button>
+      </div>
+      <p id="mask-note" aria-live="polite"></p>
+      <div class="mask-caption">分词和顺序仅用于说明原理，实际训练以 token 为单位。</div>
+    </div>
+  </article>
+  <article class="study" id="hybrid">
+    <div class="study-copy">
+      <div class="kicker">推理</div>
+      <h3>Correction Head</h3>
+      <h4>如何根据已选的 token 修正后续预测？</h4>
+      <p>BD 并行起草时，靠后的位置还看不到前面实际选中的 token。AR 验证时能看到这些选择。一旦某个位置未通过验证，后面的候选也会被舍弃。</p>
+      <p>启用修正头后，轻量的门控循环单元（GRU）依次读入已选的草稿 token，结合本轮 BD 的隐藏表征，修正后续位置的候选分布。主干仍只需一次 BD 起草和一次 AR 验证。</p>
+    </div>
+    <div class="tech-figure" id="head-figure">
+      <div class="fig-head"><b>候选分布示意</b>
+        <div id="head-modes" class="controls"><button aria-pressed="false">关闭</button><button aria-pressed="true">启用</button></div>
+      </div>
+      <div id="head-chart" class="graphic"></div>
+      <label class="control-line"><span>已选草稿长度</span><input id="head-count" type="range" min="1" max="4" value="2"></label>
+      <p id="head-note"></p>
+    </div>
+  </article>
+  <div class="submethods" id="inference-optimizations">
+    <div id="uploop">
+      <h3>UpLoop <span>→</span> Loop Distillation</h3>
+      <p id="distillation">我们用部分数据继续训练 Air，让选定的中间层反复处理自己的输出，逐轮更新表征（UpLoop）。随后冻结这个多轮计算的教师模型，训练学生模型中对应的层，让它用一次计算逼近教师层最后一轮的表征（Loop Distillation）。这样，推理时各层只需计算一次。</p>
+    </div>
+    <div><h3>Block Routing</h3>
+      <p>我们沿用 LLaDA2.2 的块级专家路由。起草时，先为整块选出一组候选专家，再由每个位置从中选择。这样可以减少一轮起草需要读取的专家权重。AR 验证时仍为每个 token 单独选择专家。<a class="method-ref" href="https://huggingface.co/inclusionAI/LLaDA2.2-flash" target="_blank" rel="noopener noreferrer"><cite>LLaDA2.2-flash · Block Routing</cite> ↗</a></p>
+    </div>
+  </div>
+  <div class="submethods" id="serving" role="group" aria-labelledby="serving-label">
+    <div class="kicker" id="serving-label">服务</div>
+    <article>
+      <h3>Dynamic Draft</h3>
+      <h4>让草稿长度随生成难度自适应变化</h4>
+      <p>我们根据近期草稿的接受情况与当前预测的置信度，动态调整下一轮的草稿长度。在容易预测的片段中，模型使用更长的草稿，充分发挥并行生成能力。在不确定性较高的片段中，模型主动缩短草稿，减少无效计算。</p>
+    </article>
+    <article>
+      <h3>Dynamic Verify</h3>
+      <h4>让计算资源集中在更可能被接受的位置</h4>
+      <p>我们结合草稿不同位置的预测置信度、历史接受情况和验证开销，动态选择每轮的验证范围。当模型对后续预测更有把握时，一次验证更长的片段。当预测不确定性较高时，仅验证草稿的前一部分，从而在并行生成能力与计算开销之间取得更好的平衡。</p>
+    </article>
+  </div>
+</section>
+<section class="block" id="results">
+  <div class="cap-title" id="res-academic">
+    <div class="kicker">评测结果</div>
+    <div class="result-head">
+      <h2>模型能力对比</h2>
+      <a href="#res-production"><span>查看推理加速比</span> ↓</a>
+    </div>
+  </div>
+  <div id="capabilities">
+    <div class="bench-tools">
+      <div class="filter-scores" role="group" aria-label="筛选任务">
+        <button data-scope="preview-air" aria-pressed="true">总览</button>
+        <button data-scope="ref-general" aria-pressed="false">通用</button>
+        <button data-scope="ref-agent" aria-pressed="false">智能体</button>
+        <button data-scope="ref-vl" aria-pressed="false">多模态</button>
+      </div>
+      <div class="controls" id="bench-view" role="group" aria-label="评测视图">
+        <button type="button" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M2 12.5h16M8 3v14"/></svg><span>成绩表</span></button>
+        <button type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 2v16M9 6h8M4 10h5M9 14h5"/></svg><span>分差图</span></button>
+      </div>
+    </div>
+    <div id="preview-air">
+      <div id="score-matrix">
+        <table class="score-sheet" aria-label="五模型评测成绩">
+          <colgroup><col class="family-col"><col class="task-col"><col class="main-col"><col class="clover-col"><col><col><col></colgroup>
+          <thead><tr>
+            <th scope="colgroup" colspan="2">Benchmark</th>
+            <th scope="col" class="our-model" aria-label="LLaDA3.0-Air-Preview"><span>LLaDA3.0-<br>Air-Preview</span><small>LLaDA3.0-<br>Air-Preview</small></th>
+            <th scope="col" aria-label="Clover-35B-A3B Preview"><span>Clover-35B-A3B<br>Preview</span><small>Clover<br>35B-A3B</small></th>
+            <th scope="col" aria-label="Ling-3.2-Air"><span>Ling-3.2-Air</span><small>Ling<br>3.2-Air</small></th>
+            <th scope="col" aria-label="LLaDA2.2 Flash"><span>LLaDA2.2<br>Flash</span><small>LLaDA2.2<br>Flash</small></th>
+            <th scope="col" aria-label="LLaDA2.1 Flash"><span>LLaDA2.1<br>Flash</span><small>LLaDA2.1<br>Flash</small></th>
+          </tr></thead>
+          <tbody id="ref-general">
+            <tr><th scope="rowgroup" rowspan="0">通用</th><th scope="row">LiveCodeBench v6</th><td class="our-model">79.52</td><td>72.60</td><td>83.92<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">GPQA Diamond</th><td class="our-model">86.11</td><td>83.80</td><td>83.96<sup>*</sup></td><td>48.67</td><td>67.30</td></tr>
+            <tr><th scope="row">AIME 2026</th><td class="our-model">93.33</td><td>83.30</td><td>93.33<sup>*</sup></td><td>62.24</td><td>74.01</td></tr>
+            <tr><th scope="row">OlympiadBench</th><td class="our-model">87.41</td><td aria-label="未展示成绩">–</td><td>86.52<sup>*</sup></td><td>74.48</td><td>76.59</td></tr>
+            <tr><th scope="row">Multi-IF</th><td class="our-model">81.32</td><td aria-label="未展示成绩">–</td><td>81.44<sup>*</sup></td><td>73.67</td><td>76.41</td></tr>
+            <tr><th scope="row">HLE (text only)</th><td class="our-model">27.34</td><td>12.80</td><td aria-describedby="ling-caveat">31.42</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">AA-LCR 1.1</th><td class="our-model">78.40</td><td>72.00</td><td>81.90<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row" aria-describedby="score-sci">SciCode</th><td class="our-model">50.35</td><td>30.90</td><td>51.80</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+          </tbody>
+          <tbody id="ref-agent">
+            <tr><th scope="rowgroup" rowspan="0">智能体</th><th scope="row">Terminal-Bench 2.1</th><td class="our-model">73.03</td><td>51.70</td><td>71.91<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row" aria-describedby="score-swe">SWE-bench Pro</th><td class="our-model">51.98</td><td>46.50</td><td>53.63<sup>*</sup></td><td>30.10</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">TAU3-Banking</th><td class="our-model">47.84</td><td>14.40</td><td>50.51</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row" aria-describedby="score-automation">AutomationBench v1.0.6</th><td class="our-model">68.76</td><td aria-label="未展示成绩">–</td><td>71.32<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">BrowseComp</th><td class="our-model">82.57</td><td aria-label="未展示成绩">–</td><td aria-describedby="ling-caveat">85.47</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">BFCL v4</th><td class="our-model">71.81</td><td>67.90</td><td>74.51<sup>*</sup></td><td>60.78</td><td>41.04</td></tr>
+          </tbody>
+          <tbody id="ref-vl">
+            <tr><th scope="rowgroup" rowspan="0">多模态</th><th scope="row">MMMU-Pro Vision</th><td class="our-model">75.66</td><td aria-label="未展示成绩">–</td><td>79.54<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">MMSearch</th><td class="our-model">79.33</td><td aria-label="未展示成绩">–</td><td>77.59<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">CharXiv-RQ</th><td class="our-model">83.60</td><td aria-label="未展示成绩">–</td><td>84.50</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">OmniDocBench 1.5</th><td class="our-model">90.82</td><td aria-label="未展示成绩">–</td><td>92.30</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr data-independent><th scope="row" aria-describedby="score-gdp">GDPval-AA v2.1</th><td class="our-model">1496.90</td><td aria-label="未展示成绩">–</td><td>1538.15</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="score-diffs" hidden>
+        <div class="diff-tool">
+          <label for="compare-model"><strong>Air Preview</strong> <span>−</span></label>
+          <select id="compare-model" aria-label="对比模型">
+            <option value="2" selected>Ling-3.2-Air</option>
+            <option value="1">Clover-35B-A3B Preview</option>
+            <option value="3">LLaDA2.2 Flash</option>
+            <option value="4">LLaDA2.1 Flash</option>
+          </select>
+          <span id="pair-count"></span>
+        </div>
+        <div id="ability-chart"></div>
+      </div>
+      <div class="score-notes">
+        <p id="ling-source"><b>*</b> <span>Ling-3.2-Air 的内部评测成绩，其余 Ling 成绩引自官方模型卡。</span></p>
+        <p><b>–</b> <span>未展示成绩。不同模型的评测设置可能有差异。</span></p>
+        <div class="score-methods">
+          <p id="ling-caveat"><span data-band="ref-general">Ling-3.2-Air 的 HLE 成绩是否仅基于文本尚待确认。</span> <span data-band="ref-agent">Ling-3.2-Air 的 BrowseComp 搜索与工具预算尚待确认。</span></p>
+          <p id="score-sci" data-band="ref-general">Air Preview 在 SciCode 上按步骤计分。</p>
+          <p id="score-swe" data-band="ref-agent">Air Preview 在 SWE-bench Pro 上使用 Claude Code 评测框架。</p>
+          <p id="score-automation" data-band="ref-agent">AutomationBench v1.0.6 的两项成绩均按 AA-partial 计分。</p>
+          <p id="score-gdp" data-band="ref-vl">GDPval-AA v2.1 采用独立量表。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="res-production" class="perf-section">
+    <div class="fig-head">
+      <h3>Self-Spec 相对标准 AR 的单请求加速比</h3>
+      <div class="controls" id="speed-tabs">
+        <button aria-pressed="true">端到端</button>
+        <button aria-pressed="false">解码阶段</button>
+      </div>
+    </div>
+    <div class="perf-body">
+      <div><div id="perf-stat"></div><p id="perf-note"></p></div>
+      <div id="perf-chart"></div>
+    </div>
+  </div>
+  <details class="paper-fold" id="speed-table">
+    <summary>查看数学与代码任务明细</summary>
+    <div class="board" id="benchmark-details">
+<div class="board-title">
+<h3>数学与代码任务分项结果</h3>
+<div class="switch" id="task-filter">
+<button aria-pressed="true">全部</button>
+<button aria-pressed="false">数学推理</button>
+<button aria-pressed="false">代码生成</button>
+</div>
+</div>
+<div class="board-scroll"><table aria-label="单请求速度评测">
+<thead><tr><th scope="col">Benchmark</th><th scope="col">题数</th><th scope="col">端到端加速比</th><th scope="col">解码加速比</th><th scope="col">TPF</th></tr></thead>
+<tbody data-group="1"><tr><th scope="row">GSM8K<small>数学推理</small></th><td>1,319</td><td class="boost"><span><u style="width:95.31%"></u></span>3.86×</td><td>3.91×</td><td>4.119</td></tr></tbody>
+<tbody data-group="1"><tr><th scope="row">MATH-500<small>数学推理</small></th><td>500</td><td class="boost"><span><u style="width:100.00%"></u></span>4.05×</td><td>4.08×</td><td>4.228</td></tr></tbody>
+<tbody data-group="1"><tr><th scope="row">AIME25<small>数学推理</small></th><td>30</td><td class="boost"><span><u style="width:97.53%"></u></span>3.95×</td><td>3.97×</td><td>4.089</td></tr></tbody>
+<tbody data-group="2"><tr><th scope="row">HumanEval<small>代码生成</small></th><td>164</td><td class="boost"><span><u style="width:81.98%"></u></span>3.32×</td><td>3.48×</td><td>3.517</td></tr></tbody>
+<tbody data-group="2"><tr><th scope="row">MBPP<small>代码生成</small></th><td>500</td><td class="boost"><span><u style="width:84.94%"></u></span>3.44×</td><td>3.54×</td><td>3.618</td></tr></tbody>
+<tbody data-group="2"><tr><th scope="row">LiveCodeBench v6<small>代码生成</small></th><td>64</td><td class="boost"><span><u style="width:56.54%"></u></span>2.29×</td><td>≈2.22×</td><td>2.131</td></tr></tbody>
+</table></div>
+<p class="footnote">TPF 表示每次前向计算平均生成的 token 数。≈ 表示近似值。</p>
+</div>
+
+  </details>
+  <details class="paper-fold" id="sample-speed">
+    <summary>查看 15 项通用、智能体和多模态任务的抽样测速结果</summary>
+    <p>在各项任务中抽取部分样本，用同一 Air Preview 模型（BF16）比较 Self-Spec 与标准 AR（1×）的生成速度。</p>
+    <div class="sample-tables">
+      <table class="sample-ratios">
+        <thead><tr><th scope="col">通用</th><th scope="col">端到端加速比</th><th scope="col">解码加速比</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">KOR-Bench</th><td><span style="--ratio:3.25">3.25×</span></td><td><span style="--ratio:3.42">3.42×</span></td></tr>
+          <tr><th scope="row">AIME 2026</th><td><span style="--ratio:3.78">3.78×</span></td><td><span style="--ratio:3.84">3.84×</span></td></tr>
+          <tr><th scope="row">OlympiadBench</th><td><span style="--ratio:3.86">3.86×</span></td><td><span style="--ratio:3.90">3.90×</span></td></tr>
+          <tr><th scope="row">HLE (text only)</th><td><span style="--ratio:2.61">2.61×</span></td><td><span style="--ratio:2.63">2.63×</span></td></tr>
+          <tr><th scope="row">IFBench</th><td><span style="--ratio:3.27">3.27×</span></td><td><span style="--ratio:3.60">3.60×</span></td></tr>
+          <tr><th scope="row">SciCode</th><td><span style="--ratio:3.03">3.03×</span></td><td><span style="--ratio:3.06">3.06×</span></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">汇总</th><td><span style="--ratio:3.27">3.27×</span></td><td><span style="--ratio:3.38">3.38×</span></td></tr>
+        </tfoot>
+      </table>
+      <table class="sample-ratios">
+        <thead><tr><th scope="col">智能体</th><th scope="col">生成速度比</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Terminal-Bench 2.1</th><td><span style="--ratio:2.61">2.61×</span></td></tr>
+          <tr><th scope="row">SWE-bench Pro</th><td><span style="--ratio:3.67">3.67×</span></td></tr>
+          <tr><th scope="row">TAU3-Banking</th><td><span style="--ratio:3.54">3.54×</span></td></tr>
+          <tr><th scope="row">AutomationBench v1.5</th><td><span style="--ratio:3.94">3.94×</span></td></tr>
+          <tr><th scope="row">BFCL v4</th><td><span style="--ratio:3.34">3.34×</span></td></tr>
+        </tbody>
+      </table>
+      <p>智能体任务按每秒生成的 token 数计算速度比（Self-Spec ÷ AR）。AutomationBench 测速使用 v1.5，能力评测使用 v1.0.6。</p>
+      <table class="sample-ratios">
+        <thead><tr><th scope="col">多模态</th><th scope="col">端到端加速比</th><th scope="col">解码加速比</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MMMU-Pro Vision</th><td><span style="--ratio:2.45">2.45×</span></td><td><span style="--ratio:2.50">2.50×</span></td></tr>
+          <tr><th scope="row">BabyVision</th><td><span style="--ratio:2.45">2.45×</span></td><td><span style="--ratio:2.48">2.48×</span></td></tr>
+          <tr><th scope="row">CharXiv-RQ</th><td><span style="--ratio:2.38">2.38×</span></td><td><span style="--ratio:2.53">2.53×</span></td></tr>
+          <tr><th scope="row">OmniDocBench 1.5</th><td><span style="--ratio:3.09">3.09×</span></td><td><span style="--ratio:3.17">3.17×</span></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">汇总</th><td><span style="--ratio:2.58">2.58×</span></td><td><span style="--ratio:2.65">2.65×</span></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </details>
+</section>
+<dialog id="poster-view"><form method="dialog"><button type="submit" autofocus>关闭图片</button></form><img alt=""></dialog>
+<section class="block" id="quickstart">
+  <div class="kicker" id="models">快速开始</div>
+  <h2>用 SGLang 启动推理服务<a href="#quickstart" class="hash">#</a></h2>
+  <div id="qs-air">
+<div class="code">
+  <div class="code-bar"><span>Air · bash</span><button class="copy" type="button" aria-live="polite" aria-controls="air-command">复制</button></div>
+  <pre id="air-command" tabindex="0">MODEL=/path/to/air/hf
+HEAD_PT=/path/to/air/head.pt
+
+python -m sglang.launch_server \
+  --model-path "$MODEL" \
+  --served-model-name lladahybrid \
+  --tp-size 4 \
+  --attention-backend fa3 \
+  --max-running-requests 1 \
+  --lladahybrid-fast self-spec \
+  --lladahybrid-correction-head "$HEAD_PT" \
+  --enable-dllm-tpf \
+  --host 127.0.0.1 \
+  --port 30000</pre>
+</div>
+  </div>
+  <details class="paper-fold">
+    <summary>运行环境与模型路径</summary>
+<p>准备好 BF16 权重和支持 --lladahybrid-fast 的 SGLang 环境。以下示例用 4 张 GPU 做张量并行（TP4），每次处理一个请求（BS1），使用 FA3 和校正头进行自投机解码。</p>
+<p class="repo-link"><a href="https://code.alipay.com/xiaoqiu.gxx/sglang_opensource?ref=xiaoqiu%2Fllada-hybrid-opensource1214" target="_blank" rel="noopener noreferrer">SGLang 推理分支（内部访问）↗</a></p>
+<p>Air 外置校正头：将 MODEL 指向模型目录，HEAD_PT 指向配套的 head.pt。使用内置校正头的 Air VL 时，请改用下方折叠栏中的命令。</p>
+  </details>
+  <details class="paper-fold">
+    <summary>Air VL 内置校正头启动命令</summary>
+<p>只需指定模型目录。启动器会自动启用 TP4、BS1、Self-Spec、FA3、内置校正头和 TPF 统计。</p>
+<div class="code">
+  <div class="code-bar"><span>Air VL · bash</span><button class="copy" type="button" aria-live="polite" aria-controls="vl-command">复制</button></div>
+  <pre id="vl-command" tabindex="0">MODEL=/path/to/air-vl-with-head
+
+python -m sglang.launch_server \
+  --model-path "$MODEL" \
+  --served-model-name lladahybrid \
+  --host 127.0.0.1 \
+  --port 30000</pre>
+</div>
+<p>仅处理文本时可追加 --disable-lladahybrid-vision。服务将跳过视觉编码器和投影层，保留校正头，并拒绝图片输入。</p>
+  </details>
+  <details class="paper-fold">
+    <summary>发送请求并查看 TPF</summary>
+<p>服务就绪后，在同一台机器的另一个终端运行。BS1 下使用校正头采样需设置 temperature &gt; 0 和 top_k=20。temperature=0 或 top_k=1 会切换到贪心解码，跳过校正头。</p>
+<div class="code">
+  <div class="code-bar"><span>curl</span><button class="copy" type="button" aria-live="polite" aria-controls="first-request">复制</button></div>
+  <pre id="first-request" tabindex="0">curl -sS http://127.0.0.1:30000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "lladahybrid",
+    "messages": [
+      {"role": "user", "content": "小明有 12 个苹果，送出 5 个，又买了 3 个。现在有几个苹果？请写出计算过程。"}
+    ],
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95,
+    "max_completion_tokens": 512,
+    "stream": false
+  }'</pre>
+</div>
+<p>在 choices[0].message.content 查看回答。usage.tpf 表示每次解码前向平均生成的 token 数，等于 completion_tokens 除以解码前向次数。每轮起草和验证各计一次，不计入提示词预填充。没有解码前向时，响应会省略该字段。</p>
+<h3>流式请求与 OpenAI Python SDK</h3>
+<p>流式请求设置 "stream": true 和 "stream_options": { "include_usage": true }，在最后的用量统计中查看 TPF。使用 OpenAI Python SDK 时，通过 extra_body={"top_k": 20} 传入 top_k。</p>
+  </details>
+  <details class="paper-fold">
+    <summary>默认解码策略与可选参数</summary>
+<p>BS1 加载校正头后，Self-Spec 自动启用拒绝采样和完整的 Decode CUDA Graph。起草窗口固定为 16 个位置，包含 1 个待提交 token 和 15 个候选位置。验证窗口根据置信度和近期接受情况选择 4、8 或 16 个位置。</p>
+<p>每个起草块默认最多使用 16 个专家，追加 --lladahybrid-draft-expert-capacity 0 可取消限制。下方 YAML 中的自适应验证、提前起草和 TP4 词表分片采样均可单独设为 false。</p>
+<p>固定指数校正头使用 [1.0, 1.8, 3.0, 4.0]，TVCE 校正头使用训练得到的指数。服务自动选择，无需提供采样策略文件。</p>
+  </details>
+  <details class="paper-fold">
+    <summary>可选：用 YAML 复用启动参数</summary>
+<p>将以下配置保存为 lladahybrid_air_self_spec.yaml。命令行参数优先，未指定的选项沿用服务预设。</p>
+<div class="code">
+  <div class="code-bar"><span>yaml</span><button class="copy" type="button" aria-live="polite" aria-controls="server-yaml">复制</button></div>
+  <pre id="server-yaml" tabindex="0">lladahybrid-fast: self-spec
+attention-backend: fa3
+max-running-requests: 1
+lladahybrid-draft-expert-capacity: 16
+lladahybrid-adaptive-verify: true
+lladahybrid-overlap-draft: true
+lladahybrid-sharded-vocab: true
+enable-dllm-tpf: true</pre>
+</div>
+<p>使用外置校正头时，运行以下命令加载配置。采样参数仍在客户端设置。</p>
+<div class="code">
+  <div class="code-bar"><span>bash</span><button class="copy" type="button" aria-live="polite" aria-controls="yaml-command">复制</button></div>
+  <pre id="yaml-command" tabindex="0">MODEL=/path/to/air/hf
+HEAD_PT=/path/to/air/head.pt
+
+python -m sglang.launch_server \
+  --model-path "$MODEL" \
+  --served-model-name lladahybrid \
+  --tp-size 4 \
+  --lladahybrid-correction-head "$HEAD_PT" \
+  --config lladahybrid_air_self_spec.yaml \
+  --host 127.0.0.1 \
+  --port 30000</pre>
+</div>
+  </details>
+</section>
+<section class="block prose" id="future-work">
+
+<h2>未来工作<a href="#future-work" class="hash">#</a></h2>
+<p>基于 LLaDA3.0 的自投机解码技术，我们还研发了全双工实时语音模型 <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer">LLaDA3.0-Live</a>。用户在对话中补充信息时，模型可以及时调整回答。</p>
+<p>接下来，我们将持续探索端到端全双工智能体 <span class="model-name">LLaDA-Dive</span>，提升模型根据界面反馈操作电脑、完成多步任务的能力，并探索适合端侧部署的模型。</p>
+</section>
+<section class="block bib" id="citation">
+
+<h2>引用本文<a href="#citation" class="hash">#</a></h2>
+<div class="code">
+  <div class="code-bar"><span>bibtex</span><button class="copy" type="button" aria-live="polite">复制</button></div>
+  <pre id="bibtex" tabindex="0">@misc{llada30airpreview2026,
+  title  = {{LLaDA3.0-Air-Preview}},
+  url    = {https://github.com/inclusionAI/LLaDA3.0},
+  author = {{Ant Group InclusionAI Team}},
+  month  = {Dec},
+  year   = {2026}
+}</pre>
+</div>
+</section>
+</main>
+<footer id="footer">
+  <div class="wrap foot">
+    <img src="static/img/logoinclusionai.png" alt="Inclusion AI">
+    <div>© 2026 The LLaDA3.0-Air-Preview Authors</div>
+  </div>
+</footer>
+<script src="static/js/translations.js"></script>
+<script src="static/js/desktops.js"></script>
+<script src="static/js/main.js"></script>
+<script src="static/js/experiments.js"></script>
+<script src="static/js/air.js"></script>
+<script src="static/js/harbor.js"></script>
+<script src="static/js/tickets.js"></script>
+<script src="static/js/pelican.js"></script>
+<script src="static/js/creations.js"></script>
+<script src="static/js/research.js"></script>
+<script src="static/js/workflows.js"></script>
+<script src="static/js/air-replays.js"></script>
+<script src="static/js/motion.js"></script>
+<script src="static/js/films.js"></script>
+</body>
+</html>

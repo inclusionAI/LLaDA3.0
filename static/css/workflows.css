@@ -1,0 +1,238 @@
+/* Interactive workflows share the report's paper, ink and spruce palette. */
+@media (max-width: 620px) {
+  .hero .actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+  .hero .actions .btn { justify-content: center; gap: 5px; padding-inline: 5px; font-size: 13px; }
+}
+@media (min-width: 621px) {
+  .hero .actions { gap: 6px; }
+  .hero .actions .btn { font-size: 14px; padding-inline: clamp(7px, calc(2vw - 14px), 11px); }
+}
+#inference, #workflows, #basics { scroll-margin-top: 14px; }
+/* Direct links to task headings should keep the tab bar above them visible. */
+.workflow h3, #genui { scroll-margin-top: 164px; }
+#demo-text { scroll-margin-top: 140px; }
+.workflow h3 { margin: 22px 0 7px; font-size: clamp(20px,2vw,24px); line-height: 1.38; text-wrap: balance; }
+.work-lead { color: var(--copy); margin-bottom: 18px; line-height: 1.6; }
+.workflow { font-size: 16px; }
+.work-sheet {
+  display: grid;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--card);
+}
+.work-sheet > * { min-width: 0; }
+.work-body { padding: clamp(20px, 3vw, 36px); }
+.work-bar, #trip-summary, .work-footer, .receipt > div, .sql-sum, .sql-verdict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.work-bar, .receipt > div, .sql-sum, .sql-verdict { justify-content: space-between; }
+.work-bar { flex-wrap: wrap; }
+.work-bar > b, .sql-sheet .work-body > b { font-size: 17px; font-weight: 600; }
+.work-sheet .seg button { font-variant-numeric: tabular-nums; }
+.work-sheet .seg button[aria-pressed=true] { color: var(--green); font-weight: 600; }
+.work-footer { justify-content: flex-end; margin: 14px 0 0; flex-wrap: wrap; font-size: 14px; }
+.work-footer button, .work-input :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  padding: 7px 13px;
+  color: var(--green);
+  line-height: 1.5;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 24px;
+}
+.work-footer button::before, .work-input :is(a,button)::before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'%3E%3Cpath d='M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.work-footer button:last-child { background: var(--green); border-color: var(--green); color: var(--card); }
+.work-footer button:hover, .work-input :is(a,button):hover { border-color: var(--green); filter: brightness(.95); }
+.work-input { margin-top: 12px; }
+.work-input > div { margin: 12px 0; }
+.work-input > div > div { padding: 15px 20px; margin-bottom: 10px; background: var(--soft); border-radius: 12px; }
+.work-input p { color: var(--copy); font-size: 15px; line-height: 1.65; max-width: 94ch; margin: 0 0 5px; }
+.work-input :is(a,button) { border-color: var(--line); margin: 7px 8px 0 0; font: 13px/1.5 var(--f-mono); }
+.work-input summary { width: fit-content; font-weight: 500; }
+.work-input .copy-prompt { font: 500 14px/1.5 var(--f-sans); }
+.work-input .copy-prompt::before { display: none; }
+.work-input p + .copy-prompt { background: var(--mint); }
+.basic-replays { border-top: 1px solid var(--line-strong); margin-top: 28px; }
+.basic-replays > summary { padding: 18px 0; font-size: 16px; font-weight: 600; }
+.basic-replays .demo-select { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 0; }
+.basic-replays .demo-select button:nth-child(n) { grid-column: auto; }
+
+/* The source poster doubles as the zoom control. */
+.trip-sheet { grid-template-columns: minmax(240px, 32%) minmax(0,1fr); }
+#trip-poster { position: relative; cursor: zoom-in; display: grid; place-items: center; background: #083e34; padding: 21px; }
+#trip-poster img {
+  width: 100%;
+  height: auto;
+  max-width: 286px;
+  border-radius: 6px;
+  box-shadow: 0 5px 24px #00150940;
+}
+#trip-poster span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 13px;
+  border: 1px solid #ffffff80;
+  background: #092f29f0;
+  color: white;
+  border-radius: 24px;
+  font-size: 13px;
+}
+#trip-poster:focus-visible { outline-offset: -5px; outline-color: white; }
+#trip-summary { flex-wrap: wrap; color: var(--copy); gap: 6px 15px; margin: 17px 0 7px; }
+#trip-summary strong { font-size: clamp(22px,2.4vw,30px); line-height: 1.32; color: var(--green); letter-spacing: -.02em; }
+#trip-summary span:last-child { padding-left: 15px; border-left: 1px solid var(--line-strong); }
+#trip-list { list-style: none; margin: 12px 0; padding: 0; }
+#trip-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 124px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0 10px 23px;
+  color: var(--copy);
+  line-height: 1.5;
+  font-size: 15px;
+}
+#trip-list li::before {
+  content: '';
+  position: absolute;
+  height: 9px;
+  width: 9px;
+  top: 18px;
+  left: 1px;
+  background: var(--green);
+  border-radius: 100%;
+}
+#trip-list li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  width: 1px;
+  top: 29px;
+  left: 5px;
+  bottom: -15px;
+  background: var(--line-strong);
+}
+#trip-list :is(time,b), #trip-list li > span { color: var(--ink); font-weight: 550; }
+#trip-list small { display: block; font-size: 13px; color: var(--copy); margin-top: 2px; }
+.work-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--copy); font-size: 15px; }
+.work-note b { color: var(--green); margin-right: 6px; font-weight: 600; }
+
+/* Business review and ticket audit */
+.brief-sheet, .audit-sheet { grid-template-columns: minmax(0, 1.65fr) minmax(0,1fr); }
+.brief-result {
+  background: linear-gradient(145deg,#0a214b,#0c3a83);
+  color: #f2f5e7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px,3vw,36px);
+}
+.brief-result > b { font-size: 15px; color: #c5dfff; font-weight: 500; }
+.brief-result strong { color: #fff; font-size: clamp(36px,4.6vw,56px); line-height: 1.18; margin: 10px 0 6px; letter-spacing: -.04em; }
+.brief-result > div { color: #93e3ff; font-size: 19px; }
+#brief-result p { color: #d9eaff; border-top: 1px solid #ffffff38; padding-top: 16px; margin-top: 20px; line-height: 1.65; font-size: 15px; }
+.brief-chart { margin-top: 28px; }
+.brief-chart > span, .brief-chart small { display: block; color: var(--copy); font-size: 14px; margin: 8px 0; }
+.brief-chart small { border-top: 1px solid var(--line); margin: 15px 0 0; padding-top: 15px; }
+.bridge-row { display: grid; grid-template-columns: 106px minmax(0,1fr) 86px; gap: 14px; align-items: center; font-size: 15px; }
+.bridge-row > b { text-align: right; font-weight: 550; }
+.bridge-axis { position: relative; height: 46px; }
+.bridge-axis::before { content:''; position: absolute; left: 50%; border-left: 1px solid var(--line-strong); height: 100%; }
+.bridge-axis i { position: absolute; display: block; left: 50%; top: 27%; height: 46%; background: var(--green); border-radius: 0 4px 4px 0; }
+.bridge-axis .negative { left: auto; right: 50%; background: var(--amber); border-radius: 4px 0 0 4px; }
+#audit-totals { display: flex; gap: clamp(15px,3vw,42px); align-items: center; font-size: 15px; color: var(--copy); }
+#audit-totals > span { font-size: 30px; }
+#audit-totals b { display: block; font-weight: 600; font-size: clamp(33px,3.5vw,48px); color: var(--ink); letter-spacing: -.03em; line-height: 1.25; }
+#audit-totals div:last-child b { color: var(--green); }
+#audit-picks, #sql-tests { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 20px 0; }
+#audit-picks button, #sql-tests button { border: 1px solid var(--line-strong); padding: 8px 6px; border-radius: 9px; line-height: 1.4; font-size: 14px; }
+#audit-picks b { display: block; font-weight: 550; margin-top: 3px; }
+#audit-picks button[aria-pressed=true], #sql-tests button[aria-pressed=true] { color: var(--green); background: var(--mint); border-color: var(--green); }
+#audit-proof p, #sql-result p { color: var(--copy); font-size: 15px; margin-bottom: 13px; min-height: 3.3em; }
+#audit-proof td, #audit-proof th { padding-block: 7px; font-size: 14px; }
+#audit-proof td:first-child { text-align: left; }
+.receipt { margin: 24px; padding: 25px; background: var(--paper); border: 1px solid var(--line); align-self: center; border-radius: 4px; box-shadow: var(--shadow); }
+.receipt > div { border-bottom: 1px dashed var(--line-strong); padding: 10px 0; font-size: 15px; line-height: 1.4; }
+.receipt .receipt-stub { font: 13px var(--f-mono); text-transform: uppercase; letter-spacing: .04em; border: 0; padding: 0; color: var(--copy); }
+.receipt > strong { display: block; margin: 8px 0 4px; font-size: 24px; }
+.receipt small { display: block; font-size: 13px; color: var(--copy); }
+.receipt .affected { color: var(--green); font-weight: 600; }
+.receipt .receipt-total { border-bottom: 0; padding: 15px 0 0; font-size: 20px; }
+
+/* Query and regression results */
+.sql-sheet { grid-template-columns: minmax(0,1.18fr) minmax(0,1fr); align-items: stretch; }
+.query { background: var(--code-bg); color: var(--code-ink); }
+#sql-version { display: flex; gap: 24px; border-bottom: 1px solid #ffffff30; padding: 0 24px; }
+#sql-version button { padding: 14px 0; font-size: 15px; }
+#sql-version [aria-pressed=true] { color: var(--code-key); box-shadow: inset 0 -2px; }
+#sql-code { padding: 16px 24px; font: 13px/1.53 var(--f-mono); margin: 0; white-space: pre; overflow: auto; tab-size: 2; }
+#sql-code em { color: var(--code-key); font-style: normal; }
+#sql-code span { color: var(--code-str); }
+.sql-sheet .work-body { align-self: center; }
+.sql-sum { align-items: baseline; }
+.sql-sum strong { font-size: 40px; }
+.sql-verdict { color: var(--green); background: var(--mint); padding: 12px; border-radius: 8px; font-size: 15px; }
+.sql-verdict.over { background: var(--gold); color: var(--ph-ink); }
+@media (max-width: 1000px) {
+  #inference, #workflows, #basics { scroll-margin-top: 36px; }
+}
+@media (max-width: 950px) {
+  .brief-sheet, .audit-sheet { grid-template-columns: minmax(0, 1.35fr) minmax(0,1fr); }
+  .work-body { padding: 22px; }
+  .receipt { margin: 16px; padding: 16px; }
+  #trip-list li { grid-template-columns: 104px 1fr auto; gap: 6px; font-size: 14px; }
+  #trip-summary span:last-child { padding: 0; border: 0; }
+  .work-bar .seg button { padding-inline: 10px; }
+  #sql-code { padding: 14px 16px; font-size: 12px; }
+}
+@media (max-width: 760px) {
+  section.block :is(#inference,#workflows) h2 { margin: 0; font-size: 25px; }
+  #inference, #workflows { flex-wrap: wrap; margin-bottom: 14px; }
+  .workflow h3, #genui { scroll-margin-top: 180px; }
+  .work-sheet { grid-template-columns: 1fr; }
+  .work-body { padding: 18px; }
+  .workflow h3 { margin-top: 16px; }
+  .workflow h3 .hash { display: none; }
+  .work-lead { font-size: 15px; margin-bottom: 13px; }
+  #trip-poster { padding: 12px 16px; display: flex; gap: 15px; justify-content: space-between; }
+  #trip-poster img { width: 65%; height: 80px; object-fit: cover; object-position: top; border-radius: 3px; box-shadow: none; }
+  #trip-poster span { position: static; flex: 0 1 auto; font-size: 12px; padding: 4px 10px; }
+  #trip-list li { grid-template-columns: 1fr auto; padding: 8px 0 8px 18px; gap: 2px; }
+  #trip-list time { grid-column: 1; }
+  #trip-list li > div { grid-column: 1 / -1; grid-row: 2; }
+  #trip-list li > span { grid-row: 1; grid-column: 2; }
+  #trip-list li::before { top: 15px; }
+  #trip-summary { font-size: 14px; gap: 3px 10px; }
+  .work-bar { gap: 8px; }
+  .work-bar > b { font-size: 16px; }
+  .work-bar .seg button { font-size: 13px; padding-inline: 10px; }
+  .work-footer { gap: 8px; }
+  .work-footer button { font-size: 13px; padding-inline: 10px; }
+  .bridge-row { grid-template-columns: 81px 1fr 72px; gap: 8px; font-size: 13px; }
+  .bridge-axis { height: 40px; }
+  .brief-chart { margin-top: 16px; }
+  .receipt { margin: 0 18px 20px; }
+  #audit-picks button, #sql-tests button { font-size: 13px; padding: 8px 4px; }
+  #audit-proof :is(td,th) { font-size: 12px; padding-inline: 5px; }
+  #sql-code { max-height: 236px; overscroll-behavior: auto; }
+  .sql-sheet > .work-body { grid-row: 1; }
+  .basic-replays .demo-select button { font-size: 12px; line-height: 1.3; text-wrap: balance; }
+}
+@media (min-width: 761px) {
+  #sql-code { min-height: 350px; }
+}

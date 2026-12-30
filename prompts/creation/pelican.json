@@ -1,0 +1,86 @@
+{
+  "coast": {
+    "prompt": "pelican-seaside.txt",
+    "prompt_sha256": "bedfc8104f6bd95101d34179662f6f11dcd861aba29f1a1d70dfa5840175fb1e",
+    "settings": {
+      "model": "preview",
+      "temperature": 0,
+      "max_tokens": 17500,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "completion_tokens": 10125,
+    "finish_reason": "stop",
+    "response_sha256": "b20ca1b5643520bec5d0e874518f3972ee38687ea8b672c31b20ac04891f55b2",
+    "html_sha256": "b20ca1b5643520bec5d0e874518f3972ee38687ea8b672c31b20ac04891f55b2",
+    "html_range_code_points": [
+      0,
+      20629
+    ],
+    "html_elapsed_ms": 10420.655,
+    "full_request_s": 10.420716043561697,
+    "comparison": {
+      "output_tokens": 3072,
+      "request_sha256": "f64e103cd62dd878c90c7812a9ca384dc1faa081808d25ad655be6f22580fa0f",
+      "request_seconds": {
+        "ar": [
+          12.59716067649424,
+          12.58727864176035,
+          12.779651951044798
+        ],
+        "ss": [
+          3.3343558460474014,
+          3.3330611269921064,
+          3.3430975694209337
+        ]
+      }
+    }
+  },
+  "classic": {
+    "prompt": "pelican.txt",
+    "prompt_sha256": "d1d1d34e919cf708a16b27ba1b37e93d2c69b5c9f9a66b34297c8f67827fdeda",
+    "settings": {
+      "model": "preview",
+      "temperature": 0,
+      "max_tokens": 16000,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "completion_tokens": 7783,
+    "finish_reason": "stop",
+    "response_sha256": "641060a5b80dcbb69130f02ef79765778e28b066cd91a325e2da12e30f29dd53",
+    "html_sha256": "503d3f5912371f4a3d334ab343752baba666f840325fbc2382bcae76ce4e5874",
+    "html_range_code_points": [
+      8,
+      16404
+    ],
+    "html_elapsed_ms": 7504.135,
+    "full_request_s": 8.09538359940052,
+    "comparison": {
+      "output_tokens": 3072,
+      "request_sha256": "28e28d8f5c6a21391bc064d833ffb0ba4f9861aee9ebabfe46b986d4c7a190a5",
+      "request_seconds": {
+        "ar": [
+          12.558713234961033,
+          12.564756305888295,
+          12.580250356346369
+        ],
+        "ss": [
+          3.1248993687331676,
+          3.1307092048227787,
+          3.1323519982397556
+        ]
+      }
+    }
+  }
+}

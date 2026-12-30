@@ -1,0 +1,1 @@
+Plan a lunar rover sample run. Start with a scan. For every site with ice purity of at least 80%, check the route. Pick the highest-purity reachable site, keeping at least 15 Wh after the round trip and drilling. Reserve only that site. Report its name, purity, battery left, reservation ID and why you skipped the other sites in under 45 words.

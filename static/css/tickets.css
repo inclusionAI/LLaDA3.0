@@ -1,0 +1,287 @@
+/* 灯光节票务工单。夜景是插画，白色票据使用原始工具记录。 */
+.agent-workspace {
+  position:relative;isolation:isolate;border-radius:24px;overflow:hidden;
+  background:#061839;color:#fff;box-shadow:0 14px 38px #0b39771a;
+  --stage:clamp(502px,39vw,532px);--edge:clamp(29px,3.55vw,52px);
+  --pale:#b7d8ff;--blue-ink:#095be0;--stub-edge:clamp(22px,2.6vw,37px)
+}
+.night-stage {display:grid;position:relative;grid-template-columns:51fr 49fr;isolation:isolate;min-height:var(--stage)}
+#festival-sky {position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.night-story {min-width:0;padding:calc(var(--edge)*.89) 9% 0 var(--edge)}
+.night-byline,.night-actions,.night-actions button,.night-track,.night-arrows {display:flex;align-items:center}
+.night-byline {gap:10px;color:#b2d8ff;font-size:14px;line-height:1.5;letter-spacing:.01em}
+.night-byline svg {color:#7fd9ff}
+.night-byline b {font-weight:550;font-size:15px;color:#e2f3ff}
+.night-byline i {height:14px;width:1px;background:#b4dbff60;margin:0 4px}
+.night-byline span {font-variant-numeric:tabular-nums}
+#agent-lab #night-head {font:610 clamp(29px,3.08vw,44px)/1.25 var(--f-sans);letter-spacing:-.04em;color:#fff;margin:19px 0 12px;text-wrap:balance}
+#agent-lab #night-head em {color:#87e1ff;font-style:normal}
+#night-copy {margin:0;font-size:clamp(15px,1.16vw,17px);line-height:1.78;font-weight:420;color:#cfdefb;max-width:30em;text-wrap:pretty}
+.night-actions {gap:clamp(14px,2.1vw,32px);margin-top:21px;flex-wrap:wrap}
+.night-icon,.night-arrows svg {height:1.22em;width:1.22em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.night-actions button {gap:8px;font-size:15px;line-height:1.35;font-weight:550;justify-content:center;transition:background .2s,transform .2s}
+#night-play {font-size:16px;background:#fff;border-radius:30px;color:#074fc3;padding:13px 21px;box-shadow:0 5px 22px #03163436}
+#night-play:hover {background:#dcf6ff;transform:translateY(-2px)}
+#night-detail {color:#dfedff;padding:12px 0}
+#night-detail:hover {color:white;text-decoration:underline;text-underline-offset:5px}
+#night-detail svg {width:1.06em;height:1.06em}
+.night-track {gap:clamp(20px,3vw,42px);background:linear-gradient(110deg,#041630,#072452);padding:21px var(--edge) 19px;box-shadow:inset 0 1px #bbdcff26}
+#agent-nav {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);flex:auto;min-width:0}
+#agent-nav button {display:grid;text-align:left;align-items:center;gap:11px;padding:4px 0 3px;line-height:1.4;font-size:15px;color:#a3bde1;transition:color .2s}
+#agent-nav button:is(:hover,[aria-pressed=true]) {color:#fff}
+#agent-nav button b,#agent-nav button small {font-size:inherit;font-weight:480}
+#agent-nav button[aria-pressed=true] b,#agent-nav button[aria-pressed=true] small{font-weight:620}
+#agent-nav small {display:none}
+.night-segment {display:block;border-radius:3px;height:3px;background:#25436b;overflow:hidden}
+.night-segment i {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2989ff,#74e4ff)}
+#agent-nav .passed i {background:#2673d8}
+#agent-nav button:hover .night-segment {background:#4070ab}
+.night-arrows {gap:10px}
+.night-arrows button {border-radius:50%;width:39px;height:39px;border:1px solid #a6cdff66;display:grid;place-items:center;color:white}
+.night-arrows button:disabled {opacity:.32;cursor:default}
+.night-arrows button:not(:disabled):hover {background:#ffffff22}
+.ticket-shell {min-width:0;display:grid;align-items:center;padding:36px var(--edge) 36px 0;filter:drop-shadow(0 18px 30px #0213355e)}
+#agent-call {min-width:0;color:#092657;background:#fdfefe;border-radius:20px;
+  --stub-height:calc(var(--stage) - 88px);--perforation:83px;--cut:11px;
+  mask:radial-gradient(circle at left calc(100% - var(--perforation)),transparent var(--cut),#000 calc(var(--cut) + .7px)) left/51% 100% no-repeat,
+       radial-gradient(circle at right calc(100% - var(--perforation)),transparent var(--cut),#000 calc(var(--cut) + .7px)) right/51% 100% no-repeat;
+  font-size:16px;font-variant-numeric:tabular-nums;line-height:1.45;
+  background-image:radial-gradient(ellipse at 100% -20%,#d9efff90,transparent 48%),linear-gradient(170deg,#fff,#f8fbff)
+}
+.stub-page {display:grid;grid-template-rows:72px minmax(0,1fr) var(--perforation);height:var(--stub-height)}
+.stub-top,.stub-foot {display:flex;align-items:center;padding:0 var(--stub-edge);gap:11px}
+.stub-top {font-weight:610;font-size:18px;position:relative}
+.stub-top::after {content:'';position:absolute;height:1px;left:var(--stub-edge);right:var(--stub-edge);bottom:0;background:#dbe8f9}
+.stub-top .night-icon {color:#1060e2;font-size:21px}
+.stub-barcode {height:26px;width:76px;margin-left:auto;opacity:.7;
+  background:repeating-linear-gradient(90deg,#12366a 0 2px,transparent 2px 4px,#12366a 4px 5px,transparent 5px 7px,#12366a 7px 10px,transparent 10px 11px,#12366a 11px 13px,transparent 13px 16px,#12366a 16px 17px,transparent 17px 20px,#12366a 20px 21px,transparent 21px 23px)}
+.stub-body {padding:0 var(--stub-edge);min-width:0;display:flex;flex-direction:column;justify-content:center;animation:ticket-slide .38s ease-out}
+@keyframes ticket-slide {from{transform:translateY(7px);opacity:.4}}
+.stub-foot {justify-content:space-between;background:#e7f3ff;position:relative}
+.stub-foot::before {content:'';position:absolute;left:17px;right:17px;top:-1px;height:1.5px;background:repeating-linear-gradient(90deg,#9abbe8 0 6px,transparent 6px 11px)}
+.stub-foot>span {font-size:15px;font-weight:520;color:#244a82}
+.stub-foot strong {font-size:32px;font-weight:620;color:var(--blue-ink);letter-spacing:-.025em}
+.stub-foot.ok {background:#dff9f5}
+.stub-foot.ok strong,.stub-foot.ok span {color:#007466}
+.stub-foot.warning {background:#fff2df}
+.stub-foot.warning strong,.stub-foot.warning span {color:#9e4208}
+.stub-foot:is(.plain,.warning) strong {font-size:21px;letter-spacing:0}
+.stub-metrics,.stub-pair {display:grid;grid-template-columns:1fr 1fr;position:relative;gap:20px}
+.stub-metrics {border-bottom:1px solid #dde8f8;padding:0 0 19px;margin-bottom:10px}
+.stub-metrics::before,.stub-pair::before {content:'';position:absolute;width:1px;top:7px;bottom:27px;left:50%;background:#d7e6fb}
+.stub-item {display:grid;justify-items:center;gap:5px}
+.stub-item small,.stub-closed small {color:#52698b;font-size:14px;font-weight:460}
+.stub-item strong,.stub-closed strong {color:#112e60;font:620 46px/1.14 var(--f-sans);letter-spacing:-.05em}
+.stub-item:last-child strong {color:var(--blue-ink)}
+.stub-line {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:42%;gap:8px;padding:9px 0;align-items:center;font-size:16px;color:#3c5272}
+.stub-line b {text-align:right;font-weight:540;color:#102e5c}
+.stub-category {display:flex;align-items:center;gap:10px;color:#29446e;font-weight:480}
+.stub-category svg {color:#1972e8}
+.stub-code,.stub-error {background:#ebf3ff;border-radius:10px;padding:14px 17px;margin-bottom:8px;line-height:1.5}
+.stub-code small,.stub-error small {font-size:13px;font-weight:530;display:block;color:#4c6180;margin-bottom:4px}
+.stub-code pre,.stub-error code {display:block;overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:none;padding:0;border:none;border-radius:0;background:none;margin:0;color:#0a4696;font:500 14px/1.55 var(--f-mono)}
+.stub-code mark {color:#a53e0c;background:#ffe0b9;border-radius:5px;padding:1px 3px}
+.stub-error {background:#fff1e2;margin-top:6px;margin-bottom:0}
+.stub-error small,.stub-error code {color:#8e3804}
+.stub-events .stub-line {font-family:var(--f-mono);font-size:14px;line-height:1.3;padding:5px 0}
+.stub-events .stub-line:first-child,.stub-events .stub-line:first-child b {color:#53739a}
+.stub-prices {display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stub-prices .stub-category {font-size:15px;gap:6px;margin-bottom:12px}
+.stub-prices .stub-line {display:flex;align-items:start;flex-direction:column;gap:0;font-size:14px;padding:5px 0}
+.stub-prices .stub-line b {font-size:16px;color:var(--blue-ink)}
+.stub-bars>div {display:grid;grid-template-columns:35% 1fr 60px;gap:10px;align-items:center;font-size:15px;padding:8px 0}
+.stub-bars>div>span:nth-child(2) {height:9px;border-radius:4px;background:#e5effc;overflow:hidden}
+.stub-bars i {display:block;width:var(--to);height:100%;background:linear-gradient(90deg,#1968f5,#43bbff);border-radius:inherit;animation:stub-fill .6s cubic-bezier(.21,.89,.3,1)}
+@keyframes stub-fill {from{width:0}}
+.stub-bars b {font-weight:570;text-align:right}
+.stub-evidence>div+div {border-top:1px solid #d9e5f9;margin-top:20px;padding-top:12px}
+.stub-evidence>div {display:grid;grid-template-columns:1fr auto;align-items:center}
+.stub-evidence .stub-line {grid-column:1/-1;font-size:18px;grid-template-columns:65%;padding:3px 0 7px}
+.stub-evidence .stub-line b {color:var(--blue-ink);font-size:25px}
+.stub-evidence small {font:14px/1.6 var(--f-mono);color:#546f8f}
+.stub-evidence>div>span {font-size:15px;justify-self:end;color:#496486}
+#agent-tests .stub-line {padding:14px 0;grid-template-columns:40% 1fr 25%}
+#agent-tests .stub-line+.stub-line {border-top:1px solid #dee9f9}
+#agent-tests b:last-child,.stub-closed span {display:flex;align-items:center;justify-content:end;gap:5px;color:#007368;font-size:15px}
+.stub-closed {display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #d7e3fa;padding:0 0 16px;margin-bottom:9px}
+.stub-closed small {grid-column:1/-1}
+.stub-closed span {align-self:center;font-weight:620;padding:6px 12px;border:1px solid #98dace;border-radius:30px;background:#e1faf5}
+.stub-final .stub-line {grid-template-columns:60%}
+.stub-final .stub-line:not(:first-child) b {color:#007368}
+.stub-scenarios>div,.sim-stepper,.sim-label {display:flex;align-items:center;gap:8px}
+.stub-scenarios>div {justify-content:space-between;padding:13px 0}
+.sim-label {color:#29446e}
+.sim-label b {font-size:16px;font-weight:540}
+.sim-label small {font-size:13px;color:#526b90}
+.sim-stepper {gap:4px}
+.sim-stepper button {display:grid;place-items:center;width:34px;height:34px;background:#e5efff;border-radius:9px;color:#125de0;font-weight:600;font-size:20px}
+.sim-stepper button:not(:disabled):hover {background:#c4e5ff}
+.sim-stepper button:disabled {opacity:.46;cursor:default}
+.sim-stepper output {min-width:2.2em;text-align:center}
+.stub-pair {border-top:1px solid #d7e3fa;padding-top:18px;margin-top:13px}
+.stub-pair::before {top:22px;bottom:4px}
+.stub-pair strong {font-size:36px}
+#agent-lab .result-note {font-variant-numeric:tabular-nums}
+#agent-logs p {font-size:14px;line-height:1.8;color:var(--ink-2);margin:9px 0}
+#agent-logs .trace-actions {margin-top:18px}
+#agent-raw,#trace-text pre {overflow:auto;max-height:60vh;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border:0;background:#071b40;border-radius:14px;color:#dceaff;font:13px/1.65 var(--f-mono);margin:0}
+#trace-view {color:var(--ink);border:1px solid var(--line);border-radius:20px;background:var(--paper);max-height:86vh;width:min(780px,94vw);padding:0;box-shadow:0 22px 100px #01132b55}
+#trace-view::backdrop {background:#02173994;backdrop-filter:blur(5px)}
+#trace-view form {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 24px;border-bottom:1px solid var(--line)}
+#trace-view form b {font-weight:580}
+#trace-view form button {font-size:26px;width:34px;height:34px;background:var(--surface-2);border-radius:50%;line-height:1}
+#trace-text {padding:4px 24px 28px;max-height:calc(85vh - 73px);overflow:auto}
+#trace-text h3 {font-size:15px;font-weight:540;margin:15px 0 8px}
+#trace-text pre {max-height:none}
+.trace-file {display:block;margin:15px 0 0 auto;background:var(--blue);color:white;border-radius:20px;padding:9px 16px;font-size:14px}
+.stub-list .stub-line {padding-block:7px}
+.stub-list .stub-line:first-child,.stub-list .stub-line:first-child b {color:#546c90;font-size:13px;font-weight:450;padding-top:0}
+.stub-list .stub-line b:last-child {color:var(--blue-ink)}
+.stub-list .stub-line:first-child b:last-child {color:#546c90}
+.stub-list .stub-line:nth-child(3),.stub-bars>div:nth-child(2),.stub-evidence>div+div,#agent-tests .stub-line:nth-child(2) {animation:ticket-slide .4s .07s backwards}
+.stub-list .stub-line:nth-child(4),.stub-bars>div:nth-child(3),#agent-tests .stub-line:nth-child(3) {animation:ticket-slide .4s .14s backwards}
+#agent-tests .stub-line:nth-child(4),.stub-closed span {animation:ticket-slide .4s .21s backwards}
+@media(min-width:1131px){
+  :lang(en) #night-copy {font-size:16px;line-height:1.58}
+  :lang(en) #agent-lab #night-head {font-size:clamp(32px,2.92vw,41px);margin:13px 0 9px}
+}
+
+@media (max-width:1130px){
+  .agent-workspace {--edge:3vw;--stub-edge:2.5vw}
+  .night-story {padding-right:5%}
+  .night-actions {margin-top:17px}
+  #night-copy {line-height:1.65}
+  .stub-prices .stub-line {font-size:12px}
+  .stub-prices .stub-category {font-size:13px}
+  .stub-bars>div {grid-template-columns:40% 1fr 47px;font-size:14px}
+  .stub-line,.stub-category {font-size:15px;gap:6px}
+  .stub-evidence .stub-line {font-size:16px}
+  #agent-nav button {font-size:14px}
+  .sim-label {display:grid;gap:1px}
+}
+@media (max-width:970px){
+  .agent-workspace {--stage:465px;--stub-edge:19px}
+  .ticket-shell {padding-block:24px}
+  #agent-call {--stub-height:399px;--perforation:70px}
+  .stub-page {grid-template-rows:60px 1fr var(--perforation)}
+  .stub-top {font-size:16px}
+  .stub-foot strong,.stub-pair strong {font-size:28px}
+  .stub-item strong,.stub-closed strong {font-size:36px}
+  .stub-pair .stub-item strong {font-size:30px}
+  .stub-line,.stub-category,.stub-bars>div,.sim-label b {font-size:14px}
+  .stub-code pre,.stub-error code {font-size:12px}
+  .stub-prices .stub-category svg {display:none}
+  .stub-prices .stub-line {min-height:57px}
+  .stub-metrics {padding-bottom:15px}
+  .stub-metrics::before {bottom:18px}
+  .night-actions button {font-size:14px}
+  #night-play {font-size:14px;padding:11px 15px}
+  .night-track {padding-block:16px}
+  .night-story {padding-right:6%}
+  #agent-lab #night-head {margin-top:13px}
+  #night-copy {font-size:14px}
+  #agent-nav button {font-size:13px}
+  .night-arrows button {width:34px;height:34px}
+  .stub-closed span,#agent-tests b:last-child {font-size:13px}
+}
+@media (max-width:780px){
+  .agent-workspace {--stage:0px;--edge:20px;--stub-edge:clamp(15px,5vw,29px);border-radius:18px;--hero:calc(222px + 39vw)}
+  .night-stage {display:block;background:linear-gradient(180deg,#052765,#061937)}
+  #festival-sky {height:var(--hero);z-index:0}
+  .night-story {padding:22px var(--edge) 0;position:relative;height:calc(var(--hero) - 5.2vw);z-index:1}
+  .night-byline {font-size:12px;gap:7px}
+  .night-byline b {font-size:13px}
+  #agent-lab #night-head {font-size:clamp(23px,6.8vw,30px);margin:10px 0 8px}
+  #night-copy {max-width:34em;font-size:14px;line-height:1.6}
+  .night-actions {gap:18px;margin-top:15px}
+  #night-play {font-size:14px;padding:10px 14px}
+  .night-actions button {font-size:13px;gap:6px}
+  .ticket-shell {padding:0 15px 12px;position:relative;z-index:1}
+  #agent-call {--stub-height:342px;--perforation:59px;--cut:8px;border-radius:14px}
+  .stub-page {grid-template-rows:53px 1fr var(--perforation)}
+  .stub-top {font-size:15px;gap:7px}
+  .stub-top .night-icon {font-size:17px}
+  .stub-barcode {height:20px;width:64px}
+  .stub-item small,.stub-closed small,.stub-foot>span,.stub-evidence>div>span {font-size:13px}
+  .stub-foot strong {font-size:25px}
+  .stub-item strong,.stub-closed strong {font-size:33px}
+  .stub-item {gap:2px}
+  .stub-line {padding-block:7px}
+  .stub-list .stub-line {padding-block:5px}
+  .stub-list .stub-line:first-child,.stub-list .stub-line:first-child b {font-size:11px}
+  :lang(en) #agent-lab #night-head {font-size:clamp(21px,5.55vw,28px)}
+  :lang(en) #night-copy {line-height:1.5}
+  .stub-category,.stub-line,.stub-bars>div,.sim-label b,.stub-code small,.stub-error small {font-size:13px}
+  .stub-code,.stub-error {padding:11px 12px;margin:4px 0}
+  .stub-scenarios>div {padding:9px 0}
+  .sim-stepper button {height:33px;width:33px}
+  .stub-pair {padding-top:12px;margin-top:10px}
+  .stub-pair .stub-item strong {font-size:26px}
+  .sim-label small {font-size:12px}
+  .stub-line {grid-template-columns:42%}
+  .stub-evidence small,.stub-events .stub-line {font-size:12px}
+  .stub-evidence .stub-line {font-size:14px}
+  .stub-evidence .stub-line b {font-size:21px}
+  .stub-prices .stub-category {margin:0;font-size:12px}
+  .stub-prices .stub-line {min-height:53px;padding:3px 0}
+  .stub-prices .stub-line b {font-size:14px}
+  #agent-tests .stub-line {padding-block:12px}
+  .stub-prices .stub-category,.stub-category {gap:5px}
+  .night-track {gap:14px;padding:11px 16px 15px;box-shadow:none;background:#061937}
+  #agent-nav {gap:7px}
+  #agent-nav b {display:none}
+  #agent-nav small {display:block}
+  #agent-nav button {text-align:center;font-size:12px;gap:7px}
+  .night-arrows {gap:6px}
+  .night-arrows button {height:31px;width:31px}
+  .night-arrows svg {width:17px}
+  #agent-raw,#trace-text pre {padding:15px;font-size:12px}
+  #trace-text {padding-inline:14px}
+  #trace-view form {padding:12px 15px}
+}
+@media (min-width:470px) and (max-width:780px){
+  .agent-workspace {--hero:calc(239px + 36vw);--edge:30px}
+  .ticket-shell {padding-inline:5%}
+  #night-copy {max-width:88%}
+  #agent-call {--stub-height:349px}
+  .stub-category,.stub-line {font-size:15px}
+  .stub-prices .stub-line {font-size:13px}
+  .stub-prices .stub-category {font-size:14px}
+  .night-track {padding-inline:5%}
+  #agent-nav button {font-size:13px}
+}
+@media(max-width:410px){
+  .night-track {padding-inline:13px;gap:10px}
+  #agent-nav {gap:5px;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.34fr)}
+  #agent-nav button {font-size:11px}
+  #night-copy {font-size:13px}
+  .night-arrows {gap:4px}
+  .night-arrows button {height:29px;width:29px}
+  .stub-foot:is(.plain,.warning) strong {font-size:17px}
+  .stub-prices .stub-line {font-size:11px}
+  .stub-line,.stub-category,.stub-bars>div {font-size:12px}
+  .stub-bars>div {gap:6px}
+}
+@media(max-width:360px){
+  .agent-workspace {--stub-edge:12px;--edge:15px;--hero:342px}
+  #agent-nav button {font-size:10px}
+  .ticket-shell {padding-inline:10px}
+  .stub-code pre,.stub-error code {font-size:11px}
+  .stub-code,.stub-error {padding:10px}
+  .stub-category svg {display:none}
+  .stub-evidence small {font-size:11px}
+  .stub-events .stub-line,.stub-prices .stub-category {font-size:11px}
+  .stub-prices .stub-line {min-height:56px}
+  .stub-scenarios .sim-stepper {font-size:13px}
+  .sim-stepper button {height:30px;width:30px}
+  .stub-scenarios .sim-label {gap:4px}
+  .stub-scenarios .sim-label b {font-size:12px}
+  #agent-tests .stub-line {grid-template-columns:40% 1fr 26%}
+  .night-actions {gap:12px}
+  #night-play {font-size:13px;padding:9px 13px}
+  .night-actions button {font-size:12px}
+  #agent-lab #night-head {font-size:22px}
+  #night-copy {font-size:12px}
+  .night-byline {font-size:11px}
+  .night-story {padding-top:16px}
+}

@@ -1,0 +1,5 @@
+你在一款实时街机游戏中控制一辆坦克。击毁对手，或在时间结束时保留比对手更多的生命值，即可获胜。一边移动一边射击。回复到达前，游戏时间持续推进，上一条指令继续生效。
+只返回一个 JSON 对象，包含 "move"（UP、DOWN、LEFT、RIGHT 或 HOLD）、"aim"（DIRECT、LEAD 或 FAN）和 "button"（FIRE 或 WAIT）。取值用大写，不要解释。
+地图大小为 120×54，原点在左上角，x 轴向右，y 轴向下。坦克速度为每秒 27 个单位，半径为 3。位置数据按 [x,y,vx,vy,HP,move,reload_ms] 排列。掩体按 [x1,y1,x2,y2,HP] 表示，被摧毁前会阻挡坦克并吸收子弹。利用横向和纵向移动，从掩体后探出、绕到侧翼并躲避炮弹。避免被困住。
+每次决策都要检查 incoming 中的来弹。每行格式为 [id,x,y,vx,vy,hit_ms_if_current_move_continues]，末项为 0 表示预计不会命中或会被挡住。每种移动方式的 radar 数据依次为 [predicted_hits_next_700ms_if_switched_after_140ms,free_travel_distance,clear_shot_after_400ms]，即 140 ms 后切换到该动作时未来 700 ms 的预计中弹数、可畅行距离、400 ms 后是否有无遮挡的射击路线。估计依据现有炮弹、墙体和假定不动的敌方位置。尽早规避威胁，避免转回连射弹道。保持机动。
+保持 FIRE 即可每隔 430 ms 进行一次三发点射，发射间隔为 100 ms，移动中也能射击。每次中弹损失 1 HP。瞄准依据本次观测锁定。DIRECT 瞄准敌方当前位置，LEAD 沿敌方运动方向提前瞄准，FAN 扫射敌方当前位置及两侧。WAIT 暂停开启新一轮点射。

@@ -1,0 +1,20 @@
+SYSTEM
+
+Control one tank in a four-player real-time arcade game. Only output one JSON object. No analysis. Win by surviving with the most HP. The clock runs during your response. Each hit costs 1 HP.
+
+Choose a path by its integer ID in PATHS. Each row is [ID, route, expected hits, clear targets at the next burst, visible enemies at the end]. A dash means none. U D L R are up down left right. Two letters mean drive then turn after 230ms or on reaching a wall. A repeated pending turn keeps its deadline. H brakes. The radar projects 520ms of movement from your recent reply time. It tracks current bullets, not future orders. CROWDED warns of closing gaps to nearby tanks based on their current motion. Incoming [ms to hit,x,y,vx,vy]. X right, Y down. Cover stops tanks and absorbs all shots.
+
+Dodge first. Never ram another tank. Strafe when a rival closes in. Prefer a moving path from LOW_RISK with a clear target. Dodge ACROSS a burst rather than along it. IDs are fixed, not ranked. Carry your momentum with SAFE_FORWARD when possible. If blocked or under fire, turn a corner with SAFE_FLANK. Both lists show low-risk paths without a crowd warning. Avoid CROWDED or braking when you can sidestep. Avoid U_TURN except to evade incoming fire or escape a trap.
+Select a close enemy in your path's clear targets. If none are clear, reposition to open a shot. Fire at a vulnerable enemy. If no enemies are visible at either end, wait and move to a new angle. If your last burst hit cover, try a different firing angle. Three shots per burst 100ms apart. FIRE repeats every 430ms. Aim points lock to this observation.
+
+Return exactly these four keys:
+"path" integer ID from PATHS.
+"target" one living enemy letter.
+"aims" three single letters in an array. D straight at observation, L lead ahead, P and M offset in opposite directions. Use D for stationary enemies. Lead moving enemies.
+"fire" integer 1 for fire or 0 for wait.
+
+USER
+
+{"ms_left":11200,"you":"A","tank":{"x":34,"y":10,"vx":27,"vy":0,"hp":14,"reload":210},"plan":"R","recent":["R","R","R"],"last_target":"B","changes":{"hit":1,"block":0,"taken":0},"ENEMIES":{"B":{"x":94,"y":10,"vx":-27,"vy":0,"hp":13,"reload":310},"C":{"x":104,"y":44,"vx":0,"vy":-27,"hp":14,"reload":420},"D":{"x":16,"y":29,"vx":0,"vy":-27,"hp":14,"reload":310}},"incoming":[[323,83,10,-117,0],[386,92,10,-117,0]],"reply_ms":130,"PATHS":[[3,"L",2,"B","BCD"],[4,"R",2,"B","BCD"],[5,"UL",0,"B","BCD"],[6,"UR",0,"B","BD"],[9,"LU",1,"B","BCD"],[11,"RU",2,"B","BD"],[12,"RD",2,"B","B"],[13,"H",2,"B","BCD"]],"LOW_RISK":[5,6],"SAFE_FORWARD":[],"SAFE_FLANK":[5,6],"CROWDED":[],"U_TURN":[3,9]}
+Respond now with ONLY one line of JSON using this exact structure. Replace every ? with a legal value. No analysis.
+{"path":?,"target":"?","aims":["?","?","?"],"fire":?}

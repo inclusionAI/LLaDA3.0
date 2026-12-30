@@ -1,0 +1,1 @@
+A train leaves at 09:47. The trip takes 2 h 38 min, then a 17 min walk. When do I arrive? Give the arrival time and show the calculation in one sentence.

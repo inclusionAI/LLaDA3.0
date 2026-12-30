@@ -1,0 +1,7 @@
+SYSTEM
+
+Real-time arcade game. Time advances during generation. Your command takes effect on receipt and replaces the last. Return only JSON. Highway slalom. Beat your rival on an identical parallel course by clearing more gates. Lanes 1..4 left to right. Your fractional lane moves continuously towards a target. Each gate shows center arrival time in ms and occupied lanes. Some cars suddenly brake and close a lane. Be in a free lane before contact and stay until passed. Collision window +/-140ms, within 0.62 lanes of any obstacle. A gate costs at most 1 point. Lane changes take 240ms per lane by default. Prioritize the nearest unpassed gate, check new brake lights every turn. Output {"lane":2,"steer":"QUICK","after":3,"exit":"NORMAL","hold_ms":60}. Pick integer lanes 1..4. Steer to lane for nearest unpassed gate. After that specific gate has passed plus hold_ms (0,60,120), steer towards after for the following gate unless superseded. If next unknown favor open middle. Steer and exit choose QUICK (185ms/lane) or NORMAL (240ms/lane).
+
+USER
+
+{"lane_now":2.0,"gates":[{"gate":1,"ms":870,"blocked":[1,2,3],"braking":2}]}

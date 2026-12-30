@@ -1,0 +1,38 @@
+把灯光节活动单和 15 条票务流水做成可交互的中文对账日报，按第一张图复刻清爽的编辑部风格。精确还原顶栏、左上星芒、深青色标题、三段按钮、图表、右侧深青色汇总卡、下方提示条。点击不同步骤时，左侧工作坊/演出/游船三行金额、横向彩条长度、右侧应收票款/张数/距结算净额以及底部解释必须一起更新，数字不要重叠。这是对账结果的可视化，不要重新推断单价。请直接使用下面三个已确认的状态对象，根据选中按钮读取该对象的三个分类金额、应收张数、总计、差额、备注。所有数值只由一个状态决定，不能预先去重。原日报按钮 id="raw" 默认选中，去重后 id="dedup"，扣除退款 id="refund"。三颗按钮平均分配给左边栏，右边卡片占总宽约四分之一。金额和差额字号至少 46px。参考画面有旧金额，请严格采用以下修订值。
+raw: {amounts:[192,203,269], tickets:73, total:664, delta:"+$54", note:"原日报含重复销售，且漏扣了退款。"}
+dedup: {amounts:[156,203,269], tickets:69, total:628, delta:"+$18", note:"X03 和 X12 是同一笔销售，去重减去 4 张票，共 36 美元。"}
+refund: {amounts:[156,185,269], tickets:67, total:610, delta:"$0", note:"X14 退了两张票，共 18 美元。与结算单一致。"}
+注意视觉稿中的旧金额已更新，以以下输入数据为准。必须逐步核对三个状态。原日报请直接用 daily.csv 中的三个分类值，不能加上退款！原日报为 192 + 203 + 269 = $664，73 张，+$54。去重后为 156 + 203 + 269 = $628，69 张，+$18。扣款后为 156 + 185 + 269 = $610，67 张，$0。
+严格按第一张视觉稿的画幅、颜色和比例，用原生 HTML、内联 CSS、SVG 和 JavaScript 写出可用网页。画板 960×660，body margin:0，box-sizing:border-box，完整铺满、无滚动条。底色铺到所有边，禁止额外页眉、卡片外框。文字清晰、对比充足，按钮有选中态且可以反复操作。不要外链、图片、网络、存储或第三方库，不要用 emoji 代替矢量图形。所有素材都自己画。只输出一个可直接保存的 HTML 文件，以 <!DOCTYPE html> 开始，以 </html> 结束。不要 Markdown、解释或额外文字。
+
+daily.csv
+category,reported_tickets,reported_usd
+Morning workshops,25,192
+Live performances,23,203
+Guided boat tours,25,269
+
+
+events.csv
+export_row,event_id,order_id,event_type,status,activity,qty
+X01,E301,ORD01,sale,settled,Paper Folding,8
+X02,E302,ORD02,sale,settled,Tide Prints,4
+X03,E303,ORD03,sale,settled,Clay Tiles,4
+X04,E304,ORD04,sale,settled,String Quartet,5
+X05,E305,ORD05,sale,settled,Harbor Jazz,12
+X06,E306,ORD06,sale,settled,Sea Songs,6
+X07,E307,ORD07,sale,settled,Beacon Cruise,8
+X08,E308,ORD08,sale,settled,Island Loop,10
+X09,E309,ORD09,sale,settled,Estuary Ride,7
+X10,E310,ORD10,sale,settled,Tide Prints,4
+X11,E311,ORD11,sale,settled,Tide Prints,1
+X12,E303,ORD03,sale,settled,Clay Tiles,4
+X13,E313,ORD13,sale,pending,Island Loop,3
+X14,E314,ORD05,refund,settled,Harbor Jazz,2
+X15,E315,ORD07,refund,failed,Beacon Cruise,1
+
+
+settlement.csv
+category,net_tickets,net_usd
+Morning workshops,21,156
+Live performances,21,185
+Guided boat tours,25,269

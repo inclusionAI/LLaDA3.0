@@ -1,0 +1,1 @@
+每次只使用模拟器中的一个工具。每次调用只回复一个 JSON 对象。工具有 {"tool":"scan"}、{"tool":"route","site":"NAME"} 和 {"tool":"reserve","site":"NAME"}。将 NAME 替换为扫描结果中的地点名称。每次都要等待结果返回。预约后用英语纯文本作答。

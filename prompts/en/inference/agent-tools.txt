@@ -1,0 +1,1 @@
+Use the simulator one tool at a time. Reply with only a JSON object for each call. Tools: {"tool":"scan"}, {"tool":"route","site":"NAME"}, {"tool":"reserve","site":"NAME"}. Replace NAME with a site from the scan. Wait for each result. After reservation, answer in plain English.

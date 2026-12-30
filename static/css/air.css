@@ -162,11 +162,7 @@ section.block .section-head h2, #quickstart h2 {font-weight:620;line-height:1.25
 .state-bwd {color:#00768b}
 [data-theme=dark] .state-bwd {color:#61dceb}
 #selector .small-copy math {color:var(--ink);font-size:1.13em}
-.paper-link {text-decoration:none;color:inherit}
-.paper-link svg {color:var(--spruce);margin-left:12px;vertical-align:top;transition:transform .2s}
-#uploop .paper-link {display:inline-flex;align-items:center;white-space:nowrap}
-#uploop .paper-link svg {width:.8em;height:.8em;margin-left:.3em}
-.paper-link:hover svg {transform:translate(2px,-2px)}
+.paper-link {color:var(--spruce);text-decoration:underline;text-underline-offset:.16em;white-space:nowrap}
 .tech-figure,.perf-section {position:relative;isolation:isolate;min-width:0;background:linear-gradient(120deg,var(--ice),var(--surface));border:1px solid var(--line);border-radius:20px;padding:clamp(22px,2.45vw,36px);box-shadow:var(--shadow)}
 .tech-figure::before {position:absolute;inset:0;z-index:-1;content:'';opacity:.4;background:radial-gradient(#68a5fb55 .75px,transparent .9px) 0 0/14px 14px;mask-image:linear-gradient(180deg,transparent,#000,transparent)}
 .fig-head {flex-wrap:wrap;line-height:1.4}
@@ -833,7 +829,6 @@ section.block .section-head h2, #quickstart h2 {font-weight:620;line-height:1.25
 #mask-figure .control-line {flex:1;padding:0;min-width:0;gap:clamp(7px,2.6cqw,16px);border:none;white-space:nowrap}
 #mask-amount {font:500 14px var(--f-mono);color:var(--spruce)}
 #mask-note {background:var(--mint);color:var(--ink-2);line-height:1.75;font-size:14px;padding:12px 15px;border-radius:10px;margin:13px 0}
-.mask-caption {font-size:12px;line-height:1.6;color:var(--muted);text-wrap:pretty}
 @container (max-width:400px){
   .pieces {gap:3px;letter-spacing:-.03em}
   .pieces>span {border-radius:6px;min-height:37px}
@@ -905,8 +900,6 @@ section.block .result-head h2 {margin:0;font-weight:620;letter-spacing:-.03em;li
 .score-notes p {margin:0;text-wrap:pretty}
 .score-methods {display:flex;flex-wrap:wrap;flex-basis:100%;align-items:baseline;gap:inherit}
 .score-methods:not(:has(p:not([hidden]))) {display:none}
-.accept-link {font-size:14px;color:var(--spruce);text-decoration:none;font-weight:530}
-.accept-link:hover {text-decoration:underline}
 #res-production,#sample-speed,#accept-length,#speed-table {scroll-margin-top:10px}
 #res-production,#accept-length {font-variant-numeric:tabular-nums}
 #results .fig-head .controls {margin:0}

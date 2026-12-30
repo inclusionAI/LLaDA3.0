@@ -700,10 +700,10 @@ Spare at gate: 30 minutes.</p></div></div></details>
   <article class="study right-copy" id="training">
     <div class="study-copy" id="soldiff">
       <div class="kicker">块扩散训练</div>
-      <h3><a class="paper-link" href="https://openreview.net/forum?id=eJzqNAI5SN" target="_blank" rel="noopener noreferrer">SOLDIFF<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></h3>
+      <h3>SOLDIFF</h3>
       <h4>同一句话，先给模型哪些线索？</h4>
       <p>「出门记得带」后面能接很多词。如果还知道「外面下雨了」，空缺处的答案就更容易猜了。</p>
-      <p>训练时，遮住的词数相同，留下的线索却可能大不相同。SOLDIFF 根据文本内容学习揭示各个位置的顺序，让有助于还原原文的线索组合在训练中更常出现。</p>
+      <p>训练时，遮住的词数相同，留下的线索却可能大不相同。<a class="paper-link" href="https://openreview.net/forum?id=eJzqNAI5SN" target="_blank" rel="noopener noreferrer">SOLDIFF</a> 根据文本内容学习揭示各个位置的顺序，让有助于还原原文的线索组合在训练中更常出现。</p>
       <p class="small-copy">改变的是训练时提供线索的顺序。词在原句中的位置保持不变，模型同时预测所有空缺。</p>
       <details class="technical-detail" id="order-learning">
         <summary>如何学习揭示顺序并分配训练权重？</summary>
@@ -738,7 +738,6 @@ Spare at gate: 30 minutes.</p></div></div></details>
         <button id="mask-ranks" aria-controls="mask-grid" aria-pressed="false"></button>
       </div>
       <p id="mask-note" aria-live="polite"></p>
-      <div class="mask-caption">分词和顺序仅用于说明原理，实际训练以 token 为单位。</div>
     </div>
   </article>
   <article class="study" id="hybrid">
@@ -841,11 +840,11 @@ Spare at gate: 30 minutes.</p></div></div></details>
   </article>
   <div class="submethods" id="inference-optimizations">
     <div id="uploop">
-      <h3><a class="paper-link" href="https://arxiv.org/abs/2610.25004" title="UpLoop: Upcycling Large Language Models with Gated Loop" target="_blank" rel="noopener noreferrer">UpLoop<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a> <span>→</span> <a class="paper-link" href="https://www.preprints.org/manuscript/202612.2527" title="Loop-Distill: Refining Information Flow in Diffusion Language Models" target="_blank" rel="noopener noreferrer">Loop Distillation<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></h3>
-      <p id="distillation">我们用部分数据继续训练 Air，让选定的中间层反复处理自己的输出，逐轮更新表征（UpLoop）。随后冻结这个多轮计算的教师模型，训练学生模型中对应的层，让它用一次计算逼近教师层最后一轮的表征（Loop Distillation）。这样，推理时各层只需计算一次。</p>
+      <h3>UpLoop <span>→</span> Loop Distillation</h3>
+      <p id="distillation">我们用部分数据继续训练 Air，让选定的中间层反复处理自己的输出，逐轮更新表征（<a class="paper-link" href="https://arxiv.org/abs/2610.25004" title="UpLoop: Upcycling Large Language Models with Gated Loop" target="_blank" rel="noopener noreferrer">UpLoop</a>）。随后冻结这个多轮计算的教师模型，训练学生模型中对应的层，让它用一次计算逼近教师层最后一轮的表征（<a class="paper-link" href="https://www.preprints.org/manuscript/202612.2527" title="Loop-Distill: Refining Information Flow in Diffusion Language Models" target="_blank" rel="noopener noreferrer">Loop Distillation</a>）。这样，推理时各层只需计算一次。</p>
     </div>
     <div><h3>Block Routing</h3>
-      <p>我们沿用 LLaDA2.2 的块级专家路由。起草时，先为整块选出一组候选专家，再由每个位置从中选择。这样可以减少一轮起草需要读取的专家权重。AR 验证时仍为每个 token 单独选择专家。<a class="method-ref" href="https://huggingface.co/inclusionAI/LLaDA2.2-flash" target="_blank" rel="noopener noreferrer"><cite>LLaDA2.2-flash · Block Routing</cite> ↗</a></p>
+      <p>我们沿用 <a class="paper-link" href="https://huggingface.co/inclusionAI/LLaDA2.2-flash" target="_blank" rel="noopener noreferrer">LLaDA2.2</a>的块级专家路由。起草时，先为整块选出一组候选专家，再由每个位置从中选择。这样可以减少一轮起草需要读取的专家权重。AR 验证时仍为每个 token 单独选择专家。</p>
     </div>
   </div>
   <div class="submethods" id="serving" role="group" aria-labelledby="serving-label">
@@ -859,7 +858,6 @@ Spare at gate: 30 minutes.</p></div></div></details>
       <h3>Dynamic Verify</h3>
       <h4>让计算资源集中在更可能被接受的位置</h4>
       <p>我们结合草稿不同位置的预测置信度、历史接受情况和验证开销，动态选择每轮的验证范围。当模型对后续预测更有把握时，一次验证更长的片段。当预测不确定性较高时，仅验证草稿的前一部分，从而在并行生成能力与计算开销之间取得更好的平衡。</p>
-      <a class="accept-link" href="#accept-length"><span>查看每轮平均接受长度</span> ↓</a>
     </article>
   </div>
 </section>

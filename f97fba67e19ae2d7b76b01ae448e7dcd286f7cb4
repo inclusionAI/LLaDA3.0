@@ -1,0 +1,22 @@
+static/js/main.js
+  s_b900516e69d21a::t_fe33d6c6cbff1a 177-184,186,190,195,203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "f97fba67e19ae2d7b76b01ae448e7dcd286f7cb4",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_fe33d6c6cbff1a": 258
+  }
+}

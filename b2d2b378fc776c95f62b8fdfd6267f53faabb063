@@ -1,0 +1,105 @@
+prompts/en/road.txt
+  s_b900516e69d21a::t_d13e32b85b91da 1-7
+prompts/en/orbit.txt
+  s_b900516e69d21a::t_d13e32b85b91da 1-7
+prompts/en/messages.json
+  s_b900516e69d21a::t_d13e32b85b91da 2,5,9,12,15,19,22,25,29,32,35
+prompts/en/thermal.txt
+  s_b900516e69d21a::t_d13e32b85b91da 1-11
+static/js/research.js
+  s_b900516e69d21a::t_129fa410c01a4f 67
+  s_b900516e69d21a::t_9ea6b404180f9f 1-66,68-436
+static/css/motion.css
+  s_b900516e69d21a::t_d13e32b85b91da 5-7,10,28,32-33,36,50,55,62,64,66,71,73,76,79-80,82,88,93,108,113,125,132,134,138,142,146,150-151,164,207-233
+  s_b900516e69d21a::t_e19a891ef15ca7 234
+static/js/translations.js
+  s_b900516e69d21a::t_129fa410c01a4f 217-262
+  s_b900516e69d21a::t_47d6dd23be2381 66,76,108-109,123-216,263-310
+prompts/zh-CN/messages.json
+  s_b900516e69d21a::t_d13e32b85b91da 2,5,9,12,15,19,22,25,29,32,35
+static/css/tickets.css
+  s_b900516e69d21a::t_d13e32b85b91da 1-287
+prompts/zh-CN/four.txt
+  s_b900516e69d21a::t_d13e32b85b91da 1-20
+index.html
+  s_b900516e69d21a::t_129fa410c01a4f 17,20-26,36-45,48-64,66-126,128,137-201,207,234-238,240,257,260-263,266-267,270-401,404,407,413-414,418,437,463-464,471,479,486,499,507,514,537,541-543,561,565,594-595,612,615-888,892,895-898,912,930,933,945,949-951
+  s_b900516e69d21a::t_9e7d1e2dab4fc9 6,12-13,952,955,977-980,982-983
+static/js/main.js
+  s_b900516e69d21a::t_92fa845c2a969f 100-104
+  s_b900516e69d21a::t_129fa410c01a4f 87,99,119-121
+  s_b900516e69d21a::t_d5269098863ee6 9,30,41-42,58-60,218,220,222
+prompts/zh-CN/thermal.txt
+  s_b900516e69d21a::t_d13e32b85b91da 1-11
+prompts/zh-CN/orbit.txt
+  s_b900516e69d21a::t_d13e32b85b91da 1-7
+prompts/zh-CN/road.txt
+  s_b900516e69d21a::t_d13e32b85b91da 1-7
+static/css/air.css
+  s_b900516e69d21a::t_d13e32b85b91da 1-991
+static/css/films.css
+  s_b900516e69d21a::t_d13e32b85b91da 38-40,42-45,47-49,51-55,58-151
+.gitattributes
+  s_b900516e69d21a::t_d1112e55d656be 9-12
+build.py
+  s_b900516e69d21a::t_86177f643c66f3 29-31,43-48
+prompts/README.md
+  s_b900516e69d21a::t_70ca473b56e01e 5,7,9,11-16,18,20
+prompts/en/four.txt
+  s_b900516e69d21a::t_e38d6bae93cb57 1-20
+static/demos/four-en.mp4
+  s_b900516e69d21a::t_68ce52f86d7e0d 1-3
+static/demos/four.mp4
+  s_b900516e69d21a::t_2d58c1d2b4d430 1-3
+static/demos/orbit-en.mp4
+  s_b900516e69d21a::t_1db8c4be5dc1d0 2-3
+static/demos/orbit.mp4
+  s_b900516e69d21a::t_2e9c16388816d2 2-3
+static/demos/reel-en.mp4
+  s_b900516e69d21a::t_d7c4c9e0e71770 2-3
+static/demos/reel.mp4
+  s_b900516e69d21a::t_c30c0525181b57 2-3
+static/demos/road-en.mp4
+  s_b900516e69d21a::t_46ca9b156d07d8 2-3
+static/demos/road.mp4
+  s_b900516e69d21a::t_8c1cd6904c7b5b 2-3
+static/js/air.js
+  s_b900516e69d21a::t_a34fa5b6e1596c 1-498
+static/js/creations.js
+  s_b900516e69d21a::t_0d45987b587327 4-10,13-17,23,30,37,44,50
+static/js/experiments.js
+  s_b900516e69d21a::t_5eebcf1fb19069 1-873
+static/js/films.js
+  s_b900516e69d21a::t_f3c0c3c66edff4 5-75,80,82-90,94-95,98,101,132,144,151-159,161-165,167-170,187
+static/js/harbor.js
+  s_b900516e69d21a::t_3a46ccea01ffd0 1-219
+static/js/inline-video.js
+  s_b900516e69d21a::t_d006565b090875 3,12-20
+static/js/motion.js
+  s_b900516e69d21a::t_86e3f55007a25e 12-44,208,216,219,223,240-242,339,358,363-364,368,370,424
+static/js/tickets.js
+  s_b900516e69d21a::t_81ef566ab8b7e1 1-318
+static/js/workflows.js
+  s_b900516e69d21a::t_b329fe417d5695 184,474,476,478
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "b2d2b378fc776c95f62b8fdfd6267f53faabb063",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_129fa410c01a4f": 259,
+    "t_7c2f4f900b90ca": 259,
+    "t_92fa845c2a969f": 259,
+    "t_d13e32b85b91da": 259
+  }
+}

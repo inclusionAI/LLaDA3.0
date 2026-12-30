@@ -1,0 +1,31 @@
+static/js/main.js
+  s_b900516e69d21a::t_0a3c0a7e990d3f 225,227-228
+  s_b900516e69d21a::t_66190b220c33cc 212
+  s_b900516e69d21a::t_9b0a6c4328043b 214-215,217
+index.html
+  s_b900516e69d21a::t_9b0a6c4328043b 549
+static/css/workflows.css
+  s_b900516e69d21a::t_66190b220c33cc 74,238
+  s_b900516e69d21a::t_9b0a6c4328043b 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "0aadb660aad5ad328c248200c34cc0a52eb2385e",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0a3c0a7e990d3f": 282,
+    "t_66190b220c33cc": 281,
+    "t_9b0a6c4328043b": 282
+  }
+}

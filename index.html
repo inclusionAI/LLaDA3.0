@@ -861,7 +861,6 @@ Spare at gate: 30 minutes.</p></div></div></details>
       <p>我们结合草稿不同位置的预测置信度、历史接受情况和验证开销，动态选择每轮的验证范围。当模型对后续预测更有把握时，一次验证更长的片段。当预测不确定性较高时，仅验证草稿的前一部分，从而在并行生成能力与计算开销之间取得更好的平衡。</p>
       <a class="accept-link" href="#accept-length"><span>查看每轮平均接受长度</span> ↓</a>
     </article>
-    <p class="serving-source"><a href="https://github.com/AsaHIXx/sglang/tree/asahi/llada3_moe" target="_blank" rel="noopener noreferrer" aria-label="SGLang · GitHub · asahi/llada3_moe">SGLang<svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></p>
   </div>
 </section>
 <section class="block" id="results">
@@ -1081,32 +1080,26 @@ Spare at gate: 30 minutes.</p></div></div></details>
 <section class="block" id="quickstart">
   <div class="kicker" id="models">快速开始</div>
   <h2>用 SGLang 启动推理服务<a href="#quickstart" class="hash">#</a></h2>
-  <p class="serving-source"><a href="https://github.com/AsaHIXx/sglang/tree/asahi/llada3_moe" target="_blank" rel="noopener noreferrer" aria-label="SGLang · GitHub · asahi/llada3_moe">SGLang<svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
-    <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🤗</span> Hugging Face</a>
-  </p>
+  <p class="serving-source"><span>先从</span> <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🤗</span> Hugging Face</a><span> 下载模型权重，并将</span> <code>MODEL</code> <span>设为本地模型目录。</span></p>
+  <p><span>请使用</span> <a class="sglang-link" href="https://github.com/AsaHIXx/sglang/tree/asahi/llada3_moe" target="_blank" rel="noopener noreferrer" aria-label="SGLang · GitHub · asahi/llada3_moe">SGLang<svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a> <span>的</span> <code>asahi/llada3_moe</code> <span>分支。运行环境为 Linux，需 4 张支持 BF16 和 FlashAttention-3 的 GPU。</span></p>
   <div id="qs-air">
 <div class="code">
   <div class="code-bar"><span>Air · bash</span><button class="copy" type="button" aria-live="polite" aria-controls="air-command">复制</button></div>
-  <pre id="air-command" tabindex="0">MODEL=/path/to/air/hf
-HEAD_PT=/path/to/air/head.pt
-
-python -m sglang.launch_server \
-  --model-path "$MODEL" \
-  --served-model-name lladahybrid \
-  --tp-size 4 \
-  --attention-backend fa3 \
-  --max-running-requests 1 \
-  --lladahybrid-fast self-spec \
-  --lladahybrid-correction-head "$HEAD_PT" \
-  --enable-dllm-tpf \
-  --host 127.0.0.1 \
-  --port 30000</pre>
+  <pre id="air-command" tabindex="0">python -m sglang.launch_server \
+    --model-path "$MODEL" \
+    --served-model-name llada3 \
+    --tp-size 4 \
+    --attention-backend fa3 \
+    --max-running-requests 1 \
+    --llada3-fast self-spec \
+    --host 127.0.0.1 \
+    --port 30000</pre>
 </div>
   </div>
   <details class="paper-fold">
     <summary>运行环境与模型路径</summary>
-<p>准备好 BF16 权重和支持 --lladahybrid-fast 的 SGLang 环境。以下示例用 4 张 GPU 做张量并行（TP4），每次处理一个请求（BS1），使用 FA3 和校正头进行自投机解码。</p>
-<p>Air 外置校正头：将 MODEL 指向模型目录，HEAD_PT 指向配套的 head.pt。使用内置校正头的 Air VL 时，请改用下方折叠栏中的命令。</p>
+<p>启动服务前，在同一终端将 MODEL 设为完整模型快照的本地目录。</p>
+<p>上方 Air 命令使用 4 张 GPU 做张量并行（TP4），每次处理一个请求（BS1），使用 FA3 和自投机解码。</p>
   </details>
   <details class="paper-fold">
     <summary>Air VL 内置校正头启动命令</summary>
@@ -1117,11 +1110,11 @@ python -m sglang.launch_server \
 
 python -m sglang.launch_server \
   --model-path "$MODEL" \
-  --served-model-name lladahybrid \
+  --served-model-name llada3 \
   --host 127.0.0.1 \
   --port 30000</pre>
 </div>
-<p>仅处理文本时可追加 --disable-lladahybrid-vision。服务将跳过视觉编码器和投影层，保留校正头，并拒绝图片输入。</p>
+<p>仅处理文本时可追加 --disable-llada3-vision。服务将跳过视觉编码器和投影层，保留校正头，并拒绝图片输入。</p>
   </details>
   <details class="paper-fold">
     <summary>发送请求并查看 TPF</summary>
@@ -1131,7 +1124,7 @@ python -m sglang.launch_server \
   <pre id="first-request" tabindex="0">curl -sS http://127.0.0.1:30000/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "lladahybrid",
+    "model": "llada3",
     "messages": [
       {"role": "user", "content": "小明有 12 个苹果，送出 5 个，又买了 3 个。现在有几个苹果？请写出计算过程。"}
     ],
@@ -1174,7 +1167,7 @@ HEAD_PT=/path/to/air/head.pt
 
 python -m sglang.launch_server \
   --model-path "$MODEL" \
-  --served-model-name lladahybrid \
+  --served-model-name llada3 \
   --tp-size 4 \
   --lladahybrid-correction-head "$HEAD_PT" \
   --config lladahybrid_air_self_spec.yaml \

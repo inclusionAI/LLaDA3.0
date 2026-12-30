@@ -312,26 +312,10 @@ section.block .section-head h2, #quickstart h2 {font-weight:620;line-height:1.25
 .submethods h3 {font-size:24px;margin:0}
 .submethods h3 span {color:var(--spruce)}
 #serving {margin-top:32px;row-gap:0;scroll-margin-top:110px}
-#serving-label,.serving-source {grid-column:1/-1}
-#quickstart .serving-source {display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 22px}
-#quickstart .serving-source a {
-  justify-content:center;min-height:44px;padding:8px 17px;border-radius:24px;
-  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
-  font-size:15px;line-height:1.4;white-space:nowrap;
-}
-#quickstart .serving-source svg {order:-1}
-#quickstart .serving-source a::after {content:"↗";color:var(--spruce);font-size:16px}
-#quickstart .serving-source a:is(:hover,:focus-visible) {
-  text-decoration:none;background:var(--surface-2);border-color:var(--spruce)
-}
-@media(max-width:420px){
-  #quickstart .serving-source {gap:8px}
-  #quickstart .serving-source a {flex:1 0 auto;gap:6px;padding-inline:9px;font-size:14px}
-  #quickstart .serving-source a::after {display:none}
-}
-.serving-source a {display:inline-flex;align-items:center;gap:8px;color:var(--spruce);font-weight:600;text-decoration:none}
-.serving-source a:hover {text-decoration:underline;text-underline-offset:4px}
-.serving-source svg {color:var(--ink)}
+#serving-label {grid-column:1/-1}
+.serving-source a,.sglang-link {white-space:nowrap;color:var(--spruce);font-weight:600;text-decoration:none}
+.serving-source a:hover,.sglang-link:hover {text-decoration:underline}
+.sglang-link svg {width:1.1em;height:1.1em;margin-left:5px;vertical-align:-.16em;color:var(--ink)}
 #serving h4 {font-size:18px;line-height:1.5;margin:12px 0 0}
 /* Comparisons */
 .perf-body {display:grid;grid-template-columns:36fr 64fr;align-items:center;gap:4%;margin:24px 0}

@@ -1,0 +1,39 @@
+name: Publish LLaDA blog
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Prepare site and check video files
+        run: |
+          mkdir _site
+          cp -R index.html static prompts _site/
+          for video in _site/static/demos/*.mp4; do
+            test "$(dd if="$video" bs=1 skip=4 count=4 2>/dev/null)" = ftyp || { echo "Invalid video $video"; exit 1; }
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: publish
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,58 @@
+static/js/translations.js
+  s_b900516e69d21a::t_a751f7973fc246 22-23,31-35,191-199,258-327
+index.html
+  s_b900516e69d21a::t_a751f7973fc246 6,17-46,67-68,71,99-104,118,125,130,135-137,140,154,221-233,308,331-333,355,363-364,367-368,379,391,403,413-417,420-424,427-428,432,444,450-451,471,477-478,492-493,499-500,520,527-528,549-550,556,571,595,626,634,673,681-682,701,716-718,720,724,759-761,834,836,839-840,842-843,851,871-877,883,914,918-960,964-966,968,984-992,995,1005-1007,1026-1030,1033-1036,1064,1069-1070,1079,1100
+.gitattributes
+  s_b900516e69d21a::t_8062c8a91f3fa6 13
+prompts/README.md
+  s_b900516e69d21a::t_f81d187e445f70 7,9,18,20,33-34,36,38,42-43,46-48,50,52
+prompts/creation/pelican-seaside.txt
+  s_b900516e69d21a::t_f950581a68168e 1-13
+prompts/creation/pelican.json
+  s_b900516e69d21a::t_51d405100ef625 1-86
+prompts/creation/pelican.txt
+  s_b900516e69d21a::t_65a5bdeabc3fca 1
+static/css/air.css
+  s_b900516e69d21a::t_5ab55aedfdd84a 31-33,35-36,39-67,97-118,331-339,345,575,619,737-762,779,977
+static/css/motion.css
+  s_b900516e69d21a::t_ef4b993ac54411 3-14
+static/css/workflows.css
+  s_b900516e69d21a::t_1508da318b7e89 141,148-151
+static/demos/road-en.mp4
+  s_b900516e69d21a::t_12afa488824670 2-3
+static/demos/thermal-en.mp4
+  s_b900516e69d21a::t_4080638d6d0463 2-3
+static/js/air.js
+  s_b900516e69d21a::t_8f1946ff181229 63,106,116,132
+static/js/creations.js
+  s_b900516e69d21a::t_cb68a8f8f1b4f1 9-15,19,55-67
+static/js/motion.js
+  s_b900516e69d21a::t_5c4e840936a33d 14-16,30-31,35-36,38,40-42,44-45,65-66,150-180,204-205,207,246,254,257,278,324-326,329-333,335,371,382-388,403,409,411-412,416-420,422,447-451,462-470,475,486,488-489,492,502,504-508
+static/js/pelican.js
+  s_b900516e69d21a::t_0e60716fa55e05 1-1058
+static/js/research.js
+  s_b900516e69d21a::t_bda1b4c5150347 64,310,337-344,346,351,356,361-362,373-374,385-388,394-397,413-414,424
+static/js/tickets.js
+  s_b900516e69d21a::t_ad0074b891da8c 33-34,36,39-40,230
+static/js/workflows.js
+  s_b900516e69d21a::t_3c1f20b92e36ec 265,273,279,293
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "6115873edd6bee439ca70aebc87d1836feab93d8",
+  "prompts": {},
+  "sessions": {
+    "s_b900516e69d21a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1eb-7aa6-7a21-88be-186db1b5f9df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "huanyuhello <121676151@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a751f7973fc246": 279
+  }
+}

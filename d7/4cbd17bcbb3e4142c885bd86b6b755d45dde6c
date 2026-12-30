@@ -1,0 +1,68 @@
+index.html
+  s_5a66378d43da14::t_23d165c3183fd9 6,17-46,67-68,71,99-104,118,125,130,135-137,140,154,221-233,308,331-333,355,363-364,367-368,379,391,403,413-417,420-424,427-428,432,444,450-451,471,477-478,492-493,499-500,520,527-528,549-550,556,571,595,626,634,673,681-682,701,716-718,720,724,759-761,821,823,826-827,829-830,838,858-864,870,901,905-947,951-953,955,971-979,982,992-994,1013-1017,1020-1023,1051,1056-1057,1066,1087
+prompts/README.md
+  s_5a66378d43da14::t_269d1a87f68f3e 7,9,18,20,33-34,36,38,42-43,46-48,50,52
+prompts/creation/pelican-seaside.txt
+  s_5a66378d43da14::t_eb841d9a58a5a5 1-13
+prompts/creation/pelican.json
+  s_5a66378d43da14::t_5f689de9075f9b 1-86
+prompts/creation/pelican.txt
+  s_5a66378d43da14::t_1f9d760a2ff451 1
+static/css/air.css
+  s_5a66378d43da14::t_6aa2a25c247d15 31-33,35-36,39-67,97-118,328-336,342,572,616,734-759,776,974
+static/css/workflows.css
+  s_5a66378d43da14::t_b55487344ddd55 141,148-151
+static/demos/four-en.mp4
+  s_5a66378d43da14::t_3e6e2db64fc1d6 2-3
+static/demos/four.mp4
+  s_5a66378d43da14::t_6be8ee7407e61b 2-3
+static/demos/orbit-en.mp4
+  s_5a66378d43da14::t_e935d79aece484 2-3
+static/demos/orbit.mp4
+  s_5a66378d43da14::t_34977597590419 2-3
+static/demos/reel-en.mp4
+  s_5a66378d43da14::t_1faa1edd1a5327 2-3
+static/demos/reel.mp4
+  s_5a66378d43da14::t_093b78bf11e8b4 2-3
+static/demos/road-en.mp4
+  s_5a66378d43da14::t_cabe176d1e432a 2-3
+static/demos/road.mp4
+  s_5a66378d43da14::t_69507f6dd68660 2-3
+static/demos/thermal-en.mp4
+  s_5a66378d43da14::t_12aa92524f6c41 2-3
+static/demos/thermal.mp4
+  s_5a66378d43da14::t_3dba1dc6ca99ec 2-3
+static/js/air.js
+  s_5a66378d43da14::t_75c619b84dfbd9 63,106,116,132
+static/js/motion.js
+  s_5a66378d43da14::t_c9ca4520876b08 14-16,30-31,35-36,38,40-42,44-45,65-66,150-180,204-205,207,246,254,257,278,324-326,329-333,335,371,382-388,403,409,411-412,416-420,422,447-451,462-470,475,486,488-489,492,502,504-508
+static/js/pelican.js
+  s_5a66378d43da14::t_68346b4de483c6 1-1058
+static/js/research.js
+  s_5a66378d43da14::t_35f9e3e8c1caa9 64,310,337-344,346,351,356,361-362,373-374,385-388,394-397,413-414,424
+static/js/tickets.js
+  s_5a66378d43da14::t_fdb663ff9f6aaf 33-34,36,39-40,230
+static/js/translations.js
+  s_5a66378d43da14::t_dc56354ea34f8c 22-23,31-35,186-194,253-322
+static/js/workflows.js
+  s_5a66378d43da14::t_e1f4a5a0682e9c 265,273,279,293
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "d74cbd17bcbb3e4142c885bd86b6b755d45dde6c",
+  "prompts": {},
+  "sessions": {
+    "s_5a66378d43da14": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbe7-c247-75f1-a658-02c824652cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhangyingtao <zhangyingtao@U-X9FXHX6V-0136.local>"
+    }
+  },
+  "trace_turns": {
+    "t_23d165c3183fd9": 19
+  }
+}

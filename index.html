@@ -69,6 +69,7 @@
     <div class="cover-links">
       <a href="#demo" class="primary"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5L14 9 5 14.5Z" fill="white" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg><span>观看演示</span></a>
       <a href="#method"><span>了解技术原理</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a>
+      <a id="hugging-face" href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🤗</span> Hugging Face</a>
     </div>
   </div>
 </div>
@@ -742,19 +743,100 @@ Spare at gate: 30 minutes.</p></div></div></details>
   </article>
   <article class="study" id="hybrid">
     <div class="study-copy">
-      <div class="kicker">推理</div>
+      <div class="kicker">推理 · 可选模块</div>
       <h3>Correction Head</h3>
-      <h4>如何根据已选的 token 修正后续预测？</h4>
-      <p>BD 并行起草时，靠后的位置还看不到前面实际选中的 token。AR 验证时能看到这些选择。一旦某个位置未通过验证，后面的候选也会被舍弃。</p>
-      <p>启用修正头后，轻量的门控循环单元（GRU）依次读入已选的草稿 token，结合本轮 BD 的隐藏表征，修正后续位置的候选分布。主干仍只需一次 BD 起草和一次 AR 验证。</p>
+      <h4>如何让更多草稿 token 连续通过验证？</h4>
+      <p>BD 并行起草时，块内靠后的位置看不到前面实际选中的 token。AR 验证时会以这些 token 为条件，因此同一位置的起草分布和验证分布可能不同。AR 只接受连续通过验证的前缀。某个 token 一旦被拒绝，后续草稿也会被舍弃。</p>
+      <p>启用修正头后，第一个草稿 token 仍从 BD 分布中采样。轻量的门控循环单元（GRU）依次读入已选 token 及其对应的 BD 隐藏表征，更新历史状态。下一位置的 BD 表征控制 GRU 外的读出门，决定用哪些历史信息修正该位置的候选分布。修正头复用本轮 BD 的计算结果，主干仍只需一次 BD 起草和一次 AR 验证。</p>
+      <p class="small-copy">切换 SUM（求和）和 COUNT（计数），观察第 3 位的概率变化。</p>
     </div>
     <div class="tech-figure" id="head-figure">
-      <div class="fig-head"><b>候选分布示意</b>
-        <div id="head-modes" class="controls"><button aria-pressed="false">关闭</button><button aria-pressed="true">启用</button></div>
+      <div class="fig-head">
+        <b class="ch-heading">
+          <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true" fill="currentColor">
+            <path d="M1.7 19.1 14 25.4l12.3-6.3v2.8L14 28 1.7 21.9Z" opacity=".38"/>
+            <path d="M1.7 13.1 14 19.4l12.3-6.3v3.7L14 23 1.7 16.8Z" opacity=".68"/>
+            <path d="M13 1.7a2 2 0 0 1 2 0l11.1 5.6a1.3 1.3 0 0 1 0 2.4L15 15.4a2 2 0 0 1-2 0L1.9 9.7a1.3 1.3 0 0 1 0-2.4Z"/>
+          </svg>BD 并行起草
+        </b>
+        <div class="ch-control">
+          <span>修正头</span>
+          <div id="head-modes" class="controls" role="group" aria-label="修正头开关">
+            <button type="button" aria-pressed="false">停用</button>
+            <button type="button" aria-pressed="true">启用</button>
+          </div>
+        </div>
       </div>
-      <div id="head-chart" class="graphic"></div>
-      <label class="control-line"><span>已选草稿长度</span><input id="head-count" type="range" min="1" max="4" value="2"></label>
-      <p id="head-note"></p>
+      <div id="head-chart" class="graphic" data-enabled="true">
+        <div id="head-tokens" role="group" aria-label="选择起草位置">
+          <label class="ch-choice">
+            <select id="head-prefix" aria-controls="head-chart" aria-label="切换首个草稿 token"><option>SUM</option><option>COUNT</option></select>
+          </label>
+          <button type="button"></button><button type="button"></button>
+          <button type="button"></button><button type="button"></button>
+        </div>
+        <div class="ch-flow">
+          <svg class="ch-wires" viewBox="0 0 500 38" preserveAspectRatio="none" aria-hidden="true">
+            <path id="head-history-path"></path>
+            <path id="head-preview-path"></path>
+          </svg>
+          <div class="ch-stage">
+            <div class="ch-core" role="group" aria-labelledby="head-module">
+              <strong id="head-module">Correction Head</strong>
+              <div class="ch-step" id="head-encode">
+                <svg viewBox="0 0 64 34" aria-hidden="true">
+                  <path d="M10 14v-3a7 7 0 0 1 7-7h30a7 7 0 0 1 7 7v3m-48-4 4 4 4-4M8 22h48"/>
+                  <g class="ch-memory">
+                    <rect x="4.5" y="16.5" width="11" height="11" rx="3"/>
+                    <rect x="19.5" y="16.5" width="11" height="11" rx="3"/>
+                    <rect x="34.5" y="16.5" width="11" height="11" rx="3"/>
+                    <rect x="49.5" y="16.5" width="11" height="11" rx="3"/>
+                  </g>
+                </svg>
+                <b>GRU 编码</b>
+              </div>
+              <span class="ch-link" aria-hidden="true"></span>
+              <div class="ch-step" id="head-readout">
+                <svg viewBox="0 0 64 34" aria-hidden="true">
+                  <path d="M9 6h46M9 17h46M9 28h46" opacity=".65"/>
+                  <g class="ch-knobs">
+                    <circle cx="26" cy="6" r="3.6"/><circle cx="43" cy="17" r="3.6"/><circle cx="20" cy="28" r="3.6"/>
+                  </g>
+                </svg>
+                <b>门控读出</b>
+              </div>
+              <span class="ch-link" aria-hidden="true"></span>
+              <div class="ch-step" id="head-rescore">
+                <svg viewBox="0 0 64 34" aria-hidden="true" class="ch-histogram">
+                  <g class="ch-original"><rect x="7" width="7" rx="2"/><rect x="25" width="7" rx="2"/><rect x="43" width="7" rx="2"/></g>
+                  <g class="ch-updated"><rect x="15" width="7" rx="2"/><rect x="33" width="7" rx="2"/><rect x="51" width="7" rx="2"/></g>
+                </svg>
+                <b>概率修正</b>
+              </div>
+            </div>
+            <div class="ch-bypass">
+              <svg viewBox="0 0 60 30" width="60" height="30" aria-hidden="true">
+                <path d="M4 6h39q7 0 7 7v11m-5-5 5 5 5-5M4 15h22m-22 9h12"/>
+              </svg>
+              <strong>直接从 BD 分布采样</strong>
+              <span id="head-unchanged"></span>
+            </div>
+          </div>
+        </div>
+        <div id="head-note">
+          <strong id="head-position"></strong>
+          <div class="ch-key"><span class="ch-baseline">BD 原始</span><span class="ch-current" id="head-series">修正后</span></div>
+        </div>
+        <div class="distribution" id="head-probs" role="group" aria-labelledby="head-position"></div>
+      </div>
+      <div class="control-line">
+        <label for="head-count">已选草稿长度</label><output for="head-count" id="head-length">2</output>
+        <div class="ch-slider">
+          <input id="head-count" aria-controls="head-chart" type="range" min="1" max="4" value="2">
+          <div class="ch-stops" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <span id="head-status" role="status" aria-atomic="true"></span>
     </div>
   </article>
   <div class="submethods" id="inference-optimizations">
@@ -777,7 +859,9 @@ Spare at gate: 30 minutes.</p></div></div></details>
       <h3>Dynamic Verify</h3>
       <h4>让计算资源集中在更可能被接受的位置</h4>
       <p>我们结合草稿不同位置的预测置信度、历史接受情况和验证开销，动态选择每轮的验证范围。当模型对后续预测更有把握时，一次验证更长的片段。当预测不确定性较高时，仅验证草稿的前一部分，从而在并行生成能力与计算开销之间取得更好的平衡。</p>
+      <a class="accept-link" href="#accept-length"><span>查看每轮平均接受长度</span> ↓</a>
     </article>
+    <p class="serving-source"><a href="https://github.com/AsaHIXx/sglang/tree/asahi/llada3_moe" target="_blank" rel="noopener noreferrer" aria-label="SGLang · GitHub · asahi/llada3_moe">SGLang<svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></p>
   </div>
 </section>
 <section class="block" id="results">
@@ -819,7 +903,7 @@ Spare at gate: 30 minutes.</p></div></div></details>
             <tr><th scope="row">AIME 2026</th><td class="our-model">93.33</td><td>83.30</td><td>93.33<sup>*</sup></td><td>62.24</td><td>74.01</td></tr>
             <tr><th scope="row">OlympiadBench</th><td class="our-model">87.41</td><td aria-label="未展示成绩">–</td><td>86.52<sup>*</sup></td><td>74.48</td><td>76.59</td></tr>
             <tr><th scope="row">Multi-IF</th><td class="our-model">81.32</td><td aria-label="未展示成绩">–</td><td>81.44<sup>*</sup></td><td>73.67</td><td>76.41</td></tr>
-            <tr><th scope="row">HLE (text only)</th><td class="our-model">27.34</td><td>12.80</td><td aria-describedby="ling-caveat">31.42</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">HLE (text only)</th><td class="our-model">27.34</td><td>12.80</td><td>31.42</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
             <tr><th scope="row">AA-LCR 1.1</th><td class="our-model">78.40</td><td>72.00</td><td>81.90<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
             <tr><th scope="row" aria-describedby="score-sci">SciCode</th><td class="our-model">50.35</td><td>30.90</td><td>51.80</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
           </tbody>
@@ -828,7 +912,7 @@ Spare at gate: 30 minutes.</p></div></div></details>
             <tr><th scope="row" aria-describedby="score-swe">SWE-bench Pro</th><td class="our-model">51.98</td><td>46.50</td><td>53.63<sup>*</sup></td><td>30.10</td><td aria-label="未展示成绩">–</td></tr>
             <tr><th scope="row">TAU3-Banking</th><td class="our-model">47.84</td><td>14.40</td><td>50.51</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
             <tr><th scope="row" aria-describedby="score-automation">AutomationBench v1.0.6</th><td class="our-model">68.76</td><td aria-label="未展示成绩">–</td><td>71.32<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
-            <tr><th scope="row">BrowseComp</th><td class="our-model">82.57</td><td aria-label="未展示成绩">–</td><td aria-describedby="ling-caveat">85.47</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr><th scope="row">BrowseComp</th><td class="our-model">82.57</td><td aria-label="未展示成绩">–</td><td>85.47</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
             <tr><th scope="row">BFCL v4</th><td class="our-model">71.81</td><td>67.90</td><td>74.51<sup>*</sup></td><td>60.78</td><td>41.04</td></tr>
           </tbody>
           <tbody id="ref-vl">
@@ -836,7 +920,7 @@ Spare at gate: 30 minutes.</p></div></div></details>
             <tr><th scope="row">MMSearch</th><td class="our-model">79.33</td><td aria-label="未展示成绩">–</td><td>77.59<sup>*</sup></td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
             <tr><th scope="row">CharXiv-RQ</th><td class="our-model">83.60</td><td aria-label="未展示成绩">–</td><td>84.50</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
             <tr><th scope="row">OmniDocBench 1.5</th><td class="our-model">90.82</td><td aria-label="未展示成绩">–</td><td>92.30</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
-            <tr data-independent><th scope="row" aria-describedby="score-gdp">GDPval-AA v2.1</th><td class="our-model">1496.90</td><td aria-label="未展示成绩">–</td><td>1538.15</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
+            <tr data-independent><th scope="row">GDPval-AA v2.1</th><td class="our-model">1496.90</td><td aria-label="未展示成绩">–</td><td>1538.15</td><td aria-label="未展示成绩">–</td><td aria-label="未展示成绩">–</td></tr>
           </tbody>
         </table>
       </div>
@@ -857,19 +941,108 @@ Spare at gate: 30 minutes.</p></div></div></details>
         <p id="ling-source"><b>*</b> <span>Ling-3.2-Air 的内部评测成绩，其余 Ling 成绩引自官方模型卡。</span></p>
         <p><b>–</b> <span>未展示成绩。不同模型的评测设置可能有差异。</span></p>
         <div class="score-methods">
-          <p id="ling-caveat"><span data-band="ref-general">Ling-3.2-Air 的 HLE 成绩是否仅基于文本尚待确认。</span> <span data-band="ref-agent">Ling-3.2-Air 的 BrowseComp 搜索与工具预算尚待确认。</span></p>
           <p id="score-sci" data-band="ref-general">Air Preview 在 SciCode 上按步骤计分。</p>
           <p id="score-swe" data-band="ref-agent">Air Preview 在 SWE-bench Pro 上使用 Claude Code 评测框架。</p>
           <p id="score-automation" data-band="ref-agent">AutomationBench v1.0.6 的两项成绩均按 AA-partial 计分。</p>
-          <p id="score-gdp" data-band="ref-vl">GDPval-AA v2.1 采用独立量表。</p>
         </div>
       </div>
     </div>
   </div>
-  <div id="res-production" class="perf-section">
+  <section id="res-production" class="perf-section" aria-labelledby="speed-title">
+    <div class="fig-head">
+      <h3 id="speed-title">推理加速比</h3>
+      <div class="controls" id="speed-tabs" role="group" aria-label="推理测速指标">
+        <button type="button" aria-pressed="true" aria-controls="speed-summary">端到端</button>
+        <button type="button" aria-pressed="false" aria-controls="speed-summary">解码阶段</button>
+      </div>
+    </div>
+    <div class="speed-legend">
+      <span>Air Preview · Self-Spec · BF16</span>
+      <span>Ling-3.2-Air · MTP · FP8</span>
+    </div>
+    <div id="speed-summary" aria-live="polite" aria-atomic="true"></div>
+    <p class="perf-caption">在 16 项任务中抽样测速。各模型均以自身的标准 AR 解码为基准（1×）。</p>
+  </section>
+  <details class="paper-fold" id="sample-speed">
+    <summary>查看 16 项任务的加速比</summary>
+    <div class="sample-tables">
+      <table class="sample-ratios" data-family="General">
+        <thead>
+          <tr><th rowspan="2" scope="col">通用</th><th colspan="2" scope="colgroup">Air Preview <span>Self-Spec</span></th><th colspan="2" scope="colgroup">Ling-3.2-Air <span>MTP</span></th></tr>
+          <tr><th scope="col">端到端</th><th scope="col">解码阶段</th><th scope="col">端到端</th><th scope="col">解码阶段</th></tr>
+        </thead>
+        <tbody>
+          <tr data-tpf="3.403" data-mtp-length="2.672"><th scope="row">KOR-Bench</th><td>3.25×</td><td>3.42×</td><td>2.06×</td><td>2.07×</td></tr>
+          <tr data-tpf="3.852" data-mtp-length="2.783"><th scope="row">AIME 2026</th><td>3.78×</td><td>3.84×</td><td>2.16×</td><td>2.16×</td></tr>
+          <tr data-tpf="3.907" data-mtp-length="2.766"><th scope="row">OlympiadBench</th><td>3.86×</td><td>3.90×</td><td>2.16×</td><td>2.16×</td></tr>
+          <tr data-tpf="2.514" data-mtp-length="2.401"><th scope="row">HLE (text only)</th><td>2.61×</td><td>2.63×</td><td>1.87×</td><td>1.87×</td></tr>
+          <tr data-tpf="3.567" data-mtp-length="2.680"><th scope="row">IFBench</th><td>3.27×</td><td>3.60×</td><td>2.07×</td><td>2.08×</td></tr>
+          <tr data-tpf="2.977" data-mtp-length="2.610"><th scope="row">SciCode</th><td>3.03×</td><td>3.06×</td><td>2.03×</td><td>2.03×</td></tr>
+        </tbody>
+        <tfoot>
+          <tr data-tpf="3.157" data-mtp-length="2.618"><th scope="row">汇总</th><td>3.27×</td><td>3.38×</td><td>2.05×</td><td>2.06×</td></tr>
+        </tfoot>
+      </table>
+      <table class="sample-ratios" data-family="Agentic">
+        <thead>
+          <tr><th rowspan="2" scope="col">智能体</th><th colspan="2" scope="colgroup">Air Preview <span>Self-Spec</span></th><th colspan="2" scope="colgroup">Ling-3.2-Air <span>MTP</span></th></tr>
+          <tr><th scope="col">端到端</th><th scope="col">解码阶段</th><th scope="col">端到端</th><th scope="col">解码阶段</th></tr>
+        </thead>
+        <tbody>
+          <tr data-tpf="2.615" data-mtp-length="2.373"><th scope="row">Terminal-Bench 2.1</th><td>2.41×</td><td>2.61×</td><td>1.45×</td><td>1.47×</td></tr>
+          <tr data-tpf="4.038" data-mtp-length="2.686"><th scope="row">SWE-bench Pro</th><td>2.32×</td><td>3.67×</td><td>1.30×</td><td>1.81×</td></tr>
+          <tr data-tpf="3.923" data-mtp-length="2.671"><th scope="row">TAU3-Banking</th><td>2.24×</td><td>3.54×</td><td>1.29×</td><td>1.75×</td></tr>
+          <tr data-tpf="4.098" data-mtp-length="2.755"><th scope="row">AutomationBench</th><td>3.13×</td><td>3.94×</td><td>1.67×</td><td>1.90×</td></tr>
+          <tr data-tpf="3.267" data-mtp-length="2.453"><th scope="row">BrowseComp</th><td>2.35×</td><td>3.02×</td><td>1.51×</td><td>1.63×</td></tr>
+          <tr data-tpf="3.984" data-mtp-length="2.854"><th scope="row">BFCL v4</th><td>2.18×</td><td>3.34×</td><td>1.14×</td><td>1.55×</td></tr>
+        </tbody>
+        <tfoot>
+          <tr data-tpf="3.654" data-mtp-length="2.632"><th scope="row">汇总</th><td>2.44×</td><td>3.35×</td><td>1.39×</td><td>1.69×</td></tr>
+        </tfoot>
+      </table>
+      <table class="sample-ratios" data-family="VL">
+        <thead>
+          <tr><th rowspan="2" scope="col">多模态</th><th colspan="2" scope="colgroup">Air Preview <span>Self-Spec</span></th><th colspan="2" scope="colgroup">Ling-3.2-Air <span>MTP</span></th></tr>
+          <tr><th scope="col">端到端</th><th scope="col">解码阶段</th><th scope="col">端到端</th><th scope="col">解码阶段</th></tr>
+        </thead>
+        <tbody>
+          <tr data-tpf="2.78" data-mtp-length="2.58"><th scope="row">MMMU-Pro Vision</th><td>2.45×</td><td>2.50×</td><td>1.76×</td><td>1.78×</td></tr>
+          <tr data-tpf="2.77" data-mtp-length="2.60"><th scope="row">BabyVision</th><td>2.45×</td><td>2.48×</td><td>1.88×</td><td>1.89×</td></tr>
+          <tr data-tpf="2.85" data-mtp-length="2.71"><th scope="row">CharXiv-RQ</th><td>2.38×</td><td>2.53×</td><td>1.84×</td><td>1.93×</td></tr>
+          <tr data-tpf="3.53" data-mtp-length="2.80"><th scope="row">OmniDocBench 1.5</th><td>3.09×</td><td>3.17×</td><td>1.87×</td><td>1.88×</td></tr>
+        </tbody>
+        <tfoot>
+          <tr data-tpf="2.92" data-mtp-length="2.64"><th scope="row">汇总</th><td>2.58×</td><td>2.65×</td><td>1.84×</td><td>1.87×</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p>智能体任务按步骤取平均。AutomationBench 测速采用 v1.5，能力评测采用 v1.0.6。</p>
+  </details>
+  <section id="accept-length" class="perf-section" aria-labelledby="accept-title">
+    <div class="fig-head">
+      <h3 id="accept-title" lang="en">Accept Length</h3>
+      <div class="controls" id="accept-groups" role="group" aria-label="按任务类型查看接受长度"></div>
+    </div>
+    <div class="accept-body">
+      <div class="accept-copy">
+        <div class="accept-stats">
+          <div class="accept-stat"><label for="accept-mean">Air Preview</label><output id="accept-mean"></output></div>
+          <div class="accept-stat"><label for="accept-mtp">Ling-3.2-Air</label><output id="accept-mtp"></output></div>
+        </div>
+        <p>Air Preview 的 Self-Spec 每轮起草一次、验证一次，平均接受长度是单次前向平均输出长度（TPF）的两倍。Ling-3.2-Air 的 MTP 已按轮统计。</p>
+      </div>
+      <table id="accept-chart" aria-label="各项任务的平均接受长度">
+        <thead><tr><th scope="col">token / 轮</th><th scope="col">Self-Spec</th><th scope="col">MTP</th></tr></thead>
+        <tbody id="accept-tasks"></tbody>
+      </table>
+    </div>
+    <p class="perf-caption">平均接受长度包含 AR 验证产生的 bonus token。</p>
+  </section>
+  <details class="paper-fold" id="speed-table">
+    <summary>查看 6 项数学与代码任务的单请求测速结果</summary>
     <div class="fig-head">
       <h3>Self-Spec 相对标准 AR 的单请求加速比</h3>
-      <div class="controls" id="speed-tabs">
+      <div class="controls" id="math-speed-tabs" role="group" aria-label="数学与代码测速指标">
         <button aria-pressed="true">端到端</button>
         <button aria-pressed="false">解码阶段</button>
       </div>
@@ -878,9 +1051,6 @@ Spare at gate: 30 minutes.</p></div></div></details>
       <div><div id="perf-stat"></div><p id="perf-note"></p></div>
       <div id="perf-chart"></div>
     </div>
-  </div>
-  <details class="paper-fold" id="speed-table">
-    <summary>查看数学与代码任务明细</summary>
     <div class="board" id="benchmark-details">
 <div class="board-title">
 <h3>数学与代码任务分项结果</h3>
@@ -891,66 +1061,29 @@ Spare at gate: 30 minutes.</p></div></div></details>
 </div>
 </div>
 <div class="board-scroll"><table aria-label="单请求速度评测">
-<thead><tr><th scope="col">Benchmark</th><th scope="col">题数</th><th scope="col">端到端加速比</th><th scope="col">解码加速比</th><th scope="col">TPF</th></tr></thead>
-<tbody data-group="1"><tr><th scope="row">GSM8K<small>数学推理</small></th><td>1,319</td><td class="boost"><span><u style="width:95.31%"></u></span>3.86×</td><td>3.91×</td><td>4.119</td></tr></tbody>
-<tbody data-group="1"><tr><th scope="row">MATH-500<small>数学推理</small></th><td>500</td><td class="boost"><span><u style="width:100.00%"></u></span>4.05×</td><td>4.08×</td><td>4.228</td></tr></tbody>
-<tbody data-group="1"><tr><th scope="row">AIME25<small>数学推理</small></th><td>30</td><td class="boost"><span><u style="width:97.53%"></u></span>3.95×</td><td>3.97×</td><td>4.089</td></tr></tbody>
-<tbody data-group="2"><tr><th scope="row">HumanEval<small>代码生成</small></th><td>164</td><td class="boost"><span><u style="width:81.98%"></u></span>3.32×</td><td>3.48×</td><td>3.517</td></tr></tbody>
-<tbody data-group="2"><tr><th scope="row">MBPP<small>代码生成</small></th><td>500</td><td class="boost"><span><u style="width:84.94%"></u></span>3.44×</td><td>3.54×</td><td>3.618</td></tr></tbody>
-<tbody data-group="2"><tr><th scope="row">LiveCodeBench v6<small>代码生成</small></th><td>64</td><td class="boost"><span><u style="width:56.54%"></u></span>2.29×</td><td>≈2.22×</td><td>2.131</td></tr></tbody>
+<thead><tr><th scope="col">Benchmark</th><th scope="col"><span>题数</span><abbr aria-label="题数">N</abbr></th><th scope="col"><span>端到端加速比</span><abbr aria-label="端到端加速比">端到端</abbr></th><th scope="col"><span>解码加速比</span><abbr aria-label="解码加速比">解码阶段</abbr></th><th scope="col" lang="en">Accept Length</th></tr></thead>
+<tbody data-group="1"><tr><th scope="row">GSM8K<small>数学推理</small></th><td>1,319</td><td class="boost"><span><u style="width:95.31%"></u></span>3.86×</td><td>3.91×</td><td data-tpf="4.119"></td></tr></tbody>
+<tbody data-group="1"><tr><th scope="row">MATH-500<small>数学推理</small></th><td>500</td><td class="boost"><span><u style="width:100.00%"></u></span>4.05×</td><td>4.08×</td><td data-tpf="4.228"></td></tr></tbody>
+<tbody data-group="1"><tr><th scope="row">AIME25<small>数学推理</small></th><td>30</td><td class="boost"><span><u style="width:97.53%"></u></span>3.95×</td><td>3.97×</td><td data-tpf="4.089"></td></tr></tbody>
+<tbody data-group="2"><tr><th scope="row">HumanEval<small>代码生成</small></th><td>164</td><td class="boost"><span><u style="width:81.98%"></u></span>3.32×</td><td>3.48×</td><td data-tpf="3.517"></td></tr></tbody>
+<tbody data-group="2"><tr><th scope="row">MBPP<small>代码生成</small></th><td>500</td><td class="boost"><span><u style="width:84.94%"></u></span>3.44×</td><td>3.54×</td><td data-tpf="3.618"></td></tr></tbody>
+<tbody data-group="2"><tr><th scope="row">LiveCodeBench v6<small>代码生成</small></th><td>64</td><td class="boost"><span><u style="width:56.54%"></u></span>2.29×</td><td>≈2.22×</td><td data-tpf="2.131"></td></tr></tbody>
 </table></div>
-<p class="footnote">TPF 表示每次前向计算平均生成的 token 数。≈ 表示近似值。</p>
+<p class="footnote">Accept Length 包含 bonus token。≈ 表示近似值。</p>
 </div>
 
   </details>
-  <details class="paper-fold" id="sample-speed">
-    <summary>查看 15 项通用、智能体和多模态任务的抽样测速结果</summary>
-    <p>在各项任务中抽取部分样本，用同一 Air Preview 模型（BF16）比较 Self-Spec 与标准 AR（1×）的生成速度。</p>
-    <div class="sample-tables">
-      <table class="sample-ratios">
-        <thead><tr><th scope="col">通用</th><th scope="col">端到端加速比</th><th scope="col">解码加速比</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">KOR-Bench</th><td><span style="--ratio:3.25">3.25×</span></td><td><span style="--ratio:3.42">3.42×</span></td></tr>
-          <tr><th scope="row">AIME 2026</th><td><span style="--ratio:3.78">3.78×</span></td><td><span style="--ratio:3.84">3.84×</span></td></tr>
-          <tr><th scope="row">OlympiadBench</th><td><span style="--ratio:3.86">3.86×</span></td><td><span style="--ratio:3.90">3.90×</span></td></tr>
-          <tr><th scope="row">HLE (text only)</th><td><span style="--ratio:2.61">2.61×</span></td><td><span style="--ratio:2.63">2.63×</span></td></tr>
-          <tr><th scope="row">IFBench</th><td><span style="--ratio:3.27">3.27×</span></td><td><span style="--ratio:3.60">3.60×</span></td></tr>
-          <tr><th scope="row">SciCode</th><td><span style="--ratio:3.03">3.03×</span></td><td><span style="--ratio:3.06">3.06×</span></td></tr>
-        </tbody>
-        <tfoot>
-          <tr><th scope="row">汇总</th><td><span style="--ratio:3.27">3.27×</span></td><td><span style="--ratio:3.38">3.38×</span></td></tr>
-        </tfoot>
-      </table>
-      <table class="sample-ratios">
-        <thead><tr><th scope="col">智能体</th><th scope="col">生成速度比</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Terminal-Bench 2.1</th><td><span style="--ratio:2.61">2.61×</span></td></tr>
-          <tr><th scope="row">SWE-bench Pro</th><td><span style="--ratio:3.67">3.67×</span></td></tr>
-          <tr><th scope="row">TAU3-Banking</th><td><span style="--ratio:3.54">3.54×</span></td></tr>
-          <tr><th scope="row">AutomationBench v1.5</th><td><span style="--ratio:3.94">3.94×</span></td></tr>
-          <tr><th scope="row">BFCL v4</th><td><span style="--ratio:3.34">3.34×</span></td></tr>
-        </tbody>
-      </table>
-      <p>智能体任务按每秒生成的 token 数计算速度比（Self-Spec ÷ AR）。AutomationBench 测速使用 v1.5，能力评测使用 v1.0.6。</p>
-      <table class="sample-ratios">
-        <thead><tr><th scope="col">多模态</th><th scope="col">端到端加速比</th><th scope="col">解码加速比</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">MMMU-Pro Vision</th><td><span style="--ratio:2.45">2.45×</span></td><td><span style="--ratio:2.50">2.50×</span></td></tr>
-          <tr><th scope="row">BabyVision</th><td><span style="--ratio:2.45">2.45×</span></td><td><span style="--ratio:2.48">2.48×</span></td></tr>
-          <tr><th scope="row">CharXiv-RQ</th><td><span style="--ratio:2.38">2.38×</span></td><td><span style="--ratio:2.53">2.53×</span></td></tr>
-          <tr><th scope="row">OmniDocBench 1.5</th><td><span style="--ratio:3.09">3.09×</span></td><td><span style="--ratio:3.17">3.17×</span></td></tr>
-        </tbody>
-        <tfoot>
-          <tr><th scope="row">汇总</th><td><span style="--ratio:2.58">2.58×</span></td><td><span style="--ratio:2.65">2.65×</span></td></tr>
-        </tfoot>
-      </table>
-    </div>
-  </details>
+  <div class="score-notes">
+    <p>[更多和前沿开源模型和投机解码算法的对比会陆续补充]</p>
+  </div>
 </section>
 <dialog id="poster-view"><form method="dialog"><button type="submit" autofocus>关闭图片</button></form><img alt=""></dialog>
 <section class="block" id="quickstart">
   <div class="kicker" id="models">快速开始</div>
   <h2>用 SGLang 启动推理服务<a href="#quickstart" class="hash">#</a></h2>
+  <p class="serving-source"><a href="https://github.com/AsaHIXx/sglang/tree/asahi/llada3_moe" target="_blank" rel="noopener noreferrer" aria-label="SGLang · GitHub · asahi/llada3_moe">SGLang<svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+    <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🤗</span> Hugging Face</a>
+  </p>
   <div id="qs-air">
 <div class="code">
   <div class="code-bar"><span>Air · bash</span><button class="copy" type="button" aria-live="polite" aria-controls="air-command">复制</button></div>
@@ -973,7 +1106,6 @@ python -m sglang.launch_server \
   <details class="paper-fold">
     <summary>运行环境与模型路径</summary>
 <p>准备好 BF16 权重和支持 --lladahybrid-fast 的 SGLang 环境。以下示例用 4 张 GPU 做张量并行（TP4），每次处理一个请求（BS1），使用 FA3 和校正头进行自投机解码。</p>
-<p class="repo-link"><a href="https://code.alipay.com/xiaoqiu.gxx/sglang_opensource?ref=xiaoqiu%2Fllada-hybrid-opensource1214" target="_blank" rel="noopener noreferrer">SGLang 推理分支（内部访问）↗</a></p>
 <p>Air 外置校正头：将 MODEL 指向模型目录，HEAD_PT 指向配套的 head.pt。使用内置校正头的 Air VL 时，请改用下方折叠栏中的命令。</p>
   </details>
   <details class="paper-fold">
@@ -1054,8 +1186,7 @@ python -m sglang.launch_server \
 <section class="block prose" id="future-work">
 
 <h2>未来工作<a href="#future-work" class="hash">#</a></h2>
-<p>基于 LLaDA3.0 的自投机解码技术，我们还研发了全双工实时语音模型 <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer">LLaDA3.0-Live</a>。用户在对话中补充信息时，模型可以及时调整回答。</p>
-<p>接下来，我们将持续探索端到端全双工智能体 <span class="model-name">LLaDA-Dive</span>，提升模型根据界面反馈操作电脑、完成多步任务的能力，并探索适合端侧部署的模型。</p>
+<p>基于 LLaDA3.0 的自投机解码技术，我们还研发了全双工实时语音模型 <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener noreferrer">LLaDA3.0-Live</a>。用户在对话中补充信息时，模型可以及时调整回答。接下来，我们将持续探索端到端全双工智能体 <span class="model-name">LLaDA-Dive</span>，提升模型根据界面反馈操作电脑、完成多步任务的能力，并探索适合端侧部署的模型。</p>
 </section>
 <section class="block bib" id="citation">
 

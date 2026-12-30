@@ -27,7 +27,7 @@ function apply(next){
 buttons.forEach(b=>b.addEventListener('click',()=>{
  if(lang===b.dataset.lang)return
  const section=[...document.querySelectorAll('main>section')].reverse().find(el=>el.getBoundingClientRect().top<=110)
- const anchor=[...document.querySelectorAll('figure,.study,.demo-scene:not([hidden]),#round,#capabilities,#res-production,#benchmark-details')].find(el=>{const r=el.getBoundingClientRect();return r.top<=125&&r.bottom>125})||section
+ const anchor=[...document.querySelectorAll('figure,.study,.demo-scene:not([hidden]),#round,#capabilities,#res-production,#sample-speed,#accept-length,#benchmark-details,#speed-table')].find(el=>{const r=el.getBoundingClientRect();return r.top<=125&&r.bottom>125})||section
  const top=anchor?.getBoundingClientRect().top
  apply(b.dataset.lang)
  const url=new URL(location.href)

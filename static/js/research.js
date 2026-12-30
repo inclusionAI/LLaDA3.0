@@ -253,38 +253,116 @@
   $('mask-step').oninput=drawMasks
   $('mask-answer').onclick=()=>{showTargets=!showTargets;drawMasks()}
   $('mask-ranks').onclick=()=>{showRanks=!showRanks;drawMasks()}
-  let enabled=true
-  function drawHead(){
-    const n=Number($('head-count').value)
-    const base=[[42,33,25],[27,45,28],[44,21,35],[29,33,38]][n-1]
-    const adjusted=[[65,15,20],[28,18,54],[31,47,22],[55,14,31]][n-1]
-    const values=enabled?adjusted:base
-    let body='<defs>'+arrow('head-arrow','blue')+'</defs>'
-    body+=box(17,14,556,45,'history',8)+text(295,43,t('BD 主干 · 一次并行计算','BD backbone · one parallel pass'),'bright')
-    const snippets=['SUM','(','qty',')','FROM']
-    snippets.forEach((v,i)=>{
-      const x=68+i*113
-      body+=path('M'+x+' 60v26','wire muted-line')
-      body+=box(x-46,85,92,42,i<n?'active-token':i===n?'focus-token':'mask')
-      body+=text(x,112,i<n?v:i===n?'?':'·',i<n?'strong':'caption')
-    })
-    const target=68+n*113
-    if(enabled){
-      for(let i=0;i<n;i++)body+=path('M'+(68+i*113)+' 127v31','wire fwd')
-      body+=path('M68 158H'+target+'v-28','wire fwd','head-arrow')
-      body+=box(target-91,142,68,32,'blue',7)+text(target-57,164,'GRU','bright')
+
+  // Both SQL paths reuse the same synthetic BD preview. Toggling the head
+  // compares the two distributions at an identical draft prefix.
+  const headPaths=[
+    ['SUM','(','qty',')','FROM'],
+    ['COUNT','(','*',')','FROM']
+  ]
+  const headSteps=[
+    {words:['(','.','AS'],    base:[42,33,25], adjusted:[[65,15,20],[76,10,14]]},
+    {words:['id','*','qty'],  base:[27,45,28], adjusted:[[28,18,54],[17,72,11]]},
+    {words:['+',')',','],     base:[44,21,35], adjusted:[[31,47,22],[ 4,89, 7]]},
+    {words:['FROM','AS',','], base:[29,33,38], adjusted:[[55,14,31],[62,18,20]]}
+  ]
+  const headRange=$('head-count')
+  const headTokens=all('#head-tokens button')
+  const histogram=all('#head-rescore g')
+  const memory=all('#head-encode rect'),gateKnobs=all('#head-readout circle')
+  const headStops=all('#head-figure .ch-stops i')
+  const headBars=headSteps[0].words.map(()=>{
+    const row=document.createElement('div')
+    row.className='dist'
+    row.innerHTML='<span class="ch-word"><code></code><span></span></span><div><i></i><em></em></div>'+
+      '<span class="ch-values"><small></small><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M2 7h13m-5-5 5 5-5 5"/></svg><b></b></span>'
+    $('head-probs').append(row)
+    return row
+  })
+  // Keep the history bus above the current position's line. Each enters
+  // the corresponding part of the head, even when the prefix is four tokens.
+  function wireHead(n){
+    // Centers in the 500 × 38 connector SVG. Only the next position feeds the gate.
+    const end=50+100*(n-1),target=end+100,encoder=89,gate=250
+    const corner=(x,y,port)=>{
+      if(x===port)return `M${x} 0V38`
+      const dx=6*Math.sign(port-x)
+      return `M${x} 0V${y-6}q0 6 ${dx} 6H${port-dx}q${dx} 0 ${dx} 6V38`
     }
-    body+=text(295,204,enabled?t('修正头逐位读入草稿','Head reads selected draft tokens'):t('直接使用 BD 分布','Use the BD distribution directly'),enabled?'strong':'caption')
-    const candidates=[['(','.','AS'],['id','*','qty'],['+',')',','],['FROM','AS',',']][n-1]
-    const bars=candidates.map((s,i)=>{
-      return '<div class="dist"><code>'+s+'</code><div><i style="width:'+values[i]+'%"></i><em style="left:'+base[i]+'%"></em></div><b>'+values[i]+'%</b></div>'
-    })
-    svg($('head-chart'),590,218,t('按已选草稿更新候选分布','Conditioning on selected draft tokens'),body)
-    $('head-chart').insertAdjacentHTML('beforeend','<div class="distribution">'+bars.join('')+'</div>')
-    $('head-note').textContent=t('竖线为 BD 初始概率。条形显示第 '+(n+1)+' 个位置的候选分布。数值仅用于说明机制。','The ticks mark initial BD probabilities. The bars illustrate proposals at position '+(n+1)+'. Values are synthetic.')
+    let history=corner(50,13,encoder)
+    if(n>1)history+=corner(end,13,encoder)
+    for(let x=150;x<end;x+=100)history+='M'+x+' 0V13'
+    $('head-history-path').setAttribute('d',history)
+    $('head-preview-path').setAttribute('d',corner(target,22,gate))
+    memory.forEach((rect,j)=>rect.classList.toggle('is-set',j<n))
+    // Only the target position controls this schematic of the readout gate.
+    const knobs=[[41,20,34],[26,43,20],[19,32,46],[34,18,39]][n-1]
+    gateKnobs.forEach((dot,j)=>dot.setAttribute('cx',knobs[j]))
+    headStops.forEach((dot,j)=>dot.className=j===n-1?'ch-at':j<n?'ch-filled':'')
   }
-  choose('head-modes',i=>{enabled=i===1;drawHead()})
-  $('head-count').oninput=drawHead
+  let headEnabled=true
+  function drawHead(){
+    const n=Number(headRange.value),branch=$('head-prefix').selectedIndex
+    const tokens=headPaths[branch],{words,base,adjusted}=headSteps[n-1]
+    const values=headEnabled?adjusted[branch]:base
+    const position=t('第 '+(n+1)+' 位','Position '+(n+1))
+    const prefix=tokens.slice(0,n).join(''),word=tokens[n],index=words.indexOf(word)
+    $('head-chart').dataset.enabled=String(headEnabled)
+    headTokens.forEach((cell,j)=>{
+      const i=j+1
+      cell.textContent=i<n?tokens[i]:i===n?'?':'···'
+      cell.className=i<n?'ch-known':i===n?'ch-target':'ch-later'
+      cell.setAttribute('aria-pressed',String(i===n))
+      const label=t('起草第 '+(i+1)+' 位','Draft position '+(i+1))
+      cell.setAttribute('aria-label',i<n?label+' · '+tokens[i]:label)
+    })
+    wireHead(n)
+    $('head-encode').title=t('编码已选草稿 '+prefix,'Encode the selected prefix '+prefix)
+    $('head-readout').title=t('由第 '+(n+1)+' 位的 BD 表征控制读出','Read out history using the BD state at position '+(n+1))
+    $('head-rescore').title=word+'   '+base[index]+'% → '+adjusted[branch][index]+'%'
+    $('head-unchanged').textContent=t(position+'的候选概率不受本轮已选草稿的影响。','Earlier choices in this draft do not change the probabilities at position '+(n+1)+'.')
+    $('head-length').value=n
+    $('head-series').textContent=headEnabled?reportLocale('修正后'):t('BD 原始分布','Original BD')
+    $('head-position').textContent=t(position+' · 概率示意',position+' · Example')
+    headBars.forEach((row,i)=>{
+      const sampled=headEnabled&&i===index
+      row.querySelector('code').textContent=words[i]
+      row.querySelector('.ch-word span').textContent=sampled?t('采样','Sample'):''
+      row.querySelector('i').style.width=values[i]+'%'
+      row.querySelector('em').style.left=base[i]+'%'
+      row.querySelector('small').textContent=base[i]+'%'
+      row.querySelector('b').textContent=values[i]+'%'
+      row.classList.toggle('is-pick',sampled)
+      row.title=sampled?t('示例采样结果，将用于下一步历史更新','Sampled in this example and used in the next history update'):''
+      histogram.forEach((group,j)=>{
+        const rect=group.children[i]
+        // Keep the original mini bars fixed when the selected history changes.
+        const height=Math.max(2,Math.round((j?values[i]:base[i])*0.31))
+        rect.setAttribute('height',height)
+        rect.setAttribute('y',31-height)
+      })
+    })
+    headRange.setAttribute('aria-valuetext',t('已选 '+n+' 个 token',n+' draft '+(n===1?'token':'tokens')))
+    const summary=words.map((w,i)=>w+' '+(headEnabled?base[i]+'% → ':'')+values[i]+'%').join(', ')
+    $('head-status').textContent=t('已选 ','Draft ')+prefix+' · '+position+' · '+summary+(headEnabled?t(' · 采样示例 ',' · Example sample ')+word:'')
+  }
+  function updateHead(){
+    drawHead()
+    if(!headEnabled||reduced.matches||!Element.prototype.animate)return
+    all('#head-figure .ch-link').forEach((line,i)=>{
+      line.getAnimations().forEach(a=>a.cancel())
+      line.animate([{opacity:.4,transform:'scaleX(.3)'},{opacity:1,transform:'scaleX(1)'}],
+        {duration:220,delay:80*i,easing:'ease-out',fill:'backwards'})
+    })
+  }
+  choose('head-modes',i=>{headEnabled=i===1;updateHead()})
+  headTokens.forEach((cell,i)=>cell.onclick=()=>{
+    headRange.value=i+1
+    headRange.dispatchEvent(new Event('input'))
+  })
+  $('head-prefix').onchange=updateHead
+  headRange.oninput=updateHead
+
   // Clicking a figure moves the same native control used by the keyboard.
   function pickPosition(chart,control,resolve){
     $(chart).addEventListener('click',event=>{
@@ -297,7 +375,97 @@
     })
   }
   pickPosition('bi-chart','bi-cursor',p=>(p.x-107)/61+1)
-  pickPosition('head-chart','head-count',p=>(p.x-68)/113)
+  const el=(tag,value,cls)=>{
+    const node=document.createElement(tag)
+    node.className=cls||''
+    node.textContent=value
+    return node
+  }
+
+  // The sampled speed and length views share the detailed tables, including
+  // their reported aggregates. A mean of task means can give a different result.
+  const speedTables=all('#sample-speed .sample-ratios')
+  const family=table=>table.tHead.rows[0].cells[0].textContent
+  let speedMetric=0,lengthGroup=0
+  function drawSampleSpeed(){
+    const summary=speedTables.map(table=>{
+      const count=table.tBodies[0].rows.length
+      const group=el('div','','speed-set')
+      const title=el('div','','speed-set-title')
+      title.append(el('h4',family(table)),el('span',t(count+' 项任务',count+' tasks')))
+      group.append(title)
+      const scores=table.tFoot.rows[0].cells
+      for(const [i,label] of ['Self-Spec','MTP'].entries()){
+        const value=scores[1+i*2+speedMetric].textContent
+        const line=el('div','','rate-line')
+        const track=el('div','','rate-track'),fill=el('i','')
+        fill.style.width=parseFloat(value)/4*100+'%'
+        track.setAttribute('aria-hidden','true')
+        track.append(fill)
+        line.append(el('span',label),track,el('strong',value))
+        group.append(line)
+      }
+      return group
+    })
+    $('speed-summary').replaceChildren(...summary)
+  }
+  choose('speed-tabs',i=>{speedMetric=i;drawSampleSpeed()})
+
+  // Only Self-Spec is reported per forward pass. A draft and a verification
+  // make one round, including its bonus token. MTP is already per round.
+  function selfSpecLength(cell){
+    const tpf=cell.dataset.tpf
+    return (Number(tpf)*2).toFixed((tpf.split('.')[1]||'').length)
+  }
+  for(const cell of all('#benchmark-details td[data-tpf]'))cell.textContent=selfSpecLength(cell)
+  const lengths=row=>[selfSpecLength(row),row.dataset.mtpLength]
+  const lengthData=speedTables.map(table=>({
+    overall:lengths(table.tFoot.rows[0]),
+    tasks:Array.from(table.tBodies[0].rows,row=>({
+      name:row.cells[0].textContent,
+      values:lengths(row)
+    }))
+  }))
+  const lengthButtons=speedTables.map((table,i)=>{
+    const button=el('button',family(table))
+    button.type='button'
+    button.setAttribute('aria-pressed',String(i===lengthGroup))
+    button.setAttribute('aria-controls','accept-chart accept-mean accept-mtp')
+    $('accept-groups').append(button)
+    return button
+  })
+  // One tile per token, on a shared scale across both models and all categories.
+  const lengthScale=Math.ceil(Math.max(...lengthData.flatMap(group=>
+    group.tasks.flatMap(task=>task.values.map(Number)))))
+  function lengthCell(value){
+    const cell=el('td','')
+    const tokens=el('div','','token-strip')
+    tokens.setAttribute('aria-hidden','true')
+    for(let i=0;i<lengthScale;i++){
+      const tile=el('i','')
+      tile.style.setProperty('--portion',Math.max(0,Math.min(1,value-i))*100+'%')
+      tokens.append(tile)
+    }
+    cell.append(tokens,el('strong',value))
+    return cell
+  }
+  function drawAcceptLength(){
+    lengthButtons.forEach((button,i)=>button.textContent=family(speedTables[i]))
+    const {overall,tasks}=lengthData[lengthGroup]
+    $('accept-mean').value=overall[0]
+    $('accept-mtp').value=overall[1]
+    const rows=tasks.map(({name,values})=>{
+      const line=el('tr','','accept-row')
+      const label=el('th',name)
+      label.scope='row'
+      line.append(label,...values.map(lengthCell))
+      return line
+    })
+    $('accept-tasks').replaceChildren(...rows)
+  }
+  choose('accept-groups',i=>{lengthGroup=i;drawAcceptLength()})
+
+  // The six math and code benchmarks were timed separately.
   let metric=0
   function drawSpeed(){
     const rows=all('#benchmark-details tbody tr').map(row=>{
@@ -312,7 +480,7 @@
       '<div><span>'+label+'</span><div><i style="width:'+ratio/4.5*100+'%"></i></div><strong>'+value+'</strong></div>').join('')+
       '<div class="speed-axis"><span></span><div><b>AR 1×</b><b>2×</b><b>3×</b><b>4×</b></div></div>'
   }
-  choose('speed-tabs',i=>{metric=i;drawSpeed()})
+  choose('math-speed-tabs',i=>{metric=i;drawSpeed()})
   // One table supplies both the release overview and every pairwise chart.
   const bar=document.querySelector('.topbar')
   new ResizeObserver(()=> $('results').style.setProperty('--sticky-head',Math.ceil(bar.getBoundingClientRect().height)+'px')).observe(bar)
@@ -328,16 +496,9 @@
     return raw==='–'?null:Math.round(Number(raw)*100)
   }
   const signed=diff=>diff===null?'–':(diff>0?'+':diff<0?'−':'')+(Math.abs(diff)/100).toFixed(2)
-  const el=(tag,value,cls)=>{
-    const node=document.createElement(tag)
-    node.className=cls||''
-    node.textContent=value
-    return node
-  }
   function updateScoreNotes(){
     const showLing=deltaPane.hidden||against.value==='2'
     $('ling-source').hidden=!showLing
-    $('ling-caveat').hidden=!showLing||scope==='ref-vl'
     for(const note of all('.score-notes [data-band]')){
       note.hidden=scope!=='preview-air'&&scope!==note.dataset.band
     }
@@ -441,6 +602,8 @@
     drawKDA()
     drawMasks()
     drawHead()
+    drawSampleSpeed()
+    drawAcceptLength()
     drawSpeed()
     if(!deltaPane.hidden)abilities()
   }

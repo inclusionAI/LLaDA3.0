@@ -164,6 +164,8 @@ section.block .section-head h2, #quickstart h2 {font-weight:620;line-height:1.25
 #selector .small-copy math {color:var(--ink);font-size:1.13em}
 .paper-link {text-decoration:none;color:inherit}
 .paper-link svg {color:var(--spruce);margin-left:12px;vertical-align:top;transition:transform .2s}
+#uploop .paper-link {display:inline-flex;align-items:center;white-space:nowrap}
+#uploop .paper-link svg {width:.8em;height:.8em;margin-left:.3em}
 .paper-link:hover svg {transform:translate(2px,-2px)}
 .tech-figure,.perf-section {position:relative;isolation:isolate;min-width:0;background:linear-gradient(120deg,var(--ice),var(--surface));border:1px solid var(--line);border-radius:20px;padding:clamp(22px,2.45vw,36px);box-shadow:var(--shadow)}
 .tech-figure::before {position:absolute;inset:0;z-index:-1;content:'';opacity:.4;background:radial-gradient(#68a5fb55 .75px,transparent .9px) 0 0/14px 14px;mask-image:linear-gradient(180deg,transparent,#000,transparent)}

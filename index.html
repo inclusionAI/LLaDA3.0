@@ -841,7 +841,7 @@ Spare at gate: 30 minutes.</p></div></div></details>
   </article>
   <div class="submethods" id="inference-optimizations">
     <div id="uploop">
-      <h3>UpLoop <span>→</span> Loop Distillation</h3>
+      <h3><a class="paper-link" href="https://arxiv.org/abs/2610.25004" title="UpLoop: Upcycling Large Language Models with Gated Loop" target="_blank" rel="noopener noreferrer">UpLoop<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a> <span>→</span> <a class="paper-link" href="https://www.preprints.org/manuscript/202612.2527" title="Loop-Distill: Refining Information Flow in Diffusion Language Models" target="_blank" rel="noopener noreferrer">Loop Distillation<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></h3>
       <p id="distillation">我们用部分数据继续训练 Air，让选定的中间层反复处理自己的输出，逐轮更新表征（UpLoop）。随后冻结这个多轮计算的教师模型，训练学生模型中对应的层，让它用一次计算逼近教师层最后一轮的表征（Loop Distillation）。这样，推理时各层只需计算一次。</p>
     </div>
     <div><h3>Block Routing</h3>
